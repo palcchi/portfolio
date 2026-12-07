@@ -1,136 +1,28 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f7f7ed" />
-  <meta name="description" content="Explore Pallian’s product design, motion graphics, and visual work through an interactive shopping basket." />
-  <title>Valliant Works — Portfolio by Pallian</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="canonical" href="https://valliant.works/" />
-  <link rel="icon" href="assets/baby-shark.png" type="image/png" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Valliant Works, an interactive shopping basket by Pallian.">
+  <title>Valliant Works</title>
+  <link rel="canonical" href="https://www.valliant.works/">
+  <link rel="icon" href="assets/baby-shark.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="site-shell">
-    <main>
-      <section class="basket-hero" aria-labelledby="site-title">
-        <div class="basket-heading">
-          <img src="assets/valliant.svg" width="38" height="32" alt="" />
-          <h1 id="site-title">Valliant Works</h1>
-          <p>Pick something from the basket.</p>
-        </div>
-
-        <div class="basket-scene" aria-label="Shopping basket portfolio">
-          <img class="basket-frame" src="assets/basket.webp" width="1050" height="700" alt="" fetchpriority="high" />
-          <button class="basket-item basket-bread" type="button" data-basket-project="unwritten">
-            <img src="assets/bread.webp" alt="" /><span>Unwritten Studio</span>
-          </button>
-          <button class="basket-item basket-cheese" type="button" data-basket-project="passflow">
-            <img src="assets/cheese.webp" alt="" /><span>PassFlow</span>
-          </button>
-          <button class="basket-item basket-beef" type="button" data-basket-project="kiiro">
-            <img src="assets/beef.webp" alt="" /><span>Kiiro</span>
-          </button>
-          <button class="basket-item basket-fish" type="button" data-basket-project="fishform">
-            <img src="assets/fish.webp" alt="" /><span>Fishform</span>
-          </button>
-          <button class="basket-item basket-receipt" type="button" data-about>
-            <img src="assets/receipt.webp" alt="" /><span>About</span>
-          </button>
-        </div>
-        <a class="basket-index-link" href="#projects">All work <span aria-hidden="true">↓</span></a>
-        <noscript>
-          <p><a href="https://passflow.my.id">PassFlow</a> · <a href="https://www.youtube.com/@kiiroffu">YouTube</a> · <a href="https://www.instagram.com/ft.kiiro/">Instagram</a></p>
-        </noscript>
-      </section>
-
-      <section class="collection" id="projects">
-        <div class="section-heading">
-          <h2>All work <span class="project-count" id="projectCount">04</span></h2>
-          <div class="filter-row" id="filters" aria-label="Filter projects">
-            <button class="filter-chip selected" data-filter="All" aria-pressed="true" type="button">All work</button>
-            <button class="filter-chip" data-filter="Product" aria-pressed="false" type="button">Product</button>
-            <button class="filter-chip" data-filter="Motion &amp; Graphics" aria-pressed="false" type="button">Motion &amp; graphics</button>
-            <button class="filter-chip" data-filter="UI/UX" aria-pressed="false" type="button">UI/UX</button>
-            <button class="filter-chip" data-filter="Experiments" aria-pressed="false" type="button">Experiments</button>
-          </div>
-        </div>
-        <div class="results-line"><label class="searchbox"><input id="searchInput" type="search" placeholder="Search projects" aria-label="Search projects"></label><span id="resultsLabel" role="status"></span></div>
-        <div class="masonry-grid" id="projectGrid" aria-live="polite"></div>
-        <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No projects found</h3><p>Try another keyword or choose a different filter.</p><button class="secondary-button" id="resetFilters" type="button">Clear filters</button></div>
-      </section>
-
-    </main>
-    <footer class="footer basket-footer">
-      <span>© <span id="year"></span> Valliant Works</span>
-      <button class="text-button" type="button" data-about>About &amp; contact</button>
-      <button class="text-button" id="openAdmin" type="button">Admin</button>
-    </footer>
-  </div>
-
-  <dialog id="basketDialog" class="basket-dialog" aria-labelledby="basketDialogTitle">
-    <form method="dialog"><button class="basket-close" aria-label="Close details" autofocus>×</button></form>
-    <div id="basketDialogContent"></div>
-  </dialog>
-
-  <template id="basketAbout">
-    <h2 id="basketDialogTitle">Hi, I’m Pallian.</h2>
-    <p data-profile-intro></p>
-    <p class="basket-availability" data-profile-availability></p>
-    <div class="basket-dialog-links">
-      <a href="https://www.instagram.com/ft.kiiro/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-      <a href="https://www.youtube.com/@kiiroffu" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-      <a data-profile-email hidden>Email ↗</a>
+  <main aria-label="Valliant Works">
+    <div class="basket" aria-label="Shopping basket">
+      <img class="basket-image" src="assets/basket.webp" width="1050" height="700" alt="" fetchpriority="high">
+      <div class="basket-items">
+        <button class="basket-item" data-item="bread" type="button" aria-label="Lift the bread"><img src="assets/bread.webp" alt=""></button>
+        <button class="basket-item" data-item="cheese" type="button" aria-label="Lift the cheese"><img src="assets/cheese.webp" alt=""></button>
+        <button class="basket-item" data-item="beef" type="button" aria-label="Lift the beef"><img src="assets/beef.webp" alt=""></button>
+        <button class="basket-item" data-item="receipt" type="button" aria-label="Lift the receipt"><img src="assets/receipt.webp" alt=""></button>
+        <button class="basket-item" data-item="fish" type="button" aria-label="Lift the fish"><img src="assets/fish.webp" alt=""></button>
+      </div>
     </div>
-  </template>
-
-  <div class="modal-backdrop" id="adminModal" hidden>
-    <section class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-      <div class="admin-header"><div><h2 id="adminTitle">Portfolio admin</h2></div><button class="icon-button" id="closeAdmin" aria-label="Close admin" type="button">×</button></div>
-      <div id="adminLogin" class="admin-login">
-        <div class="login-icon">p.</div><h3>Good to see you.</h3><p>Enter your admin PIN to manage the collection on this browser.</p>
-        <form id="loginForm"><label for="adminPin">Admin PIN</label><input id="adminPin" type="password" autocomplete="current-password" placeholder="Enter PIN" required><button class="primary-button" type="submit">Unlock workspace <span>↗</span></button><p class="form-error" id="loginError" role="alert"></p></form>
-      </div>
-      <div id="adminWorkspace" hidden>
-        <div class="admin-tabs"><button class="admin-tab active" data-tab="projectsTab" type="button">Projects</button><button class="admin-tab" data-tab="profileTab" type="button">Profile & links</button></div>
-        <div id="projectsTab" class="admin-tab-content">
-          <div class="admin-list-heading"><div><h3>Your projects</h3><p>Add, edit, or remove a project card.</p></div><button class="primary-button compact" id="newProject" type="button">＋ Add project</button></div>
-          <div class="admin-project-list" id="adminProjectList"></div>
-          <form class="project-form" id="projectForm" hidden>
-            <div class="form-title-row"><h3 id="projectFormTitle">New project</h3><button class="text-button" id="cancelEdit" type="button">Cancel</button></div>
-            <input type="hidden" id="editId">
-            <div class="form-grid">
-              <label>Project title<input id="projectTitle" maxlength="80" required placeholder="e.g. PassFlow"></label>
-              <label>Category<select id="projectCategory"><option>Product</option><option>UI/UX</option><option>Experiments</option><option>Motion &amp; Graphics</option></select></label>
-              <label class="wide">Short description<textarea id="projectDescription" rows="3" maxlength="220" required placeholder="What did you make and why?"></textarea></label>
-              <label class="wide">Cover image URL<input id="projectImage" type="url" placeholder="https://..."><small>Use a public image URL. Leave blank for a generated colour cover.</small></label>
-              <label>Live project URL<input id="projectLink" type="url" placeholder="https://..."></label>
-              <label>Tools / stack<input id="projectTags" placeholder="HTML, CSS, JavaScript"></label>
-              <label class="check-label wide"><input id="projectFeatured" type="checkbox"> Feature this project</label>
-            </div>
-            <div class="form-actions"><button class="secondary-button" id="exportData" type="button">Export backup</button><button class="primary-button" type="submit">Save project <span>↗</span></button></div>
-            <p class="admin-notice" id="projectSaveNotice" role="status"></p>
-          </form>
-          <div class="data-tools"><button class="text-button" id="downloadBackup" type="button">↓ Export portfolio backup (JSON)</button><label class="text-button import-label">↑ Import backup<input type="file" id="importBackup" accept="application/json"></label></div>
-        </div>
-        <div id="profileTab" class="admin-tab-content" hidden>
-          <h3>Profile & links</h3><p class="muted">Update the contact details shown on the public page.</p>
-          <form id="profileForm" class="profile-form">
-            <label>Short intro<textarea id="profileIntro" rows="4" maxlength="320"></textarea></label>
-            <label>Contact email<input id="profileEmail" type="email" placeholder="you@example.com"></label>
-            <label>Availability note<input id="profileAvailability" maxlength="70" placeholder="Open to interesting ideas"></label>
-            <button class="primary-button" type="submit">Save profile <span>↗</span></button><p class="admin-notice" id="profileSaveNotice" role="status"></p>
-          </form>
-        </div>
-        <div class="admin-footer"><span><span class="status-dot"></span> Browser workspace</span><button class="text-button" id="lockAdmin" type="button">Lock admin</button></div>
-        <p class="security-note">Prototype admin: content is saved in this browser only. This PIN is not server-side authentication; do not use it to protect sensitive information. Use a backend/CMS before treating this as a private production admin.</p>
-      </div>
-    </section>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+  </main>
 </body>
 </html>

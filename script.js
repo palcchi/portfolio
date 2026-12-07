@@ -1,210 +1,124 @@
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-const STORAGE_KEY = "palcchi-portfolio-projects-v1";
-const PROFILE_KEY = "palcchi-portfolio-profile-v1";
-// Front-end prototype only. This PIN is visible in source; it is not secure authentication.
-const ADMIN_PIN = "change-this-pin";
-const basketArtwork = new Map([
-  ["unwritten", "assets/bread.webp"],
-  ["passflow", "assets/cheese.webp"],
-  ["kiiro", "assets/beef.webp"],
-  ["fishform", "assets/fish.webp"],
-]);
-const defaultProjects = [
-  {
-    id: "unwritten", title: "Unwritten Studio", category: "Product",
-    description: "A design and motion workspace for creating interfaces and animating them in the same editor. Unwritten Studio is the working title.",
-    tags: ["Design tools", "Motion"],
+// Coordinates are in the original 571 × 857 Framer component before its 90° rotation.
+const variants = {
+  idle: {
+    angle: 0,
+    items: {
+      bread: { rect: [61.81, 429.24, 305.47, 232, -103], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      cheese: { rect: [61.8, 164.2, 305.47, 232, -90], shadow: "none" },
+      beef: { rect: [202.34, 450.14, 305.47, 232, -75], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      receipt: { rect: [253.47, 315, 105.06, 214, -38], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      fish: { rect: [217.78, 175.93, 305.47, 232, -84], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+    },
   },
-  {
-    id: "passflow", title: "PassFlow", category: "Product",
-    description: "An event ticketing platform for claiming tickets and checking in with a QR code.",
-    link: "https://passflow.my.id", tags: ["Event ticketing", "QR check-in"],
+  beef: {
+    angle: -3,
+    items: {
+      bread: { rect: [67.73, 414.96, 305.47, 232, -84], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      cheese: { rect: [75.77, 186.94, 305.47, 232, -96], shadow: "none" },
+      beef: { rect: [189.68, 430.02, 504.29, 383, -77], shadow: "drop-shadow(0px -15px 15px rgba(0, 0, 0, 0.2))", layer: 1, motion: { x: 0, y: 0, angle: -2, skewX: 3, skewY: -3, duration: "1s" } },
+      receipt: { rect: [239.47, 315, 105.06, 214, -47], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      fish: { rect: [192.33, 186.92, 305.47, 232, -78], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+    },
   },
-  {
-    id: "kiiro", title: "Kiiro", category: "Motion & Graphics",
-    description: "My video edits, motion graphics, and graphic design. Find the edits on YouTube and more visual work on Instagram.",
-    link: "https://www.youtube.com/@kiiroffu", tags: ["Video editing", "Motion graphics", "Graphic design"],
+  bread: {
+    angle: 4,
+    items: {
+      bread: { rect: [-115.98, 438.98, 492.44, 374, -79], shadow: "drop-shadow(5px 9px 20px rgba(0, 0, 0, 0.2))", layer: 1, motion: { x: 2, y: -2, angle: -3, skewX: 2, skewY: -4, duration: "1s" } },
+      cheese: { rect: [68.77, 189.94, 305.47, 232, -97], shadow: "none" },
+      beef: { rect: [197.35, 453.12, 305.47, 232, -95], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      receipt: { rect: [216.47, 315, 105.06, 214, -20], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      fish: { rect: [204.31, 203.93, 305.47, 232, -78], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+    },
   },
-  {
-    id: "fishform", title: "Fishform", category: "Product",
-    description: "A web app for creating and sharing surveys.",
-    tags: ["Surveys", "Web app"],
+  cheese: {
+    angle: -3,
+    items: {
+      bread: { rect: [63.81, 451.14, 305.47, 232, -75], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      cheese: { rect: [-90.77, 42.73, 475.32, 361, -99], shadow: "drop-shadow(-3px 12px 13px rgba(0, 0, 0, 0.2))", layer: 1, motion: { x: -2, y: -2, angle: -2, skewX: -1, skewY: -1, duration: "1s" } },
+      beef: { rect: [213.34, 429.2, 305.47, 232, -92], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      receipt: { rect: [226.47, 315, 105.06, 214, -38], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      fish: { rect: [176.39, 189.91, 305.47, 232, -56], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+    },
   },
-];
-const defaultProfile = {
-  intro: "I build products for the web and make video edits, motion graphics, and graphic design as Kiiro.",
-  email: "",
-  availability: "",
+  fish: {
+    angle: 4,
+    items: {
+      bread: { rect: [43.8, 442.18, 305.47, 232, -86], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      cheese: { rect: [85.77, 184.94, 305.47, 232, -105], shadow: "none" },
+      beef: { rect: [207.34, 457.23, 305.47, 232, -101], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      receipt: { rect: [253.47, 315, 105.06, 214, -38], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      fish: { rect: [177.79, 41.02, 512.19, 389, -103], shadow: "drop-shadow(0px -8px 21px rgba(0, 0, 0, 0.2))", motion: { x: 2, y: -2, angle: 1, skewX: 1, skewY: 1, duration: "1s" } },
+    },
+  },
+  receipt: {
+    angle: -5,
+    items: {
+      bread: { rect: [71.18, 424.83, 305.47, 232, -88], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      cheese: { rect: [72.18, 182.79, 305.47, 232, -102], shadow: "none" },
+      beef: { rect: [201.71, 436.8, 305.47, 232, -95], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      receipt: { rect: [164.8, -49.06, 309.79, 631, -72], shadow: "drop-shadow(-6px 4px 25px rgba(0, 0, 0, 0.2))", layer: 1, motion: { x: 0, y: 0, angle: -1, skewX: 0, skewY: 0, duration: "0.4s" } },
+      fish: { rect: [201.71, 189.84, 305.47, 232, -78], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+    },
+  },
 };
-let projects = loadProjects();
-let profile = loadProfile();
-let activeFilter = "All";
-let searchTerm = "";
-let toastTimer;
 
-function loadProjects(){try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))return parsed;}}catch(e){console.warn("Could not read saved projects",e)}return structuredClone(defaultProjects)}
-function loadProfile(){try{return {...defaultProfile,...JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}")}}catch(e){return {...defaultProfile}}}
-function persistProjects(){localStorage.setItem(STORAGE_KEY,JSON.stringify(projects))}
-function persistProfile(){localStorage.setItem(PROFILE_KEY,JSON.stringify(profile))}
-function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
-function safeURL(value){try{const url=new URL(value);return ["http:","https:"].includes(url.protocol)?url.href:""}catch{return ""}}
-function placeholderCover(title,category){const palettes={Product:["#d8caff","#3d315d"],"UI/UX":["#c8dfb9","#344832"],Experiments:["#ffc2a8","#7c382b"]};const [bg,fg]=palettes[category]||palettes.Product;const label=escapeHTML(title.slice(0,22));return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="'+bg+'"/><circle cx="590" cy="160" r="160" fill="'+fg+'" opacity=".12"/><path d="M0 470 280 250l180 150 170-220 170 100v320H0Z" fill="'+fg+'" opacity=".15"/><text x="54" y="490" fill="'+fg+'" font-family="Arial,sans-serif" font-size="48" font-weight="700">'+label+'</text><text x="56" y="535" fill="'+fg+'" opacity=".7" font-family="Arial,sans-serif" font-size="17" letter-spacing="4">'+escapeHTML(category.toUpperCase())+'</text></svg>')}
-function projectImage(project) {
-  return safeURL(project.image) || basketArtwork.get(project.id) || placeholderCover(project.title, project.category || "Product");
+const basket = document.querySelector(".basket");
+const items = [...basket.querySelectorAll(".basket-item")];
+let current = null;
+
+showVariant("idle");
+
+function showVariant(name) {
+  if (name === current) return;
+  if (current !== null) basket.setAttribute("data-interacted", "");
+  current = name;
+  const variant = variants[name];
+  basket.style.setProperty("--basket-angle", variant.angle + "deg");
+
+  for (const item of items) {
+    const { rect, shadow, layer, motion } = variant.items[item.dataset.item];
+    const [x, y, width, height, angle] = rect;
+    item.style.setProperty("--x", x + "px");
+    item.style.setProperty("--y", y + "px");
+    item.style.setProperty("--width", width + "px");
+    item.style.setProperty("--height", height + "px");
+    item.style.setProperty("--angle", angle + "deg");
+    item.style.setProperty("--layer", layer ?? 0);
+    item.style.setProperty("--shadow", shadow);
+    item.toggleAttribute("data-active", Boolean(motion));
+    item.setAttribute("aria-pressed", String(item.dataset.item === name));
+
+    if (motion) {
+      item.style.setProperty("--drift-x", motion.x + "px");
+      item.style.setProperty("--drift-y", motion.y + "px");
+      item.style.setProperty("--drift-angle", motion.angle + "deg");
+      item.style.setProperty("--skew-x", motion.skewX + "deg");
+      item.style.setProperty("--skew-y", motion.skewY + "deg");
+      item.style.setProperty("--duration", motion.duration);
+    }
+  }
 }
 
-function buildProjectCard(project) {
-  const card = document.createElement("article");
-  card.className = "project-card";
-  const button = document.createElement("button");
-  button.className = "project-open";
-  button.type = "button";
-  button.addEventListener("click", () => openProject(project));
-
-  const cover = document.createElement("img");
-  cover.src = projectImage(project);
-  cover.alt = "";
-  cover.loading = "lazy";
-  cover.addEventListener("error", () => {
-    cover.src = placeholderCover(project.title, project.category || "Product");
-  }, { once: true });
-
-  const name = document.createElement("h3");
-  name.textContent = project.title;
-  const category = document.createElement("span");
-  category.textContent = project.category || "Project";
-  button.append(cover, name, category);
-  card.append(button);
-  return card;
-}
-
-function renderProjects() {
-  const query = searchTerm.trim().toLowerCase();
-  const filtered = projects.filter(project =>
-    (activeFilter === "All" || project.category === activeFilter) &&
-    [project.title, project.description, project.category, project.tags].flat().join(" ").toLowerCase().includes(query)
-  );
-  $("#projectCount").textContent = String(projects.length).padStart(2, "0");
-  $("#resultsLabel").textContent = query || activeFilter !== "All"
-    ? filtered.length + (filtered.length === 1 ? " project" : " projects")
-    : "";
-  $("#projectGrid").replaceChildren(...filtered.map(buildProjectCard));
-  $("#emptyState").hidden = filtered.length > 0;
-  $("#projectGrid").hidden = filtered.length === 0;
-
-  $$("[data-basket-project]").forEach(button => {
-    const project = projects.find(item => item.id === button.dataset.basketProject);
-    button.hidden = !project;
-    if (project) $("span", button).textContent = project.title;
+for (const item of items) {
+  const lift = () => showVariant(item.dataset.item);
+  item.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse") lift();
+  });
+  item.addEventListener("click", lift);
+  item.addEventListener("focus", () => {
+    if (item.matches(":focus-visible")) lift();
   });
 }
 
-const basketDialog = $("#basketDialog");
-const basketDialogContent = $("#basketDialogContent");
-
-function openProject(project) {
-  const title = document.createElement("h2");
-  title.id = "basketDialogTitle";
-  title.textContent = project.title;
-
-  const description = document.createElement("p");
-  description.textContent = project.description || "";
-  const tags = document.createElement("p");
-  tags.className = "basket-availability";
-  tags.textContent = (Array.isArray(project.tags) ? project.tags : []).join(" · ");
-
-  const links = document.createElement("div");
-  links.className = "basket-dialog-links";
-  const destination = safeURL(project.link);
-  if (destination) {
-    const link = document.createElement("a");
-    link.href = destination;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = project.id === "kiiro" ? "YouTube ↗" : "Open project ↗";
-    links.append(link);
-  }
-  if (project.id === "kiiro") {
-    const instagram = document.createElement("a");
-    instagram.href = "https://www.instagram.com/ft.kiiro/";
-    instagram.target = "_blank";
-    instagram.rel = "noopener noreferrer";
-    instagram.textContent = "Instagram ↗";
-    links.append(instagram);
-  }
-  basketDialogContent.replaceChildren(title, description);
-  if (tags.textContent) basketDialogContent.append(tags);
-  if (links.childElementCount) basketDialogContent.append(links);
-  basketDialog.showModal();
-}
-
-function openAbout() {
-  const content = $("#basketAbout").content.cloneNode(true);
-  $("[data-profile-intro]", content).textContent = profile.intro || defaultProfile.intro;
-  const availability = $("[data-profile-availability]", content);
-  availability.textContent = profile.availability;
-  availability.hidden = !profile.availability;
-  if (profile.email && profile.email !== "hello@example.com") {
-    const email = $("[data-profile-email]", content);
-    email.href = "mailto:" + profile.email;
-    email.hidden = false;
-  }
-  basketDialogContent.replaceChildren(content);
-  basketDialog.showModal();
-}
-
-$$("[data-basket-project]").forEach(button => button.addEventListener("click", () => {
-  const project = projects.find(item => item.id === button.dataset.basketProject);
-  if (project) openProject(project);
-}));
-$$("[data-about]").forEach(button => button.addEventListener("click", openAbout));
-basketDialog.addEventListener("click", event => {
-  if (event.target === basketDialog) basketDialog.close();
+basket.addEventListener("pointerleave", event => {
+  if (event.pointerType === "mouse") showVariant("idle");
 });
-
-function renderAdminList(){
- $("#adminProjectList").innerHTML=projects.map(p=>'<div class="admin-project-row"><img class="admin-thumb" src="'+projectImage(p)+'" alt="" onerror="this.style.visibility=\'hidden\'"><div class="admin-project-row-copy"><strong>'+escapeHTML(p.title)+'</strong><span>'+escapeHTML(p.category)+(p.featured?" · Featured":"")+'</span></div><div class="row-actions"><button class="small-action" data-edit="'+escapeHTML(p.id)+'" type="button">Edit</button><button class="small-action delete" data-delete="'+escapeHTML(p.id)+'" type="button">Delete</button></div></div>').join("")||'<p>No projects yet. Add your first one.</p>';
-}
-function showToast(message){const toast=$("#toast");toast.textContent=message;toast.classList.add("visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("visible"),2600)}
-function openAdmin(){ $("#adminModal").hidden=false;document.body.style.overflow="hidden";$("#adminPin").focus()}
-function closeAdmin(){ $("#adminModal").hidden=true;document.body.style.overflow=""; }
-function unlockAdmin(){ $("#adminLogin").hidden=true;$("#adminWorkspace").hidden=false;renderAdminList();fillProfileForm(); }
-function lockAdmin(){ $("#adminLogin").hidden=false;$("#adminWorkspace").hidden=true;$("#adminPin").value="";$("#loginError").textContent=""; }
-function resetProjectForm(){ $("#projectForm").reset();$("#editId").value="";$("#projectFormTitle").textContent="New project";$("#projectSaveNotice").textContent="";$("#projectForm").hidden=true; }
-function editProject(id){const p=projects.find(item=>item.id===id);if(!p)return;$("#editId").value=p.id;$("#projectTitle").value=p.title;$("#projectCategory").value=p.category;$("#projectDescription").value=p.description;$("#projectImage").value=p.image||"";$("#projectLink").value=p.link||"";$("#projectTags").value=(p.tags||[]).join(", ");$("#projectFeatured").checked=!!p.featured;$("#projectFormTitle").textContent="Edit project";$("#projectForm").hidden=false;$("#projectForm").scrollIntoView({behavior:"smooth",block:"start"});$("#projectTitle").focus();}
-function exportBackup(){const payload={version:1,exportedAt:new Date().toISOString(),projects,profile};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="palcchi-portfolio-backup.json";a.click();URL.revokeObjectURL(url);showToast("Portfolio backup exported")}
-function fillProfileForm(){$("#profileIntro").value=profile.intro;$("#profileEmail").value=profile.email;$("#profileAvailability").value=profile.availability}
-$("#year").textContent=new Date().getFullYear();
-$("#searchInput").addEventListener("input",event=>{searchTerm=event.target.value;renderProjects()});
-function selectFilter(filter) {
-  activeFilter = filter;
-  $$(".filter-chip").forEach(chip => {
-    const selected = chip.dataset.filter === filter;
-    chip.classList.toggle("selected", selected);
-    chip.setAttribute("aria-pressed", String(selected));
-  });
-  renderProjects();
-}
-
-$("#filters").addEventListener("click", event => {
-  const button = event.target.closest("[data-filter]");
-  if (button) selectFilter(button.dataset.filter);
+basket.addEventListener("focusout", event => {
+  if (!basket.contains(event.relatedTarget)) showVariant("idle");
 });
-$("#resetFilters").addEventListener("click", () => {
-  searchTerm = "";
-  $("#searchInput").value = "";
-  selectFilter("All");
+document.addEventListener("pointerdown", event => {
+  if (!basket.contains(event.target)) showVariant("idle");
 });
-$("#openAdmin").addEventListener("click",openAdmin);$("#closeAdmin").addEventListener("click",closeAdmin);$("#adminModal").addEventListener("click",event=>{if(event.target===$("#adminModal"))closeAdmin()});document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("#adminModal").hidden)closeAdmin()});
-$("#loginForm").addEventListener("submit",event=>{event.preventDefault();if($("#adminPin").value===ADMIN_PIN){unlockAdmin()}else{$("#loginError").textContent="That PIN doesn't match. Try again."}});
-$("#lockAdmin").addEventListener("click",lockAdmin);
-$("#newProject").addEventListener("click",()=>{resetProjectForm();$("#projectForm").hidden=false;$("#projectForm").scrollIntoView({behavior:"smooth",block:"start"});$("#projectTitle").focus()});
-$("#cancelEdit").addEventListener("click",resetProjectForm);
-$("#adminProjectList").addEventListener("click",event=>{const edit=event.target.closest("[data-edit]");const del=event.target.closest("[data-delete]");if(edit)editProject(edit.dataset.edit);if(del){const project=projects.find(p=>p.id===del.dataset.delete);if(project&&confirm('Delete "'+project.title+'"?')){projects=projects.filter(p=>p.id!==del.dataset.delete);persistProjects();renderAdminList();renderProjects();resetProjectForm();showToast("Project deleted")}}});
-$("#projectForm").addEventListener("submit",event=>{event.preventDefault();const existingId=$("#editId").value;const old=projects.find(p=>p.id===existingId);const title=$("#projectTitle").value.trim();const project={id:existingId||("project-"+Date.now()),title,category:$("#projectCategory").value,description:$("#projectDescription").value.trim(),image:$("#projectImage").value.trim(),link:$("#projectLink").value.trim(),tags:$("#projectTags").value.split(",").map(tag=>tag.trim()).filter(Boolean).slice(0,8),featured:$("#projectFeatured").checked,year:old?.year||String(new Date().getFullYear())};if(project.image&&!safeURL(project.image)){showToast("Please enter a valid public image URL");return}if(project.link&&!safeURL(project.link)){showToast("Please enter a valid project URL");return}if(old)projects=projects.map(p=>p.id===existingId?project:p);else projects.unshift(project);try{persistProjects();renderAdminList();renderProjects();resetProjectForm();showToast(old?"Project updated":"Project added")}catch(error){$("#projectSaveNotice").textContent="Could not save. Browser storage may be full."}});
-$("#exportData").addEventListener("click",exportBackup);$("#downloadBackup").addEventListener("click",exportBackup);
-$("#importBackup").addEventListener("change",async event=>{const file=event.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());const imported=Array.isArray(parsed)?parsed:parsed.projects;if(!Array.isArray(imported)||!imported.every(p=>p&&typeof p.title==="string"&&typeof p.id==="string"))throw new Error("Invalid project backup");if(!confirm("Replace the current project list with "+imported.length+" projects from this backup?"))return;projects=imported;persistProjects();if(parsed.profile&&typeof parsed.profile==="object"){profile={...defaultProfile,...parsed.profile};persistProfile();fillProfileForm()}renderAdminList();renderProjects();showToast("Backup imported")}catch(error){showToast("That backup file isn't valid")}finally{event.target.value=""}});
-$("#profileForm").addEventListener("submit",event=>{event.preventDefault();profile={intro:$("#profileIntro").value.trim(),email:$("#profileEmail").value.trim(),availability:$("#profileAvailability").value.trim()};try{persistProfile();$("#profileSaveNotice").textContent="Profile saved in this browser.";showToast("Profile updated")}catch(error){$("#profileSaveNotice").textContent="Could not save profile."}});
-$$(".admin-tab").forEach(button=>button.addEventListener("click",()=>{$$(".admin-tab").forEach(tab=>tab.classList.toggle("active",tab===button));$$(".admin-tab-content").forEach(content=>content.hidden=content.id!==button.dataset.tab)}));
-renderProjects();
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") showVariant("idle");
+});

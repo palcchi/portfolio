@@ -59,6 +59,7 @@ function showVariant(name) {
   if (name === current) return;
   if (current !== null) basket.setAttribute("data-interacted", "");
   current = name;
+  basket.dataset.variant = name;
   const variant = variants[name];
   basket.style.setProperty("--basket-angle", variant.angle + "deg");
 
@@ -94,6 +95,9 @@ for (const target of targets.querySelectorAll(".basket-target")) {
   target.addEventListener("pointerleave", event => {
     if (event.pointerType === "mouse") showVariant("idle");
   });
+  target.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse") lift();
+  });
   target.addEventListener("focus", () => {
     if (target.matches(":focus-visible")) lift();
   });
@@ -113,3 +117,7 @@ function resizeBasket() {
 }
 resizeBasket();
 new ResizeObserver(resizeBasket).observe(stage);
+
+window.addEventListener("pageshow", event => {
+  if (event.persisted) showVariant("idle");
+});

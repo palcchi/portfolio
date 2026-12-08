@@ -1,60 +1,58 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="canonical" href="https://www.valliant.works/studycase/atlas">
   <meta name="theme-color" content="#ffffff">
   <title>Atlas — Valliant Works</title>
+  <link rel="canonical" href="https://www.valliant.works/studycase/atlas">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/studycase/atlas/atlas.css">
+  <script src="/script.js" defer></script>
   <script type="module" src="/studycase/atlas/viewer.js"></script>
 </head>
-<body>
-<header class="masthead masthead-page"><a class="wordmark" href="/">Valliant Works</a><nav aria-label="Primary"><a href="/studycase">Work</a><a href="/studycase/atlas" aria-current="page">Atlas</a></nav></header>
-<main class="atlas-main">
-<header class="atlas-heading"><h1>Atlas</h1><p>Konsep perangkat genggam untuk mengambil foto, mendengarkan musik, dan membuka Terra. Putar model untuk melihat bagaimana kontrol fisik dan antarmuka layar bekerja bersama.</p><a href="https://www.figma.com/design/wk9kOcwTPmuqGD1WT8W6J5/-1-Project?node-id=0-1" target="_blank" rel="noopener noreferrer">Desain Figma</a></header>
-<div class="grid">
-<figure>
-<div id="stage" tabindex="0" aria-label="Viewer model Atlas 360 derajat" aria-describedby="tip"><div id="surface"></div><img id="atlas-fallback" hidden src="/assets/showcase/atlas-white-lcd.webp" alt="Tampak depan Atlas"><div id="pins"></div><p id="status" role="status">Memuat model Atlas…</p></div>
-<figcaption>
-<div class="controls" aria-label="Kontrol tampilan">
-<button class="control" data-view="angle" disabled>Sudut awal</button><button class="control" data-view="front" disabled>Depan</button><button class="control" data-view="rear" disabled>Belakang</button><button class="control" data-view="left" disabled>Kiri</button><button class="control" data-view="right" disabled>Kanan</button><button class="control" data-view="top" disabled>Atas</button><button class="control" data-view="bottom" disabled>Bawah</button>
-<button class="control" id="closer" aria-label="Perbesar" disabled>+</button><button class="control" id="farther" aria-label="Perkecil" disabled>−</button><button class="control" id="spin" aria-pressed="false" disabled>Putar otomatis</button><button class="control" id="show-pins" aria-pressed="true" disabled>Sembunyikan penanda</button>
-</div>
-<div id="tip">Seret atau gunakan tombol panah untuk memutar. Gulir atau cubit untuk zoom.</div>
-<p id="fallback-link" hidden><a href="/studycase/atlas/atlas.glb" download>Unduh model 3D (.glb)</a></p>
-</figcaption>
-</figure>
-<section aria-label="Rincian Atlas">
-<h2>Rincian perangkat</h2>
-<div class="parts" id="parts" role="group" aria-label="Pilih komponen"></div>
-<div class="detail" aria-live="polite"><h3 id="part-label">Layar</h3><p id="part-text">Layar putih saat menu ditutup. Putar roda kiri untuk menampilkan menu radial dari desain Figma.</p></div>
-<div class="camera-control" role="group" aria-label="Kontrol roda menu">
-<button class="control" id="wheel-prev" type="button" aria-label="Menu sebelumnya" disabled>−</button>
-<button class="control" id="wheel-next" type="button" aria-label="Menu berikutnya" disabled>+</button>
-<span>Menu layar: <strong id="menu-label" aria-live="polite">Menu ditutup</strong></span>
-</div>
-<div class="camera-control"><button class="control" id="flip" type="button" aria-pressed="false" disabled>Putar kamera 180°</button><span id="flip-label">Menghadap belakang</span></div>
-</section>
-</div>
-<section class="case-notes atlas-notes" aria-labelledby="atlas-intent">
-  <h2 id="atlas-intent">Perangkat kecil, kontrol fisik</h2>
-  <p>Atlas mengeksplorasi bagaimana kamera, audio, dan Terra dapat diakses dari satu perangkat seukuran iPod. Roda kiri membuka dan menggulir menu, sementara tombol di bagian depan menyediakan kontrol yang bisa dibedakan lewat bentuknya.</p>
-  <p>Model 3D ini menerjemahkan gambar ortografis Figma ke bentuk yang bisa diperiksa dari segala sudut. Perhatikan roda di sisi kiri, cincin gantungan di pojok atas, dan engsel kamera saat modulnya berputar dari belakang ke depan.</p>
-</section>
-<section class="atlas-story" aria-labelledby="interaction-title">
-  <h2 id="interaction-title">Dari perangkat ke layar</h2>
-  <dl>
-    <div><dt>Roda menu</dt><dd>Roda oranye di sisi kiri membuka menu. Geser roda ke atas atau bawah untuk menggulir Terra, Camera, Music, dan Album.</dd></div>
-    <div><dt>Tombol di muka perangkat</dt><dd>Tombol silang mengarahkan navigasi. Tombol shutter mengambil foto, dan dua kali tekan mengembalikan layar ke Home sesuai anotasi desain.</dd></div>
-    <div><dt>Kamera putar</dt><dd>Gunakan kontrol kamera di viewer untuk mencoba pergerakan 180°. Pilih penanda komponen untuk melihat detail dari sudut yang sesuai.</dd></div>
-  </dl>
-</section>
-<details>
-  <summary>Lihat gambar referensi asli</summary>
-  <img loading="lazy" src="/assets/showcase/atlas-board.webp" alt="Atlas dari Figma, dengan tampak depan, belakang, kedua sisi, atas, dan bawah">
-</details>
-</main>
+<body class="case-atlas">
+  <header class="masthead masthead-page">
+    <a class="wordmark" href="/">Valliant Works</a>
+    <nav aria-label="Primary"><a href="/studycase">Work</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+  </header>
+  <main class="case-main case-detail atlas-main">
+    <header class="case-header atlas-heading">
+      <p class="case-type">Industrial design</p>
+      <h1>Atlas</h1>
+      <p>A pocket device for capturing, listening, and talking to Terra.</p>
+    </header>
+    <figure class="atlas-figure">
+      <div id="stage" tabindex="0" aria-label="Interactive Atlas model" aria-describedby="tip">
+        <div id="surface"></div>
+        <img id="atlas-fallback" hidden src="/assets/showcase/atlas-cutout.webp" alt="Atlas with a white display">
+        <div id="pins" role="group" aria-label="Atlas hardware callouts"></div>
+        <p id="status" role="status">Loading the Atlas model…</p>
+      </div>
+      <figcaption class="atlas-caption">
+        <p id="tip">Drag to explore. Drag the orange wheel to open and scroll the display menu.</p>
+        <div class="controls" role="group" aria-label="Model controls">
+          <button class="control" id="spin" type="button" aria-pressed="false" disabled>Auto-rotate</button>
+          <button class="control" id="flip" type="button" aria-pressed="false" disabled>Flip camera</button>
+          <div class="atlas-menu" aria-label="Scroll wheel controls" role="group">
+            <button class="control" id="wheel-prev" type="button" aria-label="Previous menu item" disabled>−</button>
+            <output id="menu-label" aria-live="polite">Menu closed</output>
+            <button class="control" id="wheel-next" type="button" aria-label="Next menu item" disabled>+</button>
+          </div>
+        </div>
+        <p id="fallback-link" hidden><a href="/studycase/atlas/atlas.glb" download>Download the 3D model</a></p>
+      </figcaption>
+    </figure>
+    <div class="case-narrative">
+      <section><p class="case-type">The problem</p><h2>How much can a pocket device do with a few controls?</h2><p>Atlas explores the space between a camera, a music player, and a voice assistant. Its iPod-sized form leaves little room for controls, so each one needs a recognizable shape and a clear function.</p></section>
+      <section><p class="case-type">The approach</p><h2>Put the actions in the hardware.</h2><p>The thumb wheel reveals a radial menu for Terra, Camera, Music, and Album. The directional pad navigates the interface. A hinged camera turns toward the user or away from them, and a fixed loop makes it possible to carry Atlas on a strap.</p></section>
+    </div>
+    <section class="case-chapter" aria-labelledby="atlas-reference">
+      <div class="case-chapter-header"><h2 id="atlas-reference">Design reference</h2><p>The original orthographic study shows how the controls, camera hinge, and ports fit into the enclosure.</p></div>
+      <figure class="case-cover atlas-reference"><img loading="lazy" src="/assets/showcase/atlas-board.webp" alt="Atlas design board with front, rear, side, top, and bottom views"></figure>
+      <a class="project-link" href="https://www.figma.com/design/wk9kOcwTPmuqGD1WT8W6J5/-1-Project?node-id=0-1" target="_blank" rel="noopener noreferrer">Open the Figma design <span class="arrow" aria-hidden="true"></span></a>
+    </section>
+    <a class="project-link back-work" href="/studycase">All case studies <span class="arrow" aria-hidden="true"></span></a>
+  </main>
 </body>
 </html>

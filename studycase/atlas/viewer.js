@@ -5,11 +5,7 @@ const elements = {
   surface: document.querySelector('#surface'),
   pins: document.querySelector('#pins'),
   status: document.querySelector('#status'),
-  list: document.querySelector('#parts'),
-  label: document.querySelector('#part-label'),
-  text: document.querySelector('#part-text'),
   flip: document.querySelector('#flip'),
-  flipLabel: document.querySelector('#flip-label'),
   spin: document.querySelector('#spin'),
   menuLabel: document.querySelector('#menu-label'),
 };
@@ -19,16 +15,16 @@ const presets = {
   left: [-7, .16, 0], wheel: [-5.1, .55, 5.5], right: [7, .16, 0], top: [.05, 7, .08], bottom: [.05,-7,.45],
 };
 const parts = [
-  { id:'screen', name:'Layar', text:'Layar awal berwarna putih. Roda di kiri membuka menu radial Terra, Camera, Music, dan Album.', normal:front, view:'front' },
-  { id:'navigation', name:'Tombol navigasi', text:'Tombol silang oranye untuk berpindah arah di antarmuka.', normal:front, view:'front' },
-  { id:'shutter', name:'Shutter dan Home', text:'Tombol untuk mengambil foto. Anotasi desain menetapkan dua kali tekan untuk kembali ke Home.', normal:front, view:'front' },
-  { id:'terra', name:'Tombol Terra', text:'Tekan untuk menggunakan mikrofon dan berbicara dengan Terra AI.', normal:front, view:'front' },
-  { id:'wheel', name:'Roda scroll', text:'Kontrol oranye di sisi kiri. Usap ke atas atau bawah pada roda untuk memutar menu layar. Tekan sekali untuk membuka atau menutup menu.', normal:[-1,0,0], view:'wheel' },
-  { id:'keyring', name:'Gantungan kunci', text:'Cincin tetap di pojok bodi untuk memasang gantungan kunci atau tali.', normal:front, view:'front' },
-  { id:'power', name:'Tombol daya', text:'Tombol oranye di sisi kanan bodi untuk menyalakan atau mematikan perangkat.', normal:right, view:'right' },
-  { id:'camera', name:'Kamera putar 180°', text:'Modul yang sama menghadap belakang saat terlipat dan menghadap depan saat diangkat. Gunakan tombol Putar kamera untuk melihat gerak engselnya.', normal:back, view:'rear' },
-  { id:'speaker', name:'Speaker', text:'Kisi radial di bagian belakang bodi menandai posisi speaker.', normal:back, view:'rear' },
-  { id:'usb', name:'USB-C', text:'Port di bagian bawah perangkat untuk daya dan audio, sesuai anotasi Figma.', normal:bottom, view:'bottom' },
+  { id:'screen', name:'Display', text:'White at rest. The wheel opens the menu.', normal:front, view:'front', side:'left' },
+  { id:'navigation', name:'Directional pad', text:'Moves through the interface.', normal:front, view:'front', side:'left' },
+  { id:'shutter', name:'Shutter', text:'Takes a photo. Press twice for Home.', normal:front, view:'front', side:'right' },
+  { id:'terra', name:'Terra button', text:'Activates the microphone for Terra.', normal:front, view:'front', side:'right' },
+  { id:'wheel', name:'Scroll wheel', text:'Press to open. Roll to browse.', normal:left, view:'wheel', side:'left' },
+  { id:'keyring', name:'Strap loop', text:'A fixed loop for a strap or keychain.', normal:front, view:'front', side:'right' },
+  { id:'power', name:'Power', text:'Turns Atlas on and off.', normal:right, view:'right', side:'right' },
+  { id:'camera', name:'180° camera', text:'Pivots from the back to the front.', normal:back, view:'rear', side:'left' },
+  { id:'speaker', name:'Speaker', text:'The rear grille lets sound out.', normal:back, view:'rear', side:'right' },
+  { id:'usb', name:'USB-C', text:'Bottom port for power and audio.', normal:bottom, view:'bottom', side:'left' },
 ];
 
 async function start() {
@@ -56,7 +52,7 @@ async function start() {
   controls.maxDistance=13;
   controls.minPolarAngle=.02;
   controls.maxPolarAngle=Math.PI-.02;
-  controls.autoRotateSpeed=1.8;
+  controls.autoRotateSpeed=1.75;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   controls.enableDamping=!motion.matches;
   controls.update();
@@ -158,7 +154,7 @@ async function start() {
   function showMenu(open) {
     menuOpen=open;
     menuDirty=true;
-    const label=open?menuAt(Math.round(menuTarget)):'Menu ditutup';
+    const label=open?menuAt(Math.round(menuTarget)):'Menu closed';
     if(elements.menuLabel.textContent!==label)elements.menuLabel.textContent=label;
   }
   function setMenu(position) {
@@ -182,16 +178,15 @@ async function start() {
   action.paused=true;
   let flipProgress=0;
   let flipState=false;
-  let selected=null;
   let tween=null;
   let resizeScale=1;
-  let showPins=true;
 
-  function stopSpin() {
-    controls.autoRotate=false;
-    elements.spin.textContent='Putar otomatis';
-    elements.spin.setAttribute('aria-pressed','false');
+  function setSpin(enabled) {
+    controls.autoRotate=enabled;
+    elements.spin.textContent=enabled?'Pause rotation':'Auto-rotate';
+    elements.spin.setAttribute('aria-pressed',String(enabled));
   }
+  const stopSpin=()=>setSpin(false);
 
   function pose(view) {
     stopSpin();
@@ -209,43 +204,30 @@ async function start() {
     tween={from,to,started:performance.now()};
   }
 
-  function select(part, move = true) {
-    selected=part;
-    elements.label.textContent=part.name;
-    elements.text.textContent=part.text;
-    for(const entry of parts) {
-      const state=String(part===entry);
-      entry.button.setAttribute('aria-pressed',state);
-      entry.pin.setAttribute('aria-pressed',state);
-    }
-    if(move)pose(part.id==='camera'&&flipState?'front':part.view);
-  }
-
-  for(const [i,part] of parts.entries()) {
+  for(const part of parts) {
     part.anchor=subject.getObjectByName('hotspot_'+part.id);
     if(!part.anchor)throw Error('Missing component marker: '+part.id);
     part.vector=new THREE.Vector3(...part.normal);
-    part.button=document.createElement('button');
-    part.button.type='button';
-    part.button.className='part';
-    part.button.setAttribute('aria-pressed','false');
-    const label=document.createElement('span');
-    label.textContent=part.name;
-    part.button.append(label);
-    part.button.addEventListener('click',()=>select(part));
-    elements.list.append(part.button);
-    part.pin=document.createElement('button');
-    part.pin.type='button';
-    part.pin.className='pin';
-    part.pin.textContent=String(i+1);
-    part.pin.setAttribute('aria-label',part.name);
-    part.pin.setAttribute('aria-pressed','false');
-    part.pin.hidden=true;
-    part.pin.addEventListener('click',()=>select(part,false));
-    elements.pins.append(part.pin);
+    part.callout=document.createElement('div');
+    part.callout.className='atlas-callout';
+    part.callout.hidden=true;
+    part.line=document.createElement('span');
+    part.line.className='annotation-line';
+    part.line.setAttribute('aria-hidden','true');
+    part.label=document.createElement('button');
+    part.label.type='button';
+    part.label.className='annotation-label';
+    part.label.setAttribute('aria-label',part.name+'. '+part.text);
+    const name=document.createElement('strong');
+    name.textContent=part.name;
+    const caption=document.createElement('small');
+    caption.textContent=part.text;
+    part.label.append(name,caption);
+    part.label.addEventListener('focus',stopSpin);
+    part.label.addEventListener('click',()=>pose(part.id==='camera'&&flipState?'front':part.view));
+    part.callout.append(part.line,part.label);
+    elements.pins.append(part.callout);
   }
-
-  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>pose(b.dataset.view)));
   function zoom(factor) {
     stopSpin();
     tween=null;
@@ -254,23 +236,16 @@ async function start() {
     camera.position.copy(controls.target).add(offset);
     controls.update();
   }
-  document.querySelector('#closer').addEventListener('click',()=>zoom(.82));
-  document.querySelector('#farther').addEventListener('click',()=>zoom(1.21));
   elements.spin.addEventListener('click',()=>{
-    if(controls.autoRotate){stopSpin();return;}
     tween=null;
-    controls.autoRotate=true;
-    elements.spin.textContent='Jeda putaran';
-    elements.spin.setAttribute('aria-pressed','true');
+    setSpin(!controls.autoRotate);
   });
-  document.querySelector('#show-pins').addEventListener('click',event=>{
-    showPins=!showPins;
-    event.currentTarget.setAttribute('aria-pressed',String(showPins));
-    event.currentTarget.textContent=showPins?'Sembunyikan penanda':'Tampilkan penanda';
-    elements.pins.hidden=!showPins;
+  motion.addEventListener('change', event => {
+    controls.enableDamping=!event.matches;
+    if(event.matches)stopSpin();
   });
-  document.querySelector('#wheel-prev').addEventListener('click',()=>switchMenu(-1));
-  document.querySelector('#wheel-next').addEventListener('click',()=>switchMenu(1));
+  document.querySelector('#wheel-prev').addEventListener('click',()=>{pose('wheel');switchMenu(-1);});
+  document.querySelector('#wheel-next').addEventListener('click',()=>{pose('wheel');switchMenu(1);});
   const wheelRay=new THREE.Raycaster();
   const pointer=new THREE.Vector2();
   const detentPixels=15;
@@ -310,7 +285,6 @@ async function start() {
     controls.enabled=true;
     if(event.type==='pointerup'&&!variant.moved)toggleMenu();
     else if(variant.moved)setMenu(Math.round(menuTarget));
-    select(parts.find(part=>part.id==='wheel'),false);
   }
   canvas.addEventListener('pointerup',finishWheel);
   canvas.addEventListener('pointercancel',finishWheel);
@@ -344,8 +318,7 @@ async function start() {
   elements.flip.addEventListener('click',()=>{
     flipState=!flipState;
     elements.flip.setAttribute('aria-pressed',String(flipState));
-    elements.flipLabel.textContent=flipState?'Menghadap depan':'Menghadap belakang';
-    select(parts.find(p=>p.id==='camera'));
+    pose(flipState?'front':'rear');
   });
 
   const sphere=new THREE.Spherical();
@@ -355,9 +328,10 @@ async function start() {
   const direction=new THREE.Vector3();
   const hingeWorld=new THREE.Quaternion();
   const ray=new THREE.Raycaster();
-  function placePins() {
+  function placeCallouts() {
     hinge.getWorldQuaternion(hingeWorld);
     const width=elements.stage.clientWidth,height=elements.stage.clientHeight;
+    const rows={left:[],right:[]};
     for(const part of parts) {
       part.anchor.getWorldPosition(center);
       normal.copy(part.vector);
@@ -374,18 +348,34 @@ async function start() {
           visible=!hit || hit.distance>=camera.position.distanceTo(center)-.10;
         }
       }
-      part.pin.hidden=!visible;
-      if(visible){
-        const pinOffsetY=part.id==='wheel'?-37:0;
-        part.pin.style.transform='translate('+((projected.x*.5+.5)*width)+'px,'+((.5-projected.y*.5)*height+pinOffsetY)+'px) translate(-50%,-50%)';
-      }
+      part.callout.hidden=!visible;
+      if(visible) rows[part.side].push({part,x:(projected.x*.5+.5)*width,y:(.5-projected.y*.5)*height});
+    }
+
+    const inset=width>680?28:4;
+    const labelWidth=THREE.MathUtils.clamp(width*.17,66,170);
+    const rowHeight=width>680?64:30;
+    for(const [side,entries] of Object.entries(rows)){
+      const leftSide=side==='left';
+      const labelX=leftSide?inset:width-inset-labelWidth;
+      const edge=leftSide?labelX+labelWidth:labelX;
+      entries.sort((a,b)=>a.y-b.y);
+      let previous=14-rowHeight;
+      entries.forEach(({part,x,y},i)=>{
+        const labelY=THREE.MathUtils.clamp(y-9,previous+rowHeight,height-32-(entries.length-i-1)*rowHeight);
+        previous=labelY;
+        part.label.style.transform='translate('+labelX+'px,'+labelY+'px)';
+        const dx=edge-x,dy=labelY+9-y;
+        part.line.style.width=Math.hypot(dx,dy)+'px';
+        part.line.style.transform='translate('+x+'px,'+y+'px) rotate('+Math.atan2(dy,dx)+'rad)';
+      });
     }
   }
 
   new ResizeObserver(()=>{
     const w=elements.stage.clientWidth,h=elements.stage.clientHeight;
     camera.aspect=w/h;
-    const scale=Math.max(1,.68/camera.aspect);
+    const scale=Math.max(1,.84/camera.aspect);
     const offset=camera.position.clone().sub(controls.target).multiplyScalar(scale/resizeScale);
     camera.position.copy(controls.target).add(offset);
     resizeScale=scale;
@@ -394,9 +384,10 @@ async function start() {
     controls.update();
   }).observe(elements.stage);
 
-  document.querySelectorAll('[data-view],#closer,#farther,#spin,#flip,#show-pins,#wheel-prev,#wheel-next').forEach(b=>{b.disabled=false;});
+  document.querySelectorAll('#spin,#flip,#wheel-prev,#wheel-next').forEach(b=>{b.disabled=false;});
   elements.status.hidden=true;
-  select(parts[0],false);
+  setSpin(!motion.matches);
+  let lastCalloutFrame=0;
   let last=performance.now();
   renderer.setAnimationLoop(now=>{
     const delta=Math.min(.05,(now-last)/1000);
@@ -432,7 +423,10 @@ async function start() {
     }
     controls.update(delta);
     renderer.render(scene,camera);
-    if(showPins)placePins();
+    if(now-lastCalloutFrame>=32){
+      placeCallouts();
+      lastCalloutFrame=now;
+    }
   });
 }
 
@@ -443,5 +437,5 @@ start().catch(error=>{
   document.querySelector('#fallback-link').hidden = false;
   document.querySelector('#tip').hidden = true;
   document.querySelector('.controls').hidden = true;
-  elements.status.textContent = 'Model interaktif tidak bisa ditampilkan di browser ini.';
+  elements.status.textContent = 'The interactive model is unavailable in this browser.';
 });

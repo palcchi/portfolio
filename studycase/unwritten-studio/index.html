@@ -3,47 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="canonical" href="https://www.valliant.works/studycase/unwritten-studio">
   <meta name="theme-color" content="#ffffff">
   <title>Unwritten Studio — Valliant Works</title>
+  <meta name="description" content="A workspace for taking an interface from layout to motion.">
+  <link rel="canonical" href="https://www.valliant.works/studycase/unwritten-studio">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
 </head>
-<body>
+<body class="case-unwritten">
   <header class="masthead masthead-page">
     <a class="wordmark" href="/">Valliant Works</a>
-    <nav aria-label="Primary"><a href="/studycase">Work</a><a href="/studycase/atlas">Atlas</a></nav>
+    <nav aria-label="Primary"><a href="/studycase">Work</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
   </header>
-  <main class="case-main">
+  <main class="case-main case-detail">
     <header class="case-header">
       <p class="case-type">Creative software</p>
       <h1>Unwritten Studio</h1>
-      <p>A workspace for designing and animating in the same canvas.</p>
-      <a class="project-link" href="https://palcchi.github.io/unwrittenstudio/">Visit Unwritten Studio <span class="arrow" aria-hidden="true"></span></a>
+      <p>A workspace for taking an interface from layout to motion.</p>
+      <a class="project-link" href="https://palcchi.github.io/unwrittenstudio/">Open Unwritten Studio <span class="arrow" aria-hidden="true"></span></a>
     </header>
-    <section class="case-notes" aria-label="Design breakdown">
-      <div>
-        <h2>From a project to a canvas</h2>
-        <p>The workspace brings recent projects and examples together. The Sora project shows how a multi-screen UI design is organized into artboards and editable layers, with the selected layer’s properties beside the canvas.</p>
-      </div>
-      <div>
-        <h2>Design and motion share the same project</h2>
-        <p>The design editor keeps composition and layer structure in view. Opening the motion workspace puts those layers on a timeline, so the designer can inspect timing and animate elements without rebuilding the composition.</p>
+    <figure class="case-cover"><img src="/assets/showcase/unwritten-editor.webp" alt="Sora artboards in the Unwritten Studio design canvas"></figure>
+    <div class="case-narrative">
+      <section><p class="case-type">The problem</p><h2>A composition can lose its structure in the handoff.</h2><p>When layout and motion live in separate files, a designer has to rebuild the relationship between artboards, layers, and timing. Unwritten Studio explores how to keep that structure available from the first layout to the first motion pass.</p></section>
+      <section><p class="case-type">The approach</p><h2>Keep the canvas and timeline in one project.</h2><p>The design view keeps the composition, layer stack, and properties within reach. Switch to the motion workspace and the same project is available on a timeline. The Sora example shows how a multi-screen interface carries through to motion.</p></section>
+    </div>
+    <section class="case-chapter" aria-labelledby="chapter-0">
+      <div class="case-chapter-header"><h2 id="chapter-0">From project to keyframes</h2><p>Open the Sora example, inspect its layers on the canvas, and switch to the motion timeline.</p></div>
+      <div class="case-gallery">
+      <figure><a href="/assets/showcase/unwritten-home.webp"><img src="/assets/showcase/unwritten-home.webp" loading="lazy" alt="Unwritten Studio — Project workspace"></a><figcaption>Project workspace</figcaption></figure>
+      <figure><a href="/assets/showcase/unwritten-editor.webp"><img src="/assets/showcase/unwritten-editor.webp" loading="lazy" alt="Unwritten Studio — Design canvas"></a><figcaption>Design canvas</figcaption></figure>
+      <figure><a href="/assets/showcase/unwritten-motion.webp"><img src="/assets/showcase/unwritten-motion.webp" loading="lazy" alt="Unwritten Studio — Motion timeline"></a><figcaption>Motion timeline</figcaption></figure>
       </div>
     </section>
-    <section class="case-gallery" aria-label="Unwritten Studio screenshots">
-      <figure>
-        <a href="/assets/showcase/unwritten-home.webp"><img src="/assets/showcase/unwritten-home.webp" alt="Unwritten Studio — Project workspace"></a>
-        <figcaption>Project workspace</figcaption>
-      </figure>
-      <figure>
-        <a href="/assets/showcase/unwritten-editor.webp"><img src="/assets/showcase/unwritten-editor.webp" loading="lazy" alt="Unwritten Studio — Design editor"></a>
-        <figcaption>Design editor</figcaption>
-      </figure>
-      <figure>
-        <a href="/assets/showcase/unwritten-motion.webp"><img src="/assets/showcase/unwritten-motion.webp" loading="lazy" alt="Unwritten Studio — Motion timeline"></a>
-        <figcaption>Motion timeline</figcaption>
-      </figure>
-    </section>
+    <a class="project-link back-work" href="/studycase">All case studies <span class="arrow" aria-hidden="true"></span></a>
   </main>
 </body>
 </html>

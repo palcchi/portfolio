@@ -480,5 +480,10 @@ async function start() {
 
 start().catch(error=>{
   console.error(error);
-  elements.status.textContent='Model interaktif tidak bisa dimuat. Buka file HTML di browser desktop yang mendukung WebGL, atau unduh model GLB.';
+  elements.stage.setAttribute('data-fallback', '');
+  document.querySelector('#atlas-fallback').hidden = false;
+  document.querySelector('#fallback-link').hidden = false;
+  document.querySelector('#tip').hidden = true;
+  document.querySelector('.controls').hidden = true;
+  elements.status.textContent = 'Model interaktif tidak bisa ditampilkan di browser ini.';
 });

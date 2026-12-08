@@ -15,13 +15,14 @@
 <header class="atlas-heading"><h1>Atlas <span>/</span> Terra</h1><p>Konsep perangkat genggam untuk mengambil foto, mendengarkan musik, dan membuka Terra. Putar model untuk melihat bagaimana kontrol fisik dan antarmuka layar bekerja bersama.</p><a href="https://www.figma.com/design/wk9kOcwTPmuqGD1WT8W6J5/-1-Project?node-id=0-1" target="_blank" rel="noopener noreferrer">Desain Figma</a></header>
 <div class="grid">
 <figure>
-<div id="stage" tabindex="0" aria-label="Viewer model Atlas 360 derajat" aria-describedby="tip"><div id="surface"></div><div id="pins"></div><p id="status" role="status">Memuat model Atlas…</p></div>
+<div id="stage" tabindex="0" aria-label="Viewer model Atlas 360 derajat" aria-describedby="tip"><div id="surface"></div><img id="atlas-fallback" hidden src="/assets/showcase/atlas-render.webp" alt="Tampak depan dan belakang Atlas Terra"><div id="pins"></div><p id="status" role="status">Memuat model Atlas…</p></div>
 <figcaption>
 <div class="controls" aria-label="Kontrol tampilan">
 <button class="control" data-view="angle" disabled>Sudut awal</button><button class="control" data-view="front" disabled>Depan</button><button class="control" data-view="rear" disabled>Belakang</button><button class="control" data-view="left" disabled>Kiri</button><button class="control" data-view="right" disabled>Kanan</button><button class="control" data-view="top" disabled>Atas</button><button class="control" data-view="bottom" disabled>Bawah</button>
 <button class="control" id="closer" aria-label="Perbesar" disabled>+</button><button class="control" id="farther" aria-label="Perkecil" disabled>−</button><button class="control" id="spin" aria-pressed="false" disabled>Putar otomatis</button><button class="control" id="show-pins" aria-pressed="true" disabled>Sembunyikan penanda</button>
 </div>
 <div id="tip">Seret atau gunakan tombol panah untuk memutar. Gulir atau cubit untuk zoom.</div>
+<p id="fallback-link" hidden><a href="./atlas-terra.glb" download>Unduh model 3D (.glb)</a></p>
 </figcaption>
 </figure>
 <section aria-label="Rincian Atlas">

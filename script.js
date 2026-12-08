@@ -128,31 +128,22 @@ const resizeBasket = () => basket.style.setProperty("--basket-scale", Math.min(1
 resizeBasket();
 new ResizeObserver(resizeBasket).observe(stage);
 
-const orbit = document.querySelector(".orbit");
-const orbitCopy = "VALLIANT WORKS  ✦  SELECTED PROJECTS  ✦  ";
-for (const [index, letter] of [...orbitCopy].entries()) {
-  const glyph = document.createElement("span");
-  glyph.textContent = letter;
-  glyph.style.setProperty("--orbit-angle", index * 360 / orbitCopy.length + "deg");
-  orbit.append(glyph);
-}
-
 const projects = {
   unwritten: {
     title: "Unwritten Studio",
     type: "Creative software",
     description: "A workspace for designing and animating in the same canvas.",
-    url: "https://palcchi.github.io/unwrittenstudio/",
+    url: "/work/unwritten/",
     views: [
-      { label: "Editor", file: "unwritten-editor", alt: "Atlas design in the Unwritten Studio editor" },
-      { label: "Workspace", file: "unwritten-home", alt: "Unwritten Studio workspace and featured Atlas design" },
+      { label: "Editor", file: "unwritten-editor", alt: "Sora component project in the Unwritten Studio editor" },
+      { label: "Workspace", file: "unwritten-home", alt: "Unwritten Studio project workspace" },
     ],
   },
   passflow: {
     title: "PassFlow",
     type: "Event platform",
     description: "Registration, digital passes, and QR check-in for events.",
-    url: "https://passflow.my.id/",
+    url: "/work/passflow/",
     views: [
       { label: "Homepage", file: "passflow-home", alt: "PassFlow homepage with a fan of colourful event passes" },
       { label: "Organizer", file: "passflow-organizer", alt: "PassFlow’s registration and check-in page for organizers" },
@@ -161,11 +152,21 @@ const projects = {
   atlas: {
     title: "Atlas / Terra",
     type: "Industrial design",
-    description: "A handheld device concept explored through industrial design drawings and a 3D mockup.",
-    url: "https://www.figma.com/design/wk9kOcwTPmuqGD1WT8W6J5/-1-Project?node-id=0-1",
+    description: "A handheld device with a physical scroll wheel, animated screen, and rotating camera.",
+    url: "/atlas/",
     views: [
       { label: "3D render", file: "atlas-render", alt: "Front and rear 3D renders of the Atlas Terra device" },
       { label: "Design board", file: "atlas-board", alt: "Atlas Terra original orthographic design board from Figma" },
+    ],
+  },
+  fishform: {
+    title: "Fishform",
+    type: "Survey tool",
+    description: "A survey experience that moves through one question at a time.",
+    url: "/work/fishform/",
+    views: [
+      { label: "Start", file: "fishform-home", alt: "Fishform survey homepage" },
+      { label: "Question", file: "fishform-question", alt: "Fishform question and response options" },
     ],
   },
 };
@@ -231,7 +232,7 @@ function selectProject(tab) {
   projectType.textContent = project.type;
   description.textContent = project.description;
   projectLink.href = project.url;
-  projectLink.firstChild.textContent = activeProject === "atlas" ? "Open Figma " : "Open project ";
+  projectLink.firstChild.textContent = activeProject === "atlas" ? "Explore Atlas " : "Project details ";
   changeTitle(project.title);
   viewButtons.forEach((button, index) => { button.textContent = project.views[index].label; });
   changeView(0);

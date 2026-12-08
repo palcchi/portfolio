@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#131411">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Valliant Works is Pallian’s portfolio of product design, digital tools, and motion.">
   <title>Valliant Works — Selected Projects</title>
   <link rel="canonical" href="https://www.valliant.works/">
@@ -17,22 +17,12 @@
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <header class="masthead">
-        <div class="wordmark">Valliant<span>Works</span><i aria-hidden="true"></i></div>
-        <span class="masthead-meta">Portfolio by Pallian</span>
+        <a class="wordmark" href="/">Valliant Works</a>
+        <nav aria-label="Primary"><a href="#work">Work</a><a href="/atlas/">Atlas</a></nav>
       </header>
-
+      <h1 class="visually-hidden" id="hero-title">Valliant Works</h1>
       <div class="hero-layout">
-        <div class="hero-copy">
-          <h1 id="hero-title" aria-label="Design in motion.">
-            <span aria-hidden="true">Design</span>
-            <span class="hero-line" aria-hidden="true">in motion<span>.</span></span>
-          </h1>
-          <p>Digital products, physical objects, and experiments in motion.</p>
-          <a class="hero-link" href="#work">Explore the work <span aria-hidden="true">↓</span></a>
-        </div>
-
         <div class="basket-stage">
-          <div class="orbit" aria-hidden="true"></div>
           <div class="basket" aria-label="Interactive shopping basket">
             <img class="basket-image" src="assets/basket.webp" width="1050" height="700" alt="" fetchpriority="high">
             <div class="basket-items">
@@ -43,7 +33,7 @@
                 <span class="receipt-paper" aria-hidden="true">
                   <small>VALLIANT WORKS</small>
                   <strong>Selected<br>work <b class="arrow arrow-diagonal"></b></strong>
-                  <span class="receipt-count">03 PROJECTS</span>
+                  <span class="receipt-count">04 PROJECTS</span>
                   <span class="barcode"></span>
                 </span>
               </a>
@@ -57,7 +47,7 @@
     <section id="work" class="work" aria-labelledby="work-heading">
       <div class="work-heading">
         <h2 id="work-heading">Selected work<span>.</span></h2>
-        <span class="work-count" aria-label="3 projects">03 / PROJECTS</span>
+        
       </div>
 
       <div class="work-grid">
@@ -71,12 +61,15 @@
           <button type="button" role="tab" id="work-atlas" aria-controls="project-panel" aria-selected="false" tabindex="-1" data-project="atlas">
             <small>03</small><span>Atlas / Terra</span><i class="arrow arrow-diagonal" aria-hidden="true"></i>
           </button>
+          <button type="button" role="tab" id="work-fishform" aria-controls="project-panel" aria-selected="false" tabindex="-1" data-project="fishform">
+            <small>04</small><span>Fishform</span><i class="arrow arrow-diagonal" aria-hidden="true"></i>
+          </button>
         </div>
 
         <article class="project-panel" id="project-panel" role="tabpanel" aria-labelledby="work-unwritten" tabindex="0">
           <figure>
             <div class="project-media">
-              <img id="project-image" src="assets/showcase/unwritten-editor.webp" loading="lazy" alt="Atlas design in the Unwritten Studio editor">
+              <img id="project-image" src="assets/showcase/unwritten-editor.webp" loading="lazy" alt="Sora component project in the Unwritten Studio editor">
             </div>
             <figcaption>
               <div class="media-options" aria-label="Project images">
@@ -92,7 +85,7 @@
               <h3 id="project-title">Unwritten Studio</h3>
               <p id="project-description">A workspace for designing and animating in the same canvas.</p>
             </div>
-            <a class="project-link" href="https://palcchi.github.io/unwrittenstudio/" target="_blank" rel="noopener noreferrer">Open project <span class="arrow arrow-diagonal" aria-hidden="true"></span></a>
+            <a class="project-link" href="/work/unwritten/">Project details <span class="arrow arrow-diagonal" aria-hidden="true"></span></a>
           </div>
         </article>
       </div>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Atlas / Terra — Valliant Works</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./atlas.css">
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+<header class="masthead masthead-page"><a class="wordmark" href="/">Valliant Works</a><nav aria-label="Primary"><a href="/#work">Work</a><a href="/atlas/" aria-current="page">Atlas</a></nav></header>
+<main class="atlas-main">
+<header class="atlas-heading"><h1>Atlas <span>/</span> Terra</h1><p>Konsep perangkat genggam untuk mengambil foto, mendengarkan musik, dan membuka Terra. Putar model untuk melihat bagaimana kontrol fisik dan antarmuka layar bekerja bersama.</p><a href="https://www.figma.com/design/wk9kOcwTPmuqGD1WT8W6J5/-1-Project?node-id=0-1" target="_blank" rel="noopener noreferrer">Desain Figma</a></header>
+<div class="grid">
+<figure>
+<div id="stage" tabindex="0" aria-label="Viewer model Atlas 360 derajat" aria-describedby="tip"><div id="surface"></div><div id="pins"></div><p id="status" role="status">Memuat model Atlas…</p></div>
+<figcaption>
+<div class="controls" aria-label="Kontrol tampilan">
+<button class="control" data-view="angle" disabled>Sudut awal</button><button class="control" data-view="front" disabled>Depan</button><button class="control" data-view="rear" disabled>Belakang</button><button class="control" data-view="left" disabled>Kiri</button><button class="control" data-view="right" disabled>Kanan</button><button class="control" data-view="top" disabled>Atas</button><button class="control" data-view="bottom" disabled>Bawah</button>
+<button class="control" id="closer" aria-label="Perbesar" disabled>+</button><button class="control" id="farther" aria-label="Perkecil" disabled>−</button><button class="control" id="spin" aria-pressed="false" disabled>Putar otomatis</button><button class="control" id="show-pins" aria-pressed="true" disabled>Sembunyikan penanda</button>
+</div>
+<div id="tip">Seret atau gunakan tombol panah untuk memutar. Gulir atau cubit untuk zoom.</div>
+</figcaption>
+</figure>
+<section aria-label="Rincian Atlas">
+<h2>Rincian perangkat</h2>
+<div class="parts" id="parts" role="group" aria-label="Pilih komponen"></div>
+<div class="detail" aria-live="polite"><h3 id="part-label">Layar</h3><p id="part-text">Tampilan menu dari Figma.</p></div>
+<div class="camera-control" role="group" aria-label="Kontrol roda menu">
+<button class="control" id="wheel-prev" type="button" aria-label="Menu sebelumnya" disabled>−</button>
+<button class="control" id="wheel-next" type="button" aria-label="Menu berikutnya" disabled>+</button>
+<span>Menu layar: <strong id="menu-label" aria-live="polite">Menu ditutup</strong></span>
+</div>
+<div class="camera-control"><button class="control" id="flip" type="button" aria-pressed="false" disabled>Putar kamera 180°</button><span id="flip-label">Menghadap belakang</span></div>
+</section>
+</div>
+<section class="atlas-story" aria-labelledby="interaction-title">
+  <h2 id="interaction-title">Dari perangkat ke layar</h2>
+  <dl>
+    <div><dt>Roda menu</dt><dd>Roda oranye di sisi kiri membuka menu. Geser roda ke atas atau bawah untuk menggulir Terra, Camera, Music, dan Album.</dd></div>
+    <div><dt>Tombol di muka perangkat</dt><dd>Tombol silang mengarahkan navigasi. Tombol shutter mengambil foto, dan dua kali tekan mengembalikan layar ke Home sesuai anotasi desain.</dd></div>
+    <div><dt>Kamera putar</dt><dd>Gunakan kontrol kamera di viewer untuk mencoba pergerakan 180°. Pilih penanda komponen untuk melihat detail dari sudut yang sesuai.</dd></div>
+  </dl>
+</section>
+<details><summary>Lihat gambar referensi asli</summary><img loading="lazy" src="/assets/showcase/atlas-board.webp" alt="Desain Atlas Terra dari Figma, dengan tampak depan, belakang, kedua sisi, atas dan bawah"></details>
+</main>
+</body>
+</html>

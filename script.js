@@ -6,7 +6,7 @@ const variants = {
       bread: { rect: [61.81, 429.24, 305.47, 232, -103], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
       cheese: { rect: [61.8, 164.2, 305.47, 232, -90], shadow: "none" },
       beef: { rect: [202.34, 450.14, 305.47, 232, -75], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
-      receipt: { rect: [253.47, 315, 105.06, 214, -38], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      receipt: { rect: [253.47, 315, 105.06, 214, -38], layer: 1, shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
       fish: { rect: [217.78, 175.93, 305.47, 232, -84], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
     },
   },
@@ -46,7 +46,7 @@ const variants = {
       bread: { rect: [43.8, 442.18, 305.47, 232, -86], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
       cheese: { rect: [85.77, 184.94, 305.47, 232, -105], shadow: "none" },
       beef: { rect: [207.34, 457.23, 305.47, 232, -101], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
-      receipt: { rect: [253.47, 315, 105.06, 214, -38], shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
+      receipt: { rect: [253.47, 315, 105.06, 214, -38], layer: 1, shadow: "drop-shadow(0px 1px 2px rgba(0,0,0,0.25))" },
       fish: { rect: [177.79, 41.02, 512.19, 389, -103], shadow: "drop-shadow(0px -8px 21px rgba(0, 0, 0, 0.2))", motion: { x: 2, y: -2, angle: 1, skewX: 1, skewY: 1, duration: "1s" } },
     },
   },
@@ -86,7 +86,7 @@ function showVariant(name) {
     item.style.setProperty("--layer", layer ?? 0);
     item.style.setProperty("--shadow", shadow);
     item.toggleAttribute("data-active", Boolean(motion));
-    item.setAttribute("aria-pressed", String(item.dataset.item === name));
+    if (item instanceof HTMLButtonElement) item.setAttribute("aria-pressed", String(item.dataset.item === name));
 
     if (motion) {
       item.style.setProperty("--drift-x", motion.x + "px");
@@ -122,3 +122,130 @@ document.addEventListener("pointerdown", event => {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") showVariant("idle");
 });
+
+const stage = document.querySelector(".basket-stage");
+const resizeBasket = () => basket.style.setProperty("--basket-scale", Math.min(1.08, stage.clientWidth / 900));
+resizeBasket();
+new ResizeObserver(resizeBasket).observe(stage);
+
+const orbit = document.querySelector(".orbit");
+const orbitCopy = "VALLIANT WORKS  ✦  SELECTED PROJECTS  ✦  ";
+for (const [index, letter] of [...orbitCopy].entries()) {
+  const glyph = document.createElement("span");
+  glyph.textContent = letter;
+  glyph.style.setProperty("--orbit-angle", index * 360 / orbitCopy.length + "deg");
+  orbit.append(glyph);
+}
+
+const projects = {
+  unwritten: {
+    title: "Unwritten Studio",
+    type: "Creative software",
+    description: "A workspace for designing and animating in the same canvas.",
+    url: "https://palcchi.github.io/unwrittenstudio/",
+    views: [
+      { label: "Editor", file: "unwritten-editor", alt: "Atlas design in the Unwritten Studio editor" },
+      { label: "Workspace", file: "unwritten-home", alt: "Unwritten Studio workspace and featured Atlas design" },
+    ],
+  },
+  passflow: {
+    title: "PassFlow",
+    type: "Event platform",
+    description: "Registration, digital passes, and QR check-in for events.",
+    url: "https://passflow.my.id/",
+    views: [
+      { label: "Homepage", file: "passflow-home", alt: "PassFlow homepage with a fan of colourful event passes" },
+      { label: "Organizer", file: "passflow-organizer", alt: "PassFlow’s registration and check-in page for organizers" },
+    ],
+  },
+  atlas: {
+    title: "Atlas / Terra",
+    type: "Industrial design",
+    description: "A handheld device concept explored through industrial design drawings and a 3D mockup.",
+    url: "https://www.figma.com/design/wk9kOcwTPmuqGD1WT8W6J5/-1-Project?node-id=0-1",
+    views: [
+      { label: "3D render", file: "atlas-render", alt: "Front and rear 3D renders of the Atlas Terra device" },
+      { label: "Design board", file: "atlas-board", alt: "Atlas Terra original orthographic design board from Figma" },
+    ],
+  },
+};
+
+const tabs = [...document.querySelectorAll("[data-project]")];
+const viewButtons = [...document.querySelectorAll("[data-view]")];
+const panel = document.querySelector("#project-panel");
+const projectTitle = document.querySelector("#project-title");
+const media = document.querySelector("#project-image");
+const description = document.querySelector("#project-description");
+const projectType = document.querySelector("#project-type");
+const projectLink = document.querySelector(".project-link");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let activeProject = "unwritten";
+let activeView = 0;
+
+function changeView(index) {
+  const view = projects[activeProject].views[index];
+  if (activeView === index && media.getAttribute("src") === "assets/showcase/" + view.file + ".webp") return;
+  activeView = index;
+  media.src = "assets/showcase/" + view.file + ".webp";
+  media.alt = view.alt;
+  viewButtons.forEach((button, position) => button.setAttribute("aria-pressed", String(index === position)));
+}
+
+function changeTitle(title) {
+  projectTitle.setAttribute("aria-label", title);
+  if (reduceMotion.matches) {
+    projectTitle.textContent = title;
+    return;
+  }
+  const previous = projectTitle.getAttribute("data-title") || projectTitle.textContent;
+  projectTitle.setAttribute("data-title", title);
+  projectTitle.replaceChildren();
+  for (const [index, word] of title.split(" ").entries()) {
+    const chunk = document.createElement("span");
+    chunk.className = "type-word";
+    chunk.setAttribute("aria-hidden", "true");
+    for (const [letterIndex, glyph] of [...word].entries()) {
+      const letter = document.createElement("span");
+      letter.textContent = glyph;
+      letter.style.setProperty("--type-delay", (index * 24 + letterIndex * 15) + "ms");
+      chunk.append(letter);
+    }
+    if (index > 0) projectTitle.append(" ");
+    projectTitle.append(chunk);
+  }
+  if (previous !== title) projectTitle.animate([
+    { fontVariationSettings: '"wght" 400', letterSpacing: "-.035em" },
+    { fontVariationSettings: '"wght" 700', letterSpacing: "-.07em" },
+  ], { duration: 460, easing: "cubic-bezier(.18,.72,.25,1)" });
+}
+
+function selectProject(tab) {
+  if (activeProject === tab.dataset.project) return;
+  activeProject = tab.dataset.project;
+  const project = projects[activeProject];
+  tabs.forEach(button => {
+    button.setAttribute("aria-selected", String(button === tab));
+    button.tabIndex = button === tab ? 0 : -1;
+  });
+  panel.setAttribute("aria-labelledby", tab.id);
+  projectType.textContent = project.type;
+  description.textContent = project.description;
+  projectLink.href = project.url;
+  projectLink.firstChild.textContent = activeProject === "atlas" ? "Open Figma " : "Open project ";
+  changeTitle(project.title);
+  viewButtons.forEach((button, index) => { button.textContent = project.views[index].label; });
+  changeView(0);
+}
+
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectProject(tab));
+  tab.addEventListener("keydown", event => {
+    const destinations = { ArrowDown: (index + 1) % tabs.length, ArrowUp: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 };
+    if (!Object.hasOwn(destinations, event.key)) return;
+    event.preventDefault();
+    const next = tabs[destinations[event.key]];
+    selectProject(next);
+    next.focus();
+  });
+});
+viewButtons.forEach((button, index) => button.addEventListener("click", () => changeView(index)));

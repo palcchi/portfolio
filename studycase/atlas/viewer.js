@@ -19,7 +19,7 @@ const presets = {
   left: [-7, .16, 0], wheel: [-5.1, .55, 5.5], right: [7, .16, 0], top: [.05, 7, .08], bottom: [.05,-7,.45],
 };
 const parts = [
-  { id:'screen', name:'Layar', text:'Putaran roda membuka menu yang masuk dari tepi layar. Terra, Camera, Music, dan Album bergulir mengikuti roda.', normal:front, view:'front' },
+  { id:'screen', name:'Layar', text:'Layar awal berwarna putih. Roda di kiri membuka menu radial Terra, Camera, Music, dan Album.', normal:front, view:'front' },
   { id:'navigation', name:'Tombol navigasi', text:'Tombol silang oranye untuk berpindah arah di antarmuka.', normal:front, view:'front' },
   { id:'shutter', name:'Shutter dan Home', text:'Tombol untuk mengambil foto. Anotasi desain menetapkan dua kali tekan untuk kembali ke Home.', normal:front, view:'front' },
   { id:'terra', name:'Tombol Terra', text:'Tekan untuk menggunakan mikrofon dan berbicara dengan Terra AI.', normal:front, view:'front' },
@@ -61,7 +61,7 @@ async function start() {
   controls.enableDamping=!motion.matches;
   controls.update();
 
-  const gltf = await new GLTFLoader().loadAsync(new URL('./atlas-terra.glb', import.meta.url).href);
+  const gltf = await new GLTFLoader().loadAsync(new URL('./atlas.glb', import.meta.url).href);
   const subject=gltf.scene;
   scene.add(subject);
 
@@ -80,118 +80,76 @@ async function start() {
   lcdTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   display.material=display.material.clone();
   display.material.map=lcdTexture;
+  display.material.toneMapped=false;
   display.material.needsUpdate=true;
-  const menuItems=[
-    {name:'Terra', subtitle:'Voice assistant'},
-    {name:'Camera', subtitle:'Capture a moment'},
-    {name:'Music', subtitle:'Your tracks'},
-    {name:'Album', subtitle:'Photos and memories'},
-  ];
+  const menuItems=['Terra','Camera','Music','Album'];
   const detent=Math.PI/7;
   const reelLength=menuItems.length;
   let menuTarget=1, menuPosition=1, wheelAngle=0, drag=null;
   let menuOpen=false, menuReveal=0, menuDirty=false;
 
-  const menuAt=index=>menuItems[((index%reelLength)+reelLength)%reelLength];
-
-  function drawIcon(index) {
-    paint.beginPath();
-    if(index===0){
-      paint.moveTo(0,-10);paint.lineTo(0,10);
-      paint.moveTo(-10,0);paint.lineTo(10,0);
-      paint.moveTo(-6,-6);paint.lineTo(6,6);
-      paint.moveTo(-6,6);paint.lineTo(6,-6);
-    } else if(index===1){
-      paint.roundRect(-10,-7,20,14,3);
-      paint.moveTo(4,0);paint.arc(0,0,4,0,2*Math.PI);
-      paint.moveTo(-4,-7);paint.lineTo(-2,-10);paint.lineTo(3,-10);paint.lineTo(5,-7);
-    } else if(index===2){
-      paint.moveTo(-3,5);paint.lineTo(-3,-7);paint.lineTo(7,-10);paint.lineTo(7,2);
-      paint.moveTo(-3,5);paint.ellipse(-6,5,3,2.2,0,0,2*Math.PI);
-      paint.moveTo(7,2);paint.ellipse(4,2,3,2.2,0,0,2*Math.PI);
-    } else {
-      paint.roundRect(-10,-8,20,16,3);
-      paint.moveTo(-8,4);paint.lineTo(-3,-1);paint.lineTo(0,2);paint.lineTo(4,-2);paint.lineTo(8,3);
-      paint.moveTo(-2,-4);paint.arc(-4,-4,2,0,2*Math.PI);
-    }
-    paint.stroke();
-  }
+  const wrapIndex=index=>((index%reelLength)+reelLength)%reelLength;
+  const menuAt=index=>menuItems[wrapIndex(index)];
 
   function paintMenu() {
-    paint.drawImage(figmaScreen,0,0,217,165);
+    paint.fillStyle='#000';
+    paint.fillRect(0,0,217,165);
     paint.save();
     paint.beginPath();
     paint.roundRect(5,5,207,155,8);
     paint.clip();
-    const surface=paint.createLinearGradient(0,5,170,155);
-    surface.addColorStop(0,'#d8dad2');
-    surface.addColorStop(1,'#babfb5');
-    paint.fillStyle=surface;
+    paint.fillStyle='#fff';
     paint.fillRect(5,5,207,155);
-    paint.textBaseline='middle';
 
-    // The idle screen stays readable while the circular menu moves in and out.
-    paint.globalAlpha=1-menuReveal;
-    paint.fillStyle='#222820';
-    paint.font='750 25px system-ui';
-    paint.fillText('ATLAS',21,81);
-    paint.font='500 8px system-ui';
-    paint.fillText('Turn the wheel',23,106);
+    if(menuReveal>0){
+      paint.globalAlpha=menuReveal;
+      paint.fillStyle='#ccc';
+      paint.fillRect(5,5,207,155);
 
-    // The distance to the selected item controls angle, scale, and edge fade.
-    paint.globalAlpha=menuReveal;
-    paint.save();
-    paint.translate((menuReveal-1)*42,0);
-    paint.strokeStyle='#262b233a';
-    paint.lineWidth=.8;
-    paint.beginPath();
-    paint.ellipse(-19,83,60,70,0,-1.22,1.22);
-    paint.stroke();
-    for(let i=0;i<reelLength;i++){
-      const offset=((i-menuPosition+reelLength/2)%reelLength+reelLength)%reelLength-reelLength/2;
-      const angle=offset*.61;
-      const proximity=1-Math.min(1,Math.abs(offset));
-      const edgeOpacity=1-THREE.MathUtils.smoothstep(Math.abs(offset),1.32,1.98);
-      if(edgeOpacity<=.001)continue;
-      paint.save();
-      paint.translate(-21+Math.cos(angle)*61,83+Math.sin(angle)*67);
-      paint.rotate(angle*.42);
-      paint.scale(.78+.25*proximity,.78+.25*proximity);
-      paint.globalAlpha=menuReveal*edgeOpacity;
-      paint.font='650 9px system-ui';
-      const label=menuItems[i].name;
-      paint.fillStyle=proximity>.53?'#fa7043':'#20251f';
-      paint.beginPath();
-      paint.roundRect(-5,-7,paint.measureText(label).width+10,14,7);
-      paint.fill();
-      paint.fillStyle=proximity>.53?'#181b16':'#f2f3ec';
-      paint.fillText(label,0,0);
-      paint.restore();
-    }
-    paint.restore();
+      if(menuReveal>.999 && Math.abs(menuPosition-Math.round(menuPosition))<.001 && wrapIndex(Math.round(menuPosition))===1){
+        // The Camera detent has the original Figma LCD texture baked into the model.
+        paint.drawImage(figmaScreen,0,0,217,165);
+      } else {
+        paint.translate((menuReveal-1)*36,0);
+        paint.strokeStyle='#000';
+        paint.lineWidth=14;
+        paint.lineCap='round';
+        paint.beginPath();
+        paint.moveTo(1,54);
+        paint.lineTo(14,34);
+        paint.moveTo(12,67);
+        paint.lineTo(34,48);
+        paint.moveTo(2,147);
+        paint.lineTo(13,160);
+        paint.stroke();
 
-    // Crossfade the current and incoming detail instead of snapping the label.
-    const first=Math.floor(menuPosition);
-    const mix=menuPosition-first;
-    for(const [item,weight,offset] of [[first,1-mix,-mix],[first+1,mix,1-mix]]){
-      if(weight<.001)continue;
-      const index=((item%reelLength)+reelLength)%reelLength;
-      const entry=menuAt(item);
-      paint.save();
-      paint.translate((1-menuReveal)*12,offset*9);
-      paint.globalAlpha=menuReveal*weight;
-      paint.fillStyle='#222820';
-      paint.font='700 19px system-ui';
-      paint.fillText(entry.name,109,87);
-      paint.font='500 7px system-ui';
-      paint.fillText(entry.subtitle,110,105);
-      paint.translate(121,60);
-      paint.strokeStyle='#363d31';
-      paint.lineWidth=1.2;
-      paint.lineCap='round';
-      paint.lineJoin='round';
-      drawIcon(index);
-      paint.restore();
+        paint.fillStyle='#ff6b38';
+        paint.beginPath();
+        paint.arc(10,102,2.5,0,2*Math.PI);
+        paint.fill();
+
+        paint.textBaseline='middle';
+        paint.textAlign='center';
+        for(let i=0;i<reelLength;i++){
+          const offset=wrapIndex(i-menuPosition+reelLength/2)-reelLength/2;
+          const angle=offset*.43;
+          const focus=1-Math.min(1,Math.abs(offset));
+          const edgeOpacity=1-THREE.MathUtils.smoothstep(Math.abs(offset),1.75,2.02);
+          paint.save();
+          paint.translate(-4+Math.cos(angle)*27,102+Math.sin(angle)*47);
+          paint.rotate(angle*.8);
+          paint.globalAlpha=menuReveal*edgeOpacity;
+          paint.font=focus>.5?'600 11px system-ui':'400 9px system-ui';
+          const width=paint.measureText(menuItems[i]).width+9;
+          paint.fillStyle=focus>.5?'#ff6b38':'#000';
+          paint.beginPath();
+          paint.roundRect(-7,-7,width,14,7);
+          paint.fill();
+          paint.fillStyle='#fff';
+          paint.fillText(menuItems[i],width/2-7,.35);
+          paint.restore();
+        }
+      }
     }
     paint.restore();
     lcdTexture.needsUpdate=true;
@@ -200,7 +158,7 @@ async function start() {
   function showMenu(open) {
     menuOpen=open;
     menuDirty=true;
-    const label=open?menuAt(Math.round(menuTarget)).name:'Menu ditutup';
+    const label=open?menuAt(Math.round(menuTarget)):'Menu ditutup';
     if(elements.menuLabel.textContent!==label)elements.menuLabel.textContent=label;
   }
   function setMenu(position) {

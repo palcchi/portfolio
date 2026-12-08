@@ -1,0 +1,9 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/atlas", "destination": "/studycase/atlas", "permanent": true },
+    { "source": "/work/passflow", "destination": "/studycase/passflow", "permanent": true },
+    { "source": "/work/fishform", "destination": "/studycase/fishform", "permanent": true },
+    { "source": "/work/unwritten", "destination": "/studycase/unwritten-studio", "permanent": true }
+  ]
+}

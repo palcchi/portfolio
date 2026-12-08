@@ -133,7 +133,7 @@ const projects = {
     title: "Unwritten Studio",
     type: "Creative software",
     description: "A workspace for designing and animating in the same canvas.",
-    url: "/work/unwritten/",
+    url: "/studycase/unwritten-studio",
     views: [
       { label: "Editor", file: "unwritten-editor", alt: "Sora component project in the Unwritten Studio editor" },
       { label: "Workspace", file: "unwritten-home", alt: "Unwritten Studio project workspace" },
@@ -143,27 +143,27 @@ const projects = {
     title: "PassFlow",
     type: "Event platform",
     description: "Registration, digital passes, and QR check-in for events.",
-    url: "/work/passflow/",
+    url: "/studycase/passflow",
     views: [
       { label: "Homepage", file: "passflow-home", alt: "PassFlow homepage with a fan of colourful event passes" },
       { label: "Organizer", file: "passflow-organizer", alt: "PassFlow’s registration and check-in page for organizers" },
     ],
   },
   atlas: {
-    title: "Atlas / Terra",
+    title: "Atlas",
     type: "Industrial design",
     description: "A handheld device with a physical scroll wheel, animated screen, and rotating camera.",
-    url: "/atlas/",
+    url: "/studycase/atlas",
     views: [
-      { label: "3D render", file: "atlas-render", alt: "Front and rear 3D renders of the Atlas Terra device" },
-      { label: "Design board", file: "atlas-board", alt: "Atlas Terra original orthographic design board from Figma" },
+      { label: "3D render", file: "atlas-render", alt: "Front and rear 3D renders of the Atlas device" },
+      { label: "Design board", file: "atlas-board", alt: "Atlas original orthographic design board from Figma" },
     ],
   },
   fishform: {
     title: "Fishform",
     type: "Survey tool",
     description: "A survey experience that moves through one question at a time.",
-    url: "/work/fishform/",
+    url: "/studycase/fishform",
     views: [
       { label: "Start", file: "fishform-home", alt: "Fishform survey homepage" },
       { label: "Question", file: "fishform-question", alt: "Fishform question and response options" },

@@ -1,96 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="home-page">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Valliant Works is Pallian’s portfolio of product design, digital tools, and motion.">
-  <title>Valliant Works — Selected Projects</title>
+  <title>Valliant Works</title>
   <link rel="canonical" href="https://www.valliant.works/">
   <link rel="icon" href="assets/baby-shark.png" type="image/png">
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <script src="/basket.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#work">Skip to selected work</a>
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <header class="masthead">
-        <a class="wordmark" href="/">Valliant Works</a>
-        <nav aria-label="Primary"><a href="#work">Work</a><a href="/studycase/atlas">Atlas</a></nav>
-      </header>
+  <section class="hero" aria-labelledby="hero-title">
+    <header class="masthead">
+      <a class="wordmark" href="/">Valliant Works</a>
+      <nav aria-label="Primary"><a href="/about">About</a><a href="/contact">Contact</a></nav>
+    </header>
+    <main class="hero-layout">
       <h1 class="visually-hidden" id="hero-title">Valliant Works</h1>
-      <div class="hero-layout">
-        <div class="basket-stage">
-          <div class="basket" aria-label="Interactive shopping basket">
-            <img class="basket-image" src="assets/basket.webp" width="1050" height="700" alt="" fetchpriority="high">
-            <div class="basket-items">
-              <button class="basket-item" data-item="bread" type="button" aria-label="Lift the bread"><img src="assets/bread.webp" alt=""></button>
-              <button class="basket-item" data-item="cheese" type="button" aria-label="Lift the cheese"><img src="assets/cheese.webp" alt=""></button>
-              <button class="basket-item" data-item="beef" type="button" aria-label="Lift the beef"><img src="assets/beef.webp" alt=""></button>
-              <a class="basket-item" data-item="receipt" href="#work" aria-label="Open the selected work receipt">
-                <span class="receipt-paper" aria-hidden="true">
-                  <small>VALLIANT WORKS</small>
-                  <strong>Selected<br>work <b class="arrow arrow-diagonal"></b></strong>
-                  <span class="receipt-count">04 PROJECTS</span>
-                  <span class="barcode"></span>
-                </span>
-              </a>
-              <button class="basket-item" data-item="fish" type="button" aria-label="Lift the fish"><img src="assets/fish.webp" alt=""></button>
-            </div>
+      <div class="basket-stage">
+        <div class="basket" aria-hidden="true">
+          <img class="basket-image" src="/assets/basket.webp" width="1050" height="700" alt="" fetchpriority="high">
+          <div class="basket-items">
+            <span class="basket-item" data-item="bread"><img src="/assets/bread.webp" alt=""></span>
+            <span class="basket-item" data-item="cheese"><img src="/assets/cheese.webp" alt=""></span>
+            <span class="basket-item" data-item="beef"><img src="/assets/beef.webp" alt=""></span>
+            <span class="basket-item" data-item="fish"><img src="/assets/fish.webp" alt=""></span>
           </div>
+          <img class="basket-sticker sticker-star" src="/assets/sticker-star.webp" alt="">
+          <img class="basket-sticker sticker-spiral" src="/assets/sticker-spiral.webp" alt="">
+          <img class="basket-sticker sticker-flower" src="/assets/sticker-flower.webp" alt="">
         </div>
+        <nav class="basket-targets" aria-label="Explore the basket">
+          <a class="basket-target" data-item="bread" href="/studycase/atlas" aria-label="Atlas" title="Atlas"></a>
+          <a class="basket-target" data-item="cheese" href="/contact" aria-label="Contact" title="Contact"></a>
+          <a class="basket-target" data-item="beef" href="/studycase/unwritten-studio" aria-label="Unwritten Studio case study" title="Unwritten Studio"></a>
+          <a class="basket-target" data-item="fish" href="/about" aria-label="About" title="About"></a>
+        </nav>
       </div>
-    </section>
-
-    <section id="work" class="work" aria-labelledby="work-heading">
-      <div class="work-heading">
-        <h2 id="work-heading">Selected work<span>.</span></h2>
-        
-      </div>
-
-      <div class="work-grid">
-        <div class="project-list" role="tablist" aria-label="Selected projects" aria-orientation="vertical">
-          <button type="button" role="tab" id="work-unwritten" aria-controls="project-panel" aria-selected="true" data-project="unwritten">
-            <small>01</small><span>Unwritten Studio</span><i class="arrow arrow-diagonal" aria-hidden="true"></i>
-          </button>
-          <button type="button" role="tab" id="work-passflow" aria-controls="project-panel" aria-selected="false" tabindex="-1" data-project="passflow">
-            <small>02</small><span>PassFlow</span><i class="arrow arrow-diagonal" aria-hidden="true"></i>
-          </button>
-          <button type="button" role="tab" id="work-atlas" aria-controls="project-panel" aria-selected="false" tabindex="-1" data-project="atlas">
-            <small>03</small><span>Atlas</span><i class="arrow arrow-diagonal" aria-hidden="true"></i>
-          </button>
-          <button type="button" role="tab" id="work-fishform" aria-controls="project-panel" aria-selected="false" tabindex="-1" data-project="fishform">
-            <small>04</small><span>Fishform</span><i class="arrow arrow-diagonal" aria-hidden="true"></i>
-          </button>
-        </div>
-
-        <article class="project-panel" id="project-panel" role="tabpanel" aria-labelledby="work-unwritten" tabindex="0">
-          <figure>
-            <div class="project-media">
-              <img id="project-image" src="assets/showcase/unwritten-editor.webp" loading="lazy" alt="Sora component project in the Unwritten Studio editor">
-            </div>
-            <figcaption>
-              <div class="media-options" aria-label="Project images">
-                <button type="button" aria-pressed="true" data-view="0">Editor</button>
-                <button type="button" aria-pressed="false" data-view="1">Workspace</button>
-              </div>
-              <span id="project-type">Creative software</span>
-            </figcaption>
-          </figure>
-
-          <div class="project-copy">
-            <div>
-              <h3 id="project-title">Unwritten Studio</h3>
-              <p id="project-description">A workspace for designing and animating in the same canvas.</p>
-            </div>
-            <a class="project-link" href="/studycase/unwritten-studio">Project details <span class="arrow arrow-diagonal" aria-hidden="true"></span></a>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer"><span>Valliant Works</span><a href="https://www.instagram.com/ft.kiiro/" target="_blank" rel="noopener noreferrer">Instagram <span class="arrow arrow-diagonal" aria-hidden="true"></span></a></footer>
+    </main>
+  </section>
 </body>
 </html>

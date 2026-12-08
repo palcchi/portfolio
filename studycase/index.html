@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Valliant Works is Pallian’s portfolio of product design, digital tools, and motion.">
+  <title>Valliant Works — Selected Projects</title>
+  <link rel="canonical" href="https://www.valliant.works/studycase">
+  <link rel="icon" href="/assets/baby-shark.png" type="image/png">
+  <link rel="preload" href="/assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to selected work</a>
+  <header class="masthead masthead-page">
+    <a class="wordmark" href="/">Valliant Works</a>
+    <nav aria-label="Primary"><a href="/studycase">Work</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
+  </header>
+  <main>
+    <section id="work" class="work" aria-labelledby="work-heading">
+      <div class="work-heading">
+        <h1 id="work-heading">Selected work<span>.</span></h1>
+        
+      </div>
+
+      <div class="work-grid">
+        <div class="project-list" role="tablist" aria-label="Selected projects" aria-orientation="vertical">
+          <button type="button" role="tab" id="work-unwritten" aria-controls="project-panel" aria-selected="true" data-project="unwritten">
+            <small>01</small><span>Unwritten Studio</span><i class="arrow arrow-diagonal" aria-hidden="true"></i>
+          </button>
+          <button type="button" role="tab" id="work-passflow" aria-controls="project-panel" aria-selected="false" tabindex="-1" data-project="passflow">
+            <small>02</small><span>PassFlow</span><i class="arrow arrow-diagonal" aria-hidden="true"></i>
+          </button>
+          <button type="button" role="tab" id="work-atlas" aria-controls="project-panel" aria-selected="false" tabindex="-1" data-project="atlas">
+            <small>03</small><span>Atlas</span><i class="arrow arrow-diagonal" aria-hidden="true"></i>
+          </button>
+          <button type="button" role="tab" id="work-fishform" aria-controls="project-panel" aria-selected="false" tabindex="-1" data-project="fishform">
+            <small>04</small><span>Fishform</span><i class="arrow arrow-diagonal" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <article class="project-panel" id="project-panel" role="tabpanel" aria-labelledby="work-unwritten" tabindex="0">
+          <figure>
+            <div class="project-media">
+              <img id="project-image" src="/assets/showcase/unwritten-editor.webp" loading="lazy" alt="Sora component project in the Unwritten Studio editor">
+            </div>
+            <figcaption>
+              <div class="media-options" aria-label="Project images">
+                <button type="button" aria-pressed="true" data-view="0">Editor</button>
+                <button type="button" aria-pressed="false" data-view="1">Workspace</button>
+              </div>
+              <span id="project-type">Creative software</span>
+            </figcaption>
+          </figure>
+
+          <div class="project-copy">
+            <div>
+              <h2 id="project-title">Unwritten Studio</h2>
+              <p id="project-description">A workspace for designing and animating in the same canvas.</p>
+            </div>
+            <a class="project-link" href="/studycase/unwritten-studio">Project details <span class="arrow arrow-diagonal" aria-hidden="true"></span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Valliant Works</span><a href="https://www.instagram.com/ft.kiiro/" target="_blank" rel="noopener noreferrer">Instagram <span class="arrow arrow-diagonal" aria-hidden="true"></span></a></footer>
+</body>
+</html>

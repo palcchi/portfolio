@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Unwritten Studio — Valliant Works</title>
-  <meta name="description" content="A workspace for taking an interface from layout to motion.">
+  <meta name="description" content="A desktop web demo for designing interface layouts and animating the same frames in one project.">
   <link rel="canonical" href="https://www.valliant.works/studycase/unwritten-studio">
   <link rel="stylesheet" href="/styles.css">
   <script src="/script.js" defer></script>
@@ -17,23 +17,57 @@
   </header>
   <main class="case-main case-detail">
     <header class="case-header">
-      <p class="case-type">Creative software</p>
+      <p class="case-type">Creative software · Interactive demo</p>
       <h1>Unwritten Studio</h1>
-      <p>A workspace for taking an interface from layout to motion.</p>
-      <a class="project-link" href="https://palcchi.github.io/unwrittenstudio/">Open Unwritten Studio <span class="arrow" aria-hidden="true"></span></a>
+      <p>A desktop web demo for designing interface layouts and animating the same frames in one project.</p>
+      <a class="project-link" href="https://palcchi.github.io/unwrittenstudio/">Try the web demo <span class="arrow" aria-hidden="true"></span></a>
     </header>
     <figure class="case-cover"><img src="/assets/showcase/unwritten-editor.webp" alt="Sora artboards in the Unwritten Studio design canvas"></figure>
     <div class="case-narrative">
-      <section><p class="case-type">The problem</p><h2>A composition can lose its structure in the handoff.</h2><p>When layout and motion live in separate files, a designer has to rebuild the relationship between artboards, layers, and timing. Unwritten Studio explores how to keep that structure available from the first layout to the first motion pass.</p></section>
-      <section><p class="case-type">The approach</p><h2>Keep the canvas and timeline in one project.</h2><p>The design view keeps the composition, layer stack, and properties within reach. Switch to the motion workspace and the same project is available on a timeline. The Sora example shows how a multi-screen interface carries through to motion.</p></section>
+      <section>
+        <p class="case-type">The problem</p>
+        <h2>The cost of a separate animation file</h2>
+        <p>When a screen moves into a separate animation file, the designer may have to rebuild its layer hierarchy and keep two versions in sync. Changing a layout after animation begins makes that handoff harder to maintain.</p>
+      </section>
+      <section>
+        <p class="case-type">The goal</p>
+        <h2>Keep layout and motion in one project</h2>
+        <p>Unwritten Studio is for UI designers and motion designers who want to explore how an interface moves while its layout is still evolving. Each Motion composition references a Design frame and its layers. Nearby frames stay visible for context, while the timeline edits the active frame.</p>
+      </section>
     </div>
+    <section class="case-chapter" aria-labelledby="demo-features">
+      <div class="case-chapter-header">
+        <h2 id="demo-features">What works in the demo</h2>
+        <p>Start with a blank project or explore the built-in example.</p>
+      </div>
+      <dl class="case-feature-list">
+        <div><dt>Canvas and layers</dt><dd>Draw frames, shapes, and text, place images, and use the layer panel to group and reorder artwork. Snapping and alignment guides help position elements.</dd></div>
+        <div><dt>Responsive layout</dt><dd>Build horizontal and vertical stacks with gap and padding. Fixed, Hug, and Fill sizing, min/max bounds, wrapping, and constraints let cards and buttons adapt to their contents and frame size.</dd></div>
+        <div><dt>Reusable components</dt><dd>Create a main component and insert linked instances in the same project. Override individual fields, reset overrides, or detach an instance for independent editing.</dd></div>
+        <div><dt>Motion timeline</dt><dd>Animate layer properties with keyframes, adjust timing in the timeline, and shape transitions with easing curves. The original Design frame stays available when you return to the canvas.</dd></div>
+        <div><dt>Click-through prototypes</dt><dd>Link a layer to another frame and preview the interaction. Use this to test a short navigation flow between screens.</dd></div>
+        <div><dt>Export and backups</dt><dd>Export a frame as SVG, PNG, or JPEG, and export motion as an animated GIF. Project JSON backup and import let you move an editable project between browsers.</dd></div>
+      </dl>
+    </section>
     <section class="case-chapter" aria-labelledby="chapter-0">
-      <div class="case-chapter-header"><h2 id="chapter-0">From project to keyframes</h2><p>Open the Sora example, inspect its layers on the canvas, and switch to the motion timeline.</p></div>
+      <div class="case-chapter-header"><h2 id="chapter-0">Try it with two keyframes</h2><p>The screenshots show the Sora project from the workspace to the timeline. Use a fresh project to try the same Design-to-Motion flow.</p></div>
+      <ol class="case-steps">
+        <li><strong>Lay out a frame.</strong> Create a project, draw a frame, and place a shape or text layer inside it.</li>
+        <li><strong>Animate the same layer.</strong> Switch to Motion, select the layer, turn on Auto-key, and change Position X at the starting playhead. Move the playhead forward, set a second X value, and press Play.</li>
+        <li><strong>Take the result with you.</strong> Export the animation as a GIF or save a project JSON backup to reopen it later.</li>
+      </ol>
       <div class="case-gallery">
       <figure><a href="/assets/showcase/unwritten-home.webp"><img src="/assets/showcase/unwritten-home.webp" loading="lazy" alt="Unwritten Studio — Project workspace"></a><figcaption>Project workspace</figcaption></figure>
       <figure><a href="/assets/showcase/unwritten-editor.webp"><img src="/assets/showcase/unwritten-editor.webp" loading="lazy" alt="Unwritten Studio — Design canvas"></a><figcaption>Design canvas</figcaption></figure>
       <figure><a href="/assets/showcase/unwritten-motion.webp"><img src="/assets/showcase/unwritten-motion.webp" loading="lazy" alt="Unwritten Studio — Motion timeline"></a><figcaption>Motion timeline</figcaption></figure>
       </div>
+    </section>
+    <section class="case-chapter" aria-labelledby="demo-scope">
+      <div class="case-chapter-header"><h2 id="demo-scope">Demo scope and next steps</h2><p>The demo is designed for desktop browsers and stores projects in the browser where they were created. To hand off an editable project today, export its JSON backup and import it on the receiving device.</p></div>
+      <dl class="case-feature-list">
+        <div><dt>Team workflow</dt><dd>Real-time collaboration and shared libraries are future milestones.</dd></div>
+        <div><dt>Design system and motion depth</dt><dd>The roadmap explores component variants, richer prototype interactions, and video export.</dd></div>
+      </dl>
     </section>
     <a class="project-link back-work" href="/studycase">All case studies <span class="arrow" aria-hidden="true"></span></a>
   </main>

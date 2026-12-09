@@ -333,3 +333,29 @@ button { font: inherit; }
 
 .case-card.case-atlas .case-card-image img { height: 86%; width: 82%; object-fit: contain; }
 @media (max-width: 420px) { .masthead nav { gap: 14px; } .masthead nav a { font-size: 13px; } }
+
+.case-feature-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(18px, 5vw, 65px);
+  margin: 0;
+}
+.case-feature-list > div {
+  padding-block: 16px 20px;
+  border-top: 1px solid var(--line);
+}
+.case-feature-list dt {
+  margin-bottom: 6px;
+  font-size: clamp(19px, 2.2vw, 26px);
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+.case-feature-list dd, .case-steps {
+  color: var(--muted);
+  line-height: 1.58;
+}
+.case-feature-list dd { margin: 0; max-width: 56ch; }
+.case-steps { margin: 0 0 24px; padding-inline-start: 22px; max-width: 66ch; }
+.case-steps li + li { margin-top: 8px; }
+.case-steps strong { color: var(--ink); }
+@media (max-width: 670px) { .case-feature-list { grid-template-columns: 1fr; } }

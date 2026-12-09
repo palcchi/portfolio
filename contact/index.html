@@ -2,22 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#181714">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Contact Vallian Tito Aprilio about full-time creative design roles and collaborations.">
   <title>Contact — Valliant Works</title>
   <link rel="canonical" href="https://www.valliant.works/contact">
+  <link rel="icon" href="/assets/baby-shark.png" type="image/png">
+  <link rel="preload" href="/assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script src="/script.js" defer></script>
+  <script src="/kinetic.js" defer></script>
 </head>
-<body class="editorial-dark">
+<body class="contact-page">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="masthead masthead-page">
-    <a class="wordmark" href="/">Valliant Works</a>
+    <a class="wordmark" href="/" aria-label="Valliant Works, home">valliant<span class="wordmark-spark" aria-hidden="true">*</span></a>
     <nav aria-label="Primary"><a href="/studycase">Work</a><a href="/about">About</a><a href="/contact" aria-current="page">Contact</a></nav>
   </header>
-  <main class="case-main profile-page">
-    <header class="case-header">
-      <h1>Contact</h1>
+  <main id="main" tabindex="-1" class="case-main profile-page">
+    <header class="case-header" data-reveal>
+      <p class="case-type">Let’s talk</p>
+      <h1>make something<br><em>that moves.</em></h1>
       <p>I’m open to full-time creative design roles and collaborations in graphic design, motion, and digital products.</p>
     </header>
     <div class="profile-grid">
@@ -37,5 +42,17 @@
       </section>
     </div>
   </main>
+  <footer class="kinetic-footer">
+    <p class="footer-kicker">Have something in mind?</p>
+    <a class="footer-title" href="mailto:hello@valliant.works">let’s make<br><em>it happen.</em></a>
+    <div class="footer-meta">
+      <p>Vallian Tito Aprilio<br>Dumai, Indonesia · UTC+7</p>
+      <nav class="footer-links" aria-label="Connect">
+        <a href="mailto:hello@valliant.works">Email</a>
+        <a href="https://www.linkedin.com/in/vallian/">LinkedIn</a>
+        <a href="https://github.com/palcchi">GitHub</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

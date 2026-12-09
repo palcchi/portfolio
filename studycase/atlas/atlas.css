@@ -1,4 +1,3 @@
-.atlas-main { padding-top: clamp(34px, 6vw, 94px); }
 .atlas-heading { margin-bottom: 0; }
 .atlas-figure { margin: 0; }
 #stage {
@@ -6,7 +5,8 @@
   isolation: isolate;
   height: clamp(360px, 58vw, 650px);
   overflow: clip;
-  background: radial-gradient(ellipse closest-side at 50% 60%, #f3f3ef, transparent);
+  background: #f3f3f1;
+  border-radius: 20px;
 }
 #surface, #pins, #atlas-fallback { position: absolute; inset: 0; }
 #surface { cursor: grab; }
@@ -22,7 +22,7 @@
   top: 0;
   left: 0;
   height: 1px;
-  background: #77776d;
+  background: #747474;
   transform-origin: left center;
 }
 .annotation-line::before {
@@ -33,26 +33,27 @@
   border-radius: 50%;
   top: -2px;
   left: -2px;
-  background: #3c432e;
+  background: #111;
 }
 .annotation-label {
   position: absolute;
   top: 0;
   left: 0;
   width: clamp(66px, 17%, 170px);
-  padding: 3px 0;
+  padding: 6px 4px;
+  min-height: 44px;
   border: 0;
-  background: #ffffffde;
+  background: #fffffff0;
   color: var(--ink);
-  font: 650 clamp(11px, 1.35vw, 16px)/1.15 "Space Grotesk", system-ui, sans-serif;
+  font: 650 clamp(14px, 1.35vw, 16px)/1.2 "Space Grotesk", system-ui, sans-serif;
   text-align: left;
   cursor: pointer;
   pointer-events: auto;
 }
-.annotation-label:hover { color: var(--accent); }
+.annotation-label:hover { color: var(--case-accent); }
 .annotation-label strong { display: block; }
 .annotation-label small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--muted); }
-#status { position: absolute; inset: auto 12px 10px; margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
+#status { position: absolute; inset: auto 12px 10px; margin: 0; text-align: center; font-size: 14px; color: var(--muted); }
 #stage[data-fallback] #status { background: #fff; padding: 8px 12px; }
 .atlas-caption {
   border-top: 1px solid var(--line);
@@ -63,22 +64,23 @@
   gap: 12px;
   padding-top: 14px;
 }
-#tip { margin: 0; max-width: 46ch; color: var(--muted); font-size: 13px; }
+#tip { margin: 0; max-width: 46ch; color: var(--muted); font-size: 14px; }
 .controls, .atlas-menu { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .controls[hidden] { display: none; }
 .control {
-  min-height: 38px;
+  min-height: 44px;
+  min-width: 44px;
   padding: 6px 12px;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 999px;
   background: #fff;
   color: var(--ink);
-  font: 600 13px/1.1 "Space Grotesk", system-ui, sans-serif;
+  font: 600 14px/1.2 "Space Grotesk", system-ui, sans-serif;
   cursor: pointer;
 }
-.control[aria-pressed="true"], .control:hover { background: #eef1e7; border-color: #bac4aa; }
+.control[aria-pressed="true"], .control:hover:not(:disabled) { background: #ff6200; border-color: #ff6200; color: #111; }
 .control:disabled { opacity: .5; cursor: default; }
-.atlas-menu output { min-width: 76px; text-align: center; font-size: 12px; color: var(--muted); }
+.atlas-menu output { min-width: 76px; text-align: center; font-size: 14px; color: var(--muted); }
 .atlas-reference img { object-fit: contain; }
 @media (max-width: 680px) {
   .annotation-label small { display: none; }
@@ -86,14 +88,14 @@
 }
 
 body.case-atlas {
-  --ink: #251c17;
-  --muted: #615148;
-  --accent: #943c15;
-  --case-accent: #943c15;
-  --line: #d9c6b7;
-  background: #fcf5ec;
+  --ink: #111;
+  --muted: #575757;
+  --accent: #fe3c01;
+  --case-accent: #b82b00;
+  --line: #d7d7d4;
+  background: #fff;
 }
 .case-atlas #stage {
   margin-top: 22px;
-  background: radial-gradient(ellipse at 50% 62%, #f5d6bc, #fcf5ec 70%);
+  background: #f3f3f1;
 }

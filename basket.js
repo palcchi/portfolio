@@ -1,4 +1,7 @@
-if (location.hash === "#work") location.replace("/studycase");
+// The original basket remains an ordinary set of navigable links.
+(function () {
+"use strict";
+if (typeof document === "undefined") return;
 
 // Coordinates are in the original 571 × 857 Framer component before its 90° rotation.
 const variants = {
@@ -50,12 +53,26 @@ const variants = {
 };
 
 const basket = document.querySelector(".basket");
+const stage = document.querySelector(".basket-stage");
+const targets = document.querySelector(".basket-targets");
+if (!basket || !stage || !targets) return;
+
 const items = [...basket.querySelectorAll(".basket-item")];
+const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+const removers = [];
 let current = null;
+let disposed = false;
+
+function on(target, name, callback, options) {
+  target.addEventListener(name, callback, options);
+  removers.push(() => target.removeEventListener(name, callback, options));
+}
 
 showVariant("idle");
 
 function showVariant(name) {
+  if (reducedMotion?.matches ?? true) name = "idle";
+  if (!Object.prototype.hasOwnProperty.call(variants, name)) name = "idle";
   if (name === current) return;
   if (current !== null) basket.setAttribute("data-interacted", "");
   current = name;
@@ -64,6 +81,7 @@ function showVariant(name) {
   basket.style.setProperty("--basket-angle", variant.angle + "deg");
 
   for (const item of items) {
+    if (!variant.items[item.dataset.item]) continue;
     const { rect, shadow, layer, motion } = variant.items[item.dataset.item];
     const [x, y, width, height, angle] = rect;
     item.style.setProperty("--x", x + "px");
@@ -86,38 +104,58 @@ function showVariant(name) {
   }
 }
 
-const targets = document.querySelector(".basket-targets");
 for (const target of targets.querySelectorAll(".basket-target")) {
   const lift = () => showVariant(target.dataset.item);
-  target.addEventListener("pointerenter", event => {
+  on(target, "pointerenter", event => {
     if (event.pointerType === "mouse") lift();
   });
-  target.addEventListener("pointerleave", event => {
+  on(target, "pointerleave", event => {
     if (event.pointerType === "mouse") showVariant("idle");
   });
-  target.addEventListener("pointerdown", event => {
+  on(target, "pointerdown", event => {
     if (event.pointerType !== "mouse") lift();
-  });
-  target.addEventListener("focus", () => {
+  }, { passive: true });
+  on(target, "pointercancel", () => showVariant("idle"));
+  on(target, "focus", () => {
     if (target.matches(":focus-visible")) lift();
   });
 }
 
-targets.addEventListener("focusout", event => {
+on(targets, "focusout", event => {
   if (!targets.contains(event.relatedTarget)) showVariant("idle");
 });
-document.addEventListener("keydown", event => {
+on(document, "keydown", event => {
   if (event.key === "Escape") showVariant("idle");
 });
 
-const stage = document.querySelector(".basket-stage");
 function resizeBasket() {
+  if (!stage.clientWidth || !stage.clientHeight || disposed) return;
   const scale = Math.min(1.08, stage.clientWidth / 900, stage.clientHeight / 668);
   stage.style.setProperty("--basket-scale", scale);
 }
 resizeBasket();
-new ResizeObserver(resizeBasket).observe(stage);
+let observer;
+if (window.ResizeObserver) {
+  observer = new window.ResizeObserver(resizeBasket);
+  observer.observe(stage);
+} else on(window, "resize", resizeBasket, { passive: true });
 
-window.addEventListener("pageshow", event => {
+const resetMotion = () => showVariant("idle");
+if (reducedMotion?.addEventListener) on(reducedMotion, "change", resetMotion);
+else if (reducedMotion?.addListener) {
+  reducedMotion.addListener(resetMotion);
+  removers.push(() => reducedMotion.removeListener(resetMotion));
+}
+
+on(window, "pageshow", event => {
   if (event.persisted) showVariant("idle");
+  resizeBasket();
 });
+on(window, "pagehide", event => {
+  showVariant("idle");
+  if (event.persisted) return;
+  disposed = true;
+  observer?.disconnect();
+  for (const remove of removers) remove();
+});
+})();

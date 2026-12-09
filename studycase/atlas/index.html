@@ -2,30 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fcf5ec">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
   <title>Atlas — Valliant Works</title>
+  <meta name="description" content="Atlas is a handheld media player concept by Vallian Tito Aprilio, explored through an interactive 3D study of its controls, scroll wheel, and camera.">
   <link rel="canonical" href="https://www.valliant.works/studycase/atlas">
+  <link rel="icon" href="/assets/baby-shark.png" type="image/png">
+  <link rel="preload" href="/assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/studycase/atlas/atlas.css">
   <script src="/script.js" defer></script>
+  <script src="/kinetic.js" defer></script>
   <script type="module" src="/studycase/atlas/viewer.js"></script>
 </head>
 <body class="case-atlas">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="masthead masthead-page">
-    <a class="wordmark" href="/">Valliant Works</a>
+    <a class="wordmark" href="/" aria-label="Valliant Works, home">valliant<span class="wordmark-spark" aria-hidden="true">*</span></a>
     <nav aria-label="Primary"><a href="/studycase">Work</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
   </header>
-  <main class="case-main case-detail atlas-main">
-    <header class="case-header atlas-heading">
+  <main id="main" tabindex="-1" class="case-main case-detail atlas-main">
+    <header class="case-header atlas-heading" data-reveal>
       <p class="case-type">Industrial design · Product concept</p>
       <h1>Atlas</h1>
       <p>A pocket device concept for music, photos, and voice controls. Turn the orange wheel to explore how its physical controls shape the interface.</p>
     </header>
+    <dl class="case-meta">
+      <div><dt>Focus</dt><dd>Physical interaction</dd></div>
+      <div><dt>Format</dt><dd>Product concept</dd></div>
+      <div><dt>Explore</dt><dd>Interactive 3D study</dd></div>
+    </dl>
     <figure class="atlas-figure">
       <div id="stage" tabindex="0" aria-label="Interactive Atlas model" aria-describedby="tip">
         <div id="surface"></div>
-        <img id="atlas-fallback" hidden src="/assets/showcase/atlas-cutout.webp" alt="Atlas with a white display">
+        <img id="atlas-fallback" hidden src="/assets/showcase/atlas-cutout.webp" alt="Atlas with a white display" width="510" height="720" decoding="async">
         <div id="pins" role="group" aria-label="Atlas hardware callouts"></div>
         <p id="status" role="status">Loading the Atlas model…</p>
       </div>
@@ -43,7 +53,7 @@
         <p id="fallback-link" hidden><a href="/studycase/atlas/atlas.glb" download>Download the 3D model</a></p>
       </figcaption>
     </figure>
-    <div class="case-narrative">
+    <div class="case-narrative" data-reveal>
       <section><p class="case-type">The problem</p><h2>How much can a pocket device do with a few controls?</h2><p>Atlas explores the space between a camera, a music player, and a voice assistant. Its iPod-sized form leaves little room for controls, so each one needs a recognizable shape and a clear function.</p></section>
       <section><p class="case-type">The approach</p><h2>Give frequent actions their own controls.</h2><p>The layout gives the most frequent actions distinct shapes and positions. The display leaves navigation to a side wheel, while the front face keeps the directional pad and two dedicated buttons within reach.</p></section>
     </div>
@@ -61,7 +71,7 @@
     </section>
     <section class="case-chapter" aria-labelledby="atlas-reference">
       <div class="case-chapter-header"><h2 id="atlas-reference">Design reference</h2><p>The original orthographic study shows how the controls, camera hinge, and ports fit into the enclosure.</p></div>
-      <figure class="case-cover atlas-reference"><img loading="lazy" src="/assets/showcase/atlas-board.webp" alt="Atlas design board with front, rear, side, top, and bottom views"></figure>
+      <figure class="case-cover atlas-reference"><img loading="lazy" src="/assets/showcase/atlas-board.webp" alt="Atlas design board with front, rear, side, top, and bottom views" width="1080" height="947" decoding="async"></figure>
       <a class="project-link" href="https://www.figma.com/design/wk9kOcwTPmuqGD1WT8W6J5/-1-Project?node-id=0-1" target="_blank" rel="noopener noreferrer">Open the Figma design <span class="arrow" aria-hidden="true"></span></a>
     </section>
     <nav class="case-pagination" aria-label="More work">
@@ -69,5 +79,17 @@
       <a class="project-link" href="/studycase/unwritten-studio">Next: Unwritten Studio <span class="arrow" aria-hidden="true"></span></a>
     </nav>
   </main>
+  <footer class="kinetic-footer">
+    <p class="footer-kicker">Have something in mind?</p>
+    <a class="footer-title" href="mailto:hello@valliant.works">let’s make<br><em>it happen.</em></a>
+    <div class="footer-meta">
+      <p>Vallian Tito Aprilio<br>Dumai, Indonesia · UTC+7</p>
+      <nav class="footer-links" aria-label="Connect">
+        <a href="mailto:hello@valliant.works">Email</a>
+        <a href="https://www.linkedin.com/in/vallian/">LinkedIn</a>
+        <a href="https://github.com/palcchi">GitHub</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

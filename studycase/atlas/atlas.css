@@ -84,3 +84,16 @@
   .annotation-label small { display: none; }
   #stage { height: clamp(310px, 111vw, 445px); }
 }
+
+body.case-atlas {
+  --ink: #251c17;
+  --muted: #615148;
+  --accent: #943c15;
+  --case-accent: #943c15;
+  --line: #d9c6b7;
+  background: #fcf5ec;
+}
+.case-atlas #stage {
+  margin-top: 22px;
+  background: radial-gradient(ellipse at 50% 62%, #f5d6bc, #fcf5ec 70%);
+}

@@ -6,11 +6,6 @@
 .specialty-space { display: grid; justify-content: center; flex: none; padding-inline-start: .16em; box-sizing: border-box; }
 .specialty { width: max-content; }
 .art-title.is-introducing:not(.has-specialty) .specialty-space { display: none; }
-.art-title.is-introducing.preview-specialty .specialty-space {
-  position: absolute;
-  inset-inline-start: 100%;
-  display: grid;
-}
 .art-title.has-specialty .specialty-space { justify-content: start; overflow: clip; }
 .studio-intro { padding:clamp(80px,13vw,200px) 7vw; }
 .studio-intro p { font-size:clamp(36px,6.4vw,104px); max-width:19ch; line-height:1.02; letter-spacing:-.065em; }
@@ -38,8 +33,34 @@
   height: .84em;
   margin-block: .056em .112em;
 }
-.is-opening .art-brackets { animation: bracket-fade 400ms ease-out backwards; }
+.is-typing .art-brackets { visibility: hidden; }
+.hero-typing {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .1em;
+  font-size: .6em;
+  letter-spacing: 0;
+  animation: bracket-fade 280ms ease-out backwards;
+}
+.hero-typing > span { animation: typing-pulse 720ms ease-in-out infinite; }
+.hero-typing > span:nth-child(2) { animation-delay: 120ms; }
+.hero-typing > span:nth-child(3) { animation-delay: 240ms; }
+.is-morphing-brackets .object-insert::after { visibility: hidden; }
+.is-morphing-brackets .object-insert::before {
+  content: "•";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
 @keyframes bracket-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes typing-pulse {
+  0%, 65%, 100% { opacity: .42; transform: none; }
+  30% { opacity: 1; transform: translateY(-.11em); }
+}
 
 .intro-middle {
   display: block;

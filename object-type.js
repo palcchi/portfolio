@@ -3,6 +3,7 @@
   const cells = "duck goldfish tap screw cube toast egg tomato clock camera".split(" ");
   const readingHold = 2500;
   const specialtyHold = 4000;
+  const insertHold = 1000;
   const specialtyMorph = 700;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   if (!window.IntersectionObserver) return;
@@ -69,8 +70,9 @@
       const j = Math.floor(Math.random() * (i + 1));
       [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
     }
-    const photoIndex = pairs.findIndex(({ pair, next }) =>
+    const matchedPair = pairs.findIndex(({ pair, next }) =>
       pair.textContent.length === 2 && next.length === 2);
+    const photoIndex = matchedPair < 0 ? pairs.findIndex(({ pair, next }) => pair.textContent && next) : matchedPair;
     const settlePair = (pair, next) => {
       pair.textContent = next;
       pair.animate([{ transform: "scale(1.03, .96)" }, { transform: "none" }],
@@ -155,64 +157,48 @@
     const morphCreative = revealCorrection + correctionMorph + 850;
     after(morphCreative, () => morphWord(middle, "creative", 4, morphDuration));
     const openBrackets = morphCreative + morphDuration + 500;
+    const brackets = insert.parentElement;
+    const openingBracket = brackets.firstElementChild;
+    const closingBracket = brackets.lastElementChild;
+    const dots = document.createElement("span");
+    dots.className = "hero-typing";
+    ["•", "•", "•"].forEach(text => {
+      const dot = document.createElement("span");
+      dot.textContent = text;
+      dots.append(dot);
+    });
     after(openBrackets, () => {
       const top = middle.getBoundingClientRect().top;
       const bottom = roleWord.getBoundingClientRect().top;
       creative.textContent = middle.textContent;
       creative.hidden = false;
       middleRow.classList.remove("is-visible");
-      title.classList.add("is-opening");
+      brackets.parentElement.append(dots);
+      title.classList.add("is-opening", "is-typing");
       moveFrom(creative, 0, top - creative.getBoundingClientRect().top, 680);
       moveFrom(line, 0, bottom - roleWord.getBoundingClientRect().top, 680);
     });
 
-    // Give the bracket photo a short beat after its 400 ms fade.
-    const revealProduct = openBrackets + 1050;
-    const revealLetters = revealProduct + 380;
+    const revealProduct = openBrackets + 1480;
     after(revealProduct, () => {
-      specialty.textContent = "pr";
-      photo(specialty, 10);
-      title.classList.add("preview-specialty");
-    });
-    after(revealLetters, () => {
       const space = specialty.parentElement;
-      clearPhoto(specialty);
-      const chunks = ["pr", "od", "uc", "t"].map(text => {
-        const chunk = document.createElement("span");
-        chunk.className = "intro-glyph";
-        chunk.textContent = text;
-        chunk.style.visibility = "hidden";
-        return chunk;
-      });
-      specialty.replaceChildren(...chunks);
-      title.classList.replace("preview-specialty", "has-specialty");
+      title.classList.remove("is-typing");
+      title.classList.add("has-specialty", "is-morphing-brackets");
+      dots.remove();
 
-      const [lead, ...rest] = chunks;
       const width = space.getBoundingClientRect().width;
       const padding = getComputedStyle(space).paddingInlineStart;
-      const leadWidth = lead.getBoundingClientRect().width + parseFloat(padding);
-      const easing = "ease-out";
       space.animate([
-        { width: "0px", paddingInlineStart: "0px", easing },
-        { width: leadWidth + "px", paddingInlineStart: padding, offset: .32, easing: "ease-in-out" },
+        { width: "0px", paddingInlineStart: "0px" },
         { width: width + "px", paddingInlineStart: padding }
-      ], { duration: 880 });
-      lead.style.visibility = "";
-      lead.animate([
-        { scale: ".03", transformOrigin: "left center" },
-        { scale: "1", transformOrigin: "left center" }
-      ], { duration: 280, easing });
-
-      const pictures = [5, 6, 9];
-      const arrivals = [485, 640, 830];
-      const releases = [950, 830, 1020];
-      rest.forEach((chunk, index) => {
-        after(arrivals[index], () => {
-          chunk.style.visibility = "";
-          photo(chunk, pictures[index]);
-        });
-        after(releases[index], () => clearPhoto(chunk));
-      });
+      ], { duration: specialtyMorph, easing: "ease-in-out" });
+      openingBracket.textContent = "•";
+      closingBracket.textContent = "•";
+      specialty.textContent = "•••••••";
+      morphWord(openingBracket, "(", 0, morphDuration);
+      morphWord(closingBracket, ")", 4, morphDuration);
+      morphWord(specialty, "product", 10, specialtyMorph);
+      after(205, () => title.classList.remove("is-morphing-brackets"));
     });
 
     function finish() {
@@ -222,14 +208,17 @@
       creative.hidden = false;
       creative.getAnimations().forEach(animation => animation.cancel());
       line.remove();
+      dots.remove();
+      openingBracket.textContent = "(";
+      closingBracket.textContent = ")";
       specialty.parentElement.getAnimations().forEach(animation => animation.cancel());
-      title.classList.remove("is-introducing", "is-opening", "has-specialty", "preview-specialty");
+      title.classList.remove("is-introducing", "is-opening", "has-specialty", "is-typing", "is-morphing-brackets");
       introducing = false;
       syncLoop(1600);
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
     }
-    after(revealLetters + 1120, finish);
+    after(revealProduct + 820, finish);
     motion.addEventListener("change", finish);
     document.addEventListener("visibilitychange", finish);
   }
@@ -244,7 +233,7 @@
   function advanceInsert() {
     insertIndex = (insertIndex + 1) % 15;
     setPicture(insert, insertIndex);
-    after(readingHold, advanceInsert);
+    after(insertHold, advanceInsert);
   }
 
   function syncLoop(firstHold = specialtyHold) {
@@ -255,7 +244,7 @@
     specialty.textContent = "product";
     if (!inView || motion.matches || document.hidden) return;
 
-    after(readingHold, advanceInsert);
+    after(insertHold, advanceInsert);
     let index = 0;
     function advance() {
       index = (index + 1) % words.length;

@@ -4,10 +4,8 @@
 .art-title { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; pointer-events:none; font-size:min(13.2cqw,18cqh); font-weight:700; line-height:.84; letter-spacing:-.085em; }
 .art-period { color:#ff512a; }
 .art-insert { display:flex; gap:.07em; align-items:center; font-size:.8em; margin:.07em 0 .14em; }
-.insert-media { background: url("/assets/hero/objects.webp") left center / 1000% 100% no-repeat; mix-blend-mode:multiply; display:block; position:relative; width:.84em; height:.84em; overflow:hidden; }
 .studio-intro { padding:clamp(80px,13vw,200px) 7vw; }
 .studio-intro p { font-size:clamp(36px,6.4vw,104px); max-width:19ch; line-height:1.02; letter-spacing:-.065em; }
-.studio-intro img { display:inline-block; width:1.25em; height:.8em; object-fit:cover; vertical-align:baseline; }
 .studio-intro a { margin-top:2em; }
 .work-heading { margin-bottom:3vw; }
 .work-heading h2 { font-size:clamp(42px,7vw,112px); line-height:1; letter-spacing:-.07em; }
@@ -20,8 +18,6 @@
   .home-page .editorial-project-copy p:not(.editorial-label), .home-page .project-bottom > span:first-child { display:none; }
 }
 @media(prefers-reduced-motion:no-preference){
-  .insert-media { animation: object-loop 6s steps(10, jump-none) infinite; }
   .art-insert { animation:art-arrive .35s ease-out 1.45s backwards; }
 }
 @keyframes art-arrive { from { scale:0; opacity:0; } }
-@keyframes object-loop { from { background-position-x:0%; } to { background-position-x:100%; } }

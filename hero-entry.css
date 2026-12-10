@@ -1,43 +1,31 @@
-/* Both poses occupy the same letter slot. The final glyph sets its width. */
+.object-letter, .object-insert {
+  display: inline-block;
+  position: relative;
+}
+.object-letter.is-object {
+  color: transparent;
+  padding-inline: var(--shift);
+}
+.object-insert {
+  width: var(--size, .85em);
+  height: .82em;
+  vertical-align: -.05em;
+}
+.object-letter.is-object::after, .object-insert::after {
+  content: "";
+  position: absolute;
+  width: var(--size, .85em);
+  aspect-ratio: 1;
+  left: 50%;
+  bottom: -.035em;
+  translate: -50%;
+  background: var(--picture, url("/assets/hero/objects.webp")) var(--position, 0%) center / var(--fit, 1000% 100%) no-repeat;
+  mask: var(--mask, url("/assets/hero/silhouettes.png")) var(--position, 0%) center / var(--fit, 1000% 100%) no-repeat;
+}
+.object-letter.is-object::after { max-width: calc(100% + .07em); }
+.object-insert[data-objects^="bread"] { --picture: url("/assets/bread.webp"); --mask: none; --fit: contain; }
+.object-insert[data-objects^="basket"] { --picture: url("/assets/basket.webp"); --mask: none; --fit: contain; }
 @media (prefers-reduced-motion: no-preference) {
-  #hero-title .shape-slot {
-    display: inline-block;
-    position: relative;
-    animation: settle-letter 90ms ease-out var(--cut) backwards;
-  }
-
-  .shape-slot::before, .shape-slot::after {
-    content: "";
-    position: absolute;
-    width: .47em;
-    height: .47em;
-    left: 50%;
-    bottom: .09em;
-    translate: -50%;
-    visibility: hidden;
-    animation: hold-pose var(--hold) linear;
-  }
-
-  .shape-slot::after { animation-delay: var(--hold); }
-  .duck-fish { --hold:440ms; --cut:880ms; --first:0%; --second:11.1111%; }
-  .screw-tap { --hold:610ms; --cut:1220ms; --first:33.3333%; --second:22.2222%; }
-  .egg-clock { --hold:540ms; --cut:1080ms; --first:66.6667%; --second:88.8889%; }
-  .cube-camera { --hold:710ms; --cut:1420ms; --first:44.4444%; --second:100%; }
-
-  .shape-slot::before, .shape-slot::after {
-    background: url("/assets/hero/objects.webp") var(--first) center / 1000% 100% no-repeat;
-    mix-blend-mode: multiply;
-  }
-  .shape-slot::after { background-position-x:var(--second); }
-
-  @keyframes hold-pose {
-    0%, 91% { visibility: visible; scale: 1; }
-    100% { visibility: visible; scale: 1.06 .96; }
-  }
-
-  @keyframes settle-letter {
-    0% { color: transparent; }
-    1% { color: inherit; scale: .96 1.05; }
-    100% { color: inherit; scale: 1; }
-  }
+  .object-letter, .object-insert { transition: padding-inline 100ms ease-out, width 100ms ease-out; }
+  .object-letter.is-object, .object-insert { transform-origin: center 85%; }
 }

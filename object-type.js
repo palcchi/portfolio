@@ -168,9 +168,15 @@
 
     // Give the bracket photo a short beat after its 400 ms fade.
     const revealProduct = openBrackets + 1050;
+    const revealLetters = revealProduct + 380;
     after(revealProduct, () => {
+      specialty.textContent = "pr";
+      photo(specialty, 10);
+      title.classList.add("preview-specialty");
+    });
+    after(revealLetters, () => {
       const space = specialty.parentElement;
-      const pictures = [10, 5, 6, 9];
+      clearPhoto(specialty);
       const chunks = ["pr", "od", "uc", "t"].map(text => {
         const chunk = document.createElement("span");
         chunk.className = "intro-glyph";
@@ -179,28 +185,33 @@
         return chunk;
       });
       specialty.replaceChildren(...chunks);
-      title.classList.add("has-specialty");
+      title.classList.replace("preview-specialty", "has-specialty");
 
-      const width = space.getBoundingClientRect().width + "px";
+      const [lead, ...rest] = chunks;
+      const width = space.getBoundingClientRect().width;
       const padding = getComputedStyle(space).paddingInlineStart;
-      space.animate(
-        [{ width: "0px", paddingInlineStart: "0px" }, { width, paddingInlineStart: padding }],
-        { duration: 390, easing: "cubic-bezier(.35,.2,.25,1)" }
-      );
+      const leadWidth = lead.getBoundingClientRect().width + parseFloat(padding);
+      const easing = "ease-out";
+      space.animate([
+        { width: "0px", paddingInlineStart: "0px", easing },
+        { width: leadWidth + "px", paddingInlineStart: padding, offset: .32, easing: "ease-in-out" },
+        { width: width + "px", paddingInlineStart: padding }
+      ], { duration: 880 });
+      lead.style.visibility = "";
+      lead.animate([
+        { scale: ".03", transformOrigin: "left center" },
+        { scale: "1", transformOrigin: "left center" }
+      ], { duration: 280, easing });
 
-      const release = [500, 585, 440, 535];
-      chunks.forEach((chunk, index) => {
-        const show = () => {
+      const pictures = [5, 6, 9];
+      const arrivals = [485, 640, 830];
+      const releases = [950, 830, 1020];
+      rest.forEach((chunk, index) => {
+        after(arrivals[index], () => {
           chunk.style.visibility = "";
           photo(chunk, pictures[index]);
-          chunk.animate([
-            { scale: ".18", transformOrigin: "left center" },
-            { scale: "1", transformOrigin: "left center" }
-          ], { duration: index === 0 ? 190 : 125, easing: "ease-out" });
-        };
-        if (index === 0) show();
-        else after(255 + index * 35, show);
-        after(release[index], () => clearPhoto(chunk));
+        });
+        after(releases[index], () => clearPhoto(chunk));
       });
     });
 
@@ -212,13 +223,13 @@
       creative.getAnimations().forEach(animation => animation.cancel());
       line.remove();
       specialty.parentElement.getAnimations().forEach(animation => animation.cancel());
-      title.classList.remove("is-introducing", "is-opening", "has-specialty");
+      title.classList.remove("is-introducing", "is-opening", "has-specialty", "preview-specialty");
       introducing = false;
       syncLoop(1600);
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
     }
-    after(revealProduct + 760, finish);
+    after(revealLetters + 1120, finish);
     motion.addEventListener("change", finish);
     document.addEventListener("visibilitychange", finish);
   }

@@ -169,8 +169,7 @@
     // The fade lasts 400 ms, followed by a 1.1-second hold.
     const revealProduct = openBrackets + 1500;
     after(revealProduct, () => {
-      const brackets = insert.parentElement;
-      const left = brackets.getBoundingClientRect().left;
+      const space = specialty.parentElement;
       specialty.replaceChildren();
       const typing = ["p", "r", "o", "du", "c", "t"];
       const beats = [0, 100, 200, 305, 560, 665];
@@ -192,7 +191,12 @@
       photo(specialty, 10);
       specialty.style.setProperty("--size", ".84em");
       after(240, () => clearPhoto(specialty));
-      moveFrom(brackets, left - brackets.getBoundingClientRect().left, 0, 330);
+      const width = space.getBoundingClientRect().width;
+      const padding = getComputedStyle(space).paddingInlineStart;
+      space.animate(
+        [{ width: "0px", paddingInlineStart: "0px" }, { width: width + "px", paddingInlineStart: padding }],
+        { duration: 850, easing: "cubic-bezier(.35,.2,.25,1)" }
+      );
     });
 
     function finish() {
@@ -202,6 +206,7 @@
       creative.hidden = false;
       creative.getAnimations().forEach(animation => animation.cancel());
       line.remove();
+      specialty.parentElement.getAnimations().forEach(animation => animation.cancel());
       title.classList.remove("is-introducing", "is-opening", "has-specialty");
       introducing = false;
       syncLoop(1600);

@@ -131,7 +131,28 @@
         middleRow.classList.add("is-visible");
         roleWord.append(...reordered);
       }, 650);
-      photo(middle, 7);
+      // Keep each photo in the space of its letters and cut between two poses.
+      middle.replaceChildren();
+      const [first, center, end] = ["i ", "me", "an"].map(text => {
+        const pair = document.createElement("span");
+        pair.className = "intro-glyph";
+        pair.textContent = text;
+        middle.append(pair);
+        return pair;
+      });
+      first.style.visibility = "hidden";
+      photo(end, 7);
+      center.style.visibility = "hidden";
+      after(160, () => {
+        center.style.visibility = "";
+        photo(center, 6);
+      });
+      after(320, () => setPicture(end, 4));
+      after(490, () => {
+        first.style.visibility = "";
+        setPicture(center, 5);
+      });
+      after(730, () => clearPhoto(end));
       reordered.forEach((glyph, i) => {
         const offset = before[order[i]] - glyph.getBoundingClientRect().left;
         glyph.animate([{ transform: "translateX(" + offset + "px)" }, { transform: "none" }],
@@ -139,10 +160,12 @@
       });
       // Only two letters change. One photo covers the correction while the shared letters move.
       const changed = reordered.filter((glyph, i) => glyph.textContent !== "designer"[i]);
-      photo(changed[0], 6);
+      photo(changed[0], 0);
+      after(330, () => setPicture(changed[0], 3));
+      after(670, () => setPicture(changed[0], 9));
       changed[1].style.visibility = "hidden";
       after(correctionMorph, () => {
-        clearPhoto(middle);
+        clearPhoto(center);
         reordered.forEach((glyph, i) => { glyph.textContent = "designer"[i]; });
         clearPhoto(changed[0]);
         changed[1].style.visibility = "";

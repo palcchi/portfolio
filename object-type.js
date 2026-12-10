@@ -84,7 +84,20 @@
     after(duration, () => { slot.textContent = word; });
   }
   function playIntroduction() {
+    const creative = title.firstElementChild;
     const line = document.createElement("span");
+    const easing = "cubic-bezier(.22, 1, .36, 1)";
+    function reposition(change, duration) {
+      const rows = [creative, line];
+      const tops = rows.map(row => row.getBoundingClientRect().top);
+      change();
+      const offsets = rows.map((row, index) => tops[index] - row.getBoundingClientRect().top);
+      rows.forEach((row, index) => {
+        row.animate([{ transform: "translateY(" + offsets[index] + "px)" }, { transform: "none" }],
+          { duration, easing });
+      });
+    }
+
     line.setAttribute("aria-hidden", "true");
     title.classList.add("is-introducing");
     title.append(line);
@@ -111,14 +124,18 @@
     after(morphDuration, () => openingPair.replaceWith(...openingPair.childNodes));
     const revealCorrection = morphDuration + 2000;
     after(revealCorrection, () => {
-      middleRow.classList.add("is-visible");
       const before = role.map(glyph => glyph.getBoundingClientRect().left);
       const reordered = order.map(i => role[i]);
-      roleWord.append(...reordered);
+      reposition(() => {
+        middleRow.classList.add("is-visible");
+        roleWord.append(...reordered);
+      }, 650);
+      middleRow.animate([{ opacity: 0, transform: "translateY(.16em)" }, { opacity: 1, transform: "none" }],
+        { duration: 460, delay: 100, easing, fill: "backwards" });
       reordered.forEach((glyph, i) => {
         const offset = before[order[i]] - glyph.getBoundingClientRect().left;
         glyph.animate([{ transform: "translateX(" + offset + "px)" }, { transform: "none" }],
-          { duration: morphDuration, easing: "steps(5, end)" });
+          { duration: morphDuration, easing });
       });
       // Only two letters change. One photo covers the correction while the shared letters move.
       const changed = reordered.filter((glyph, i) => glyph.textContent !== "designer"[i]);
@@ -133,10 +150,11 @@
     const restoreProduct = revealCorrection + morphDuration + readingHold;
     after(restoreProduct, () => morphWord(middle, "product", 5));
     const openBrackets = restoreProduct + morphDuration + readingHold;
-    after(openBrackets, () => title.classList.add("is-opening"));
+    after(openBrackets, () => reposition(() => title.classList.add("is-opening"), 780));
 
     function finish() {
       cancelTimers();
+      creative.getAnimations().forEach(animation => animation.cancel());
       line.remove();
       title.classList.remove("is-introducing", "is-opening");
       introducing = false;
@@ -144,7 +162,7 @@
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
     }
-    after(openBrackets + 2200, finish);
+    after(openBrackets + 1050, finish);
     motion.addEventListener("change", finish);
     document.addEventListener("visibilitychange", finish);
   }

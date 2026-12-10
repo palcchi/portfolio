@@ -122,6 +122,7 @@
     openingPair.append(role[0], role[1]);
     photo(openingPair, 0);
     after(morphDuration, () => openingPair.replaceWith(...openingPair.childNodes));
+    const correctionMorph = 1000;
     const revealCorrection = morphDuration + 2000;
     after(revealCorrection, () => {
       const before = role.map(glyph => glyph.getBoundingClientRect().left);
@@ -130,9 +131,7 @@
         middleRow.classList.add("is-visible");
         roleWord.append(...reordered);
       }, 650);
-      // Hold the cut until the rising title has made room for the new line.
-      middleRow.animate([{ opacity: 0 }, { opacity: 1 }],
-        { duration: 360, easing: "step-end" });
+      photo(middle, 7);
       reordered.forEach((glyph, i) => {
         const offset = before[order[i]] - glyph.getBoundingClientRect().left;
         glyph.animate([{ transform: "translateX(" + offset + "px)" }, { transform: "none" }],
@@ -142,13 +141,14 @@
       const changed = reordered.filter((glyph, i) => glyph.textContent !== "designer"[i]);
       photo(changed[0], 6);
       changed[1].style.visibility = "hidden";
-      after(morphDuration, () => {
+      after(correctionMorph, () => {
+        clearPhoto(middle);
         reordered.forEach((glyph, i) => { glyph.textContent = "designer"[i]; });
         clearPhoto(changed[0]);
         changed[1].style.visibility = "";
       });
     });
-    const restoreProduct = revealCorrection + morphDuration + readingHold;
+    const restoreProduct = revealCorrection + correctionMorph + readingHold;
     after(restoreProduct, () => morphWord(middle, "product", 5));
     const openBrackets = restoreProduct + morphDuration + readingHold;
     after(openBrackets, () => reposition(() => title.classList.add("is-opening"), 780));

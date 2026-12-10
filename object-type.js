@@ -111,14 +111,19 @@
     const creative = title.firstElementChild;
     const line = document.createElement("span");
     const easing = "cubic-bezier(.22, 1, .36, 1)";
-    function reposition(change, duration, rows = [creative, line]) {
-      const tops = rows.map(row => row.getBoundingClientRect().top);
+    function reposition(change, duration, moveCreative = false) {
+      const roleTop = roleWord.getBoundingClientRect().top;
+      const creativeTop = creative.getBoundingClientRect().top;
       change();
-      const offsets = rows.map((row, index) => tops[index] - row.getBoundingClientRect().top);
-      rows.forEach((row, index) => {
-        row.animate([{ transform: "translateY(" + offsets[index] + "px)" }, { transform: "none" }],
-          { duration, easing });
-      });
+      const roleOffset = roleTop - roleWord.getBoundingClientRect().top;
+      const creativeOffset = creativeTop - creative.getBoundingClientRect().top;
+      // Anchor the visible role, since inserting a row changes its offset within line.
+      const slide = (element, offset) => element.animate(
+        [{ transform: "translateY(" + offset + "px)" }, { transform: "none" }],
+        { duration, easing: "cubic-bezier(.35, 0, .25, 1)" }
+      );
+      slide(line, roleOffset);
+      if (moveCreative) slide(creative, creativeOffset);
     }
 
     line.setAttribute("aria-hidden", "true");
@@ -179,7 +184,7 @@
         creative.hidden = false;
         middleRow.classList.remove("is-visible");
         title.classList.add("is-opening");
-      }, 780, [line]);
+      }, 780);
       morphIn(creative, "creative", [0, 4, 3, 2]);
     });
     // The last parenthesis finishes at 960 ms. Give it a beat before adding product.
@@ -188,7 +193,7 @@
       reposition(() => {
         middle.textContent = "product";
         middleRow.classList.add("is-visible");
-      }, 500);
+      }, 720, true);
       morphIn(middle, "product", [5, 6, 7, 9]);
     });
 
@@ -204,7 +209,7 @@
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
     }
-    after(revealProduct + 550, finish);
+    after(revealProduct + 780, finish);
     motion.addEventListener("change", finish);
     document.addEventListener("visibilitychange", finish);
   }

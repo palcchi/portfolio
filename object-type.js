@@ -179,9 +179,11 @@
       moveFrom(line, 0, bottom - roleWord.getBoundingClientRect().top, 680);
     });
 
-    const revealProduct = openBrackets + 2250;
+    const revealProduct = openBrackets + 1500;
     after(revealProduct, () => {
       const space = specialty.parentElement;
+      const [left, center, right] = Array.from(dots.children);
+      const anchors = [left, center, right].map(dot => dot.getBoundingClientRect());
       title.classList.remove("is-typing");
       title.classList.add("has-specialty", "is-morphing-brackets");
       dots.remove();
@@ -192,13 +194,24 @@
         { width: "0px", paddingInlineStart: "0px" },
         { width: width + "px", paddingInlineStart: padding }
       ], { duration: specialtyMorph, easing: "ease-in-out" });
-      openingBracket.textContent = "•";
-      closingBracket.textContent = "•";
-      specialty.textContent = "•••••••";
+      openingBracket.replaceChildren(left);
+      insert.append(center);
+      center.className = "insert-dot";
+      closingBracket.replaceChildren(right);
+      specialty.textContent = right.textContent;
+      [openingBracket, insert, closingBracket].forEach((element, index) => {
+        const to = element.getBoundingClientRect();
+        const from = anchors[index];
+        moveFrom(element, (from.left + from.right - to.left - to.right) / 2,
+          (from.top + from.bottom - to.top - to.bottom) / 2, 410);
+      });
       morphWord(openingBracket, "(", 0, morphDuration);
       morphWord(closingBracket, ")", 4, morphDuration);
       morphWord(specialty, "product", 10, specialtyMorph);
-      after(205, () => title.classList.remove("is-morphing-brackets"));
+      after(205, () => {
+        center.remove();
+        title.classList.remove("is-morphing-brackets");
+      });
     });
 
     function finish() {
@@ -209,6 +222,10 @@
       creative.getAnimations().forEach(animation => animation.cancel());
       line.remove();
       dots.remove();
+      insert.replaceChildren();
+      [openingBracket, insert, closingBracket].forEach(element => {
+        element.getAnimations().forEach(animation => animation.cancel());
+      });
       openingBracket.textContent = "(";
       closingBracket.textContent = ")";
       specialty.parentElement.getAnimations().forEach(animation => animation.cancel());

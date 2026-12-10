@@ -20,33 +20,43 @@
     <nav aria-label="Primary"><a href="/studycase">Works</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
   </header>
   <main id="main" tabindex="-1" class="case-main case-detail">
-    <header class="case-header" data-reveal>
-      <p class="case-type">Creative software · Interactive demo</p>
-      <h1>Unwritten<br><em>Studio</em></h1>
-      <p>A desktop web demo for designing interface layouts and animating the same frames in one project.</p>
-      <a class="project-link" href="https://palcchi.github.io/unwrittenstudio/">Try the web demo <span class="arrow" aria-hidden="true"></span></a>
-    </header>
+    <div class="case-split-hero">
+      <header class="case-header">
+        <p class="case-type">Unwritten Studio · Creative software</p>
+        <h1>Design the frame. <em>Animate it.</em></h1>
+        <p>A desktop editor that takes the same layers from a design canvas to a motion timeline.</p>
+        <a class="project-link" href="https://palcchi.github.io/unwrittenstudio/">Try the web demo <span class="arrow" aria-hidden="true"></span></a>
+      </header>
+      <figure class="case-walkthrough">
+        <video controls playsinline preload="none" width="1280" height="800" poster="/assets/showcase/unwritten-kinetic.webp" aria-label="Kinetic project walkthrough from Design to Motion">
+          <source src="/assets/showcase/unwritten-kinetic.mp4" type="video/mp4">
+          <source src="/assets/showcase/unwritten-kinetic.webm" type="video/webm">
+          <a href="/assets/showcase/unwritten-kinetic.mp4">Download the walkthrough</a>
+        </video>
+        <figcaption>The Kinetic sample opens on the Design canvas, plays its animation in Motion, then returns to Design.</figcaption>
+      </figure>
+    </div>
     <dl class="case-meta">
-      <div><dt>Focus</dt><dd>Interface + motion</dd></div>
-      <div><dt>Format</dt><dd>Desktop web demo</dd></div>
-      <div><dt>Storage</dt><dd>Local browser</dd></div>
+      <div><dt>My role</dt><dd>Product design &amp; front-end development</dd></div>
+      <div><dt>Project status</dt><dd>Interactive desktop web demo</dd></div>
+      <div><dt>Project files</dt><dd>Saved in the browser, portable via JSON</dd></div>
     </dl>
-    <div class="study-frames"><figure><img src="/assets/showcase/unwritten-editor.webp" alt="Sora artboards on the design canvas" loading="lazy"><figcaption>Design</figcaption></figure><figure><img src="/assets/showcase/unwritten-motion.webp" alt="Sora project in the motion timeline" loading="lazy"><figcaption>Animate</figcaption></figure></div>
-    <div class="case-narrative" data-reveal>
+    <div class="case-narrative">
       <section>
-        <p class="case-type">The problem</p>
-        <h2>The cost of a separate animation file</h2>
-        <p>When a screen moves into a separate animation file, the designer may have to rebuild its layer hierarchy and keep two versions in sync. Changing a layout after animation begins makes that handoff harder to maintain.</p>
+        <p class="case-type">One source for layout and motion</p>
+        <h2>Keep the original layer editable.</h2>
+        <p>A layout can change after the first animation pass. Each composition references its source frame and shares its layers. Motion values are stored on the composition, so a keyframe can move a layer during playback while its layout coordinates stay editable in Design.</p>
       </section>
       <section>
-        <p class="case-type">The goal</p>
-        <h2>Keep layout and motion in one project</h2>
-        <p>Unwritten Studio is for UI designers and motion designers who want to explore how an interface moves while its layout is still evolving. Each Motion composition references a Design frame and its layers. Nearby frames stay visible for context, while the timeline edits the active frame.</p>
+        <p class="case-type">Context during editing</p>
+        <h2>Keep nearby frames in view.</h2>
+        <p>A transition usually belongs to a sequence of screens. The viewport carries across the mode switch so those neighboring frames stay where you left them. The active frame supplies the timeline, and selecting a different frame switches the composition.</p>
       </section>
     </div>
-    <section class="case-chapter" aria-labelledby="demo-features">
+    <details class="case-notes">
+      <summary>Editor features and export formats</summary>
       <div class="case-chapter-header">
-        <h2 id="demo-features">What works in the demo</h2>
+        <h2>What works in the demo</h2>
         <p>Start with a blank project or explore the built-in example.</p>
       </div>
       <dl class="case-feature-list">
@@ -55,32 +65,31 @@
         <div><dt>Reusable components</dt><dd>Create a main component and insert linked instances in the same project. Override individual fields, reset overrides, or detach an instance for independent editing.</dd></div>
         <div><dt>Motion timeline</dt><dd>Animate layer properties with keyframes, adjust timing in the timeline, and shape transitions with easing curves. The original Design frame stays available when you return to the canvas.</dd></div>
         <div><dt>Click-through prototypes</dt><dd>Link a layer to another frame and preview the interaction. Use this to test a short navigation flow between screens.</dd></div>
-        <div><dt>Export and backups</dt><dd>Export a frame as SVG, PNG, or JPEG, and export motion as an animated GIF. Project JSON backup and import let you move an editable project between browsers.</dd></div>
+        <div><dt>Export and backups</dt><dd>Export a frame as SVG, PNG, or JPEG, and export motion as GIF, MP4, or WebM in supported browsers. Project JSON backup and import let you move an editable project between browsers.</dd></div>
       </dl>
-    </section>
+    </details>
     <section class="case-chapter" aria-labelledby="chapter-0">
-      <div class="case-chapter-header"><h2 id="chapter-0">Try it with two keyframes</h2><p>The screenshots show the Sora project from the workspace to the timeline. Use a fresh project to try the same Design-to-Motion flow.</p></div>
+      <div class="case-chapter-header"><h2 id="chapter-0">Try it with two keyframes</h2><p>Start with a blank project to see how one edit in Design becomes an animation in Motion.</p></div>
       <ol class="case-steps">
         <li><strong>Lay out a frame.</strong> Create a project, draw a frame, and place a shape or text layer inside it.</li>
         <li><strong>Animate the same layer.</strong> Switch to Motion, select the layer, turn on Auto-key, and change Position X at the starting playhead. Move the playhead forward, set a second X value, and press Play.</li>
-        <li><strong>Take the result with you.</strong> Export the animation as a GIF or save a project JSON backup to reopen it later.</li>
+        <li><strong>Take the result with you.</strong> Export the animation as a GIF or video, or save a JSON backup to reopen the editable project later.</li>
       </ol>
-      <div class="case-gallery">
-      <figure><a href="/assets/showcase/unwritten-home.webp"><img src="/assets/showcase/unwritten-home.webp" loading="lazy" alt="Unwritten Studio — Project workspace" width="1363" height="936" decoding="async"></a><figcaption>Project workspace</figcaption></figure>
-      <figure><a href="/assets/showcase/unwritten-editor.webp"><img src="/assets/showcase/unwritten-editor.webp" loading="lazy" alt="Unwritten Studio — Design canvas" width="1363" height="936" decoding="async"></a><figcaption>Design canvas</figcaption></figure>
-      <figure><a href="/assets/showcase/unwritten-motion.webp"><img src="/assets/showcase/unwritten-motion.webp" loading="lazy" alt="Unwritten Studio — Motion timeline" width="1363" height="936" decoding="async"></a><figcaption>Motion timeline</figcaption></figure>
+      <div class="study-frames">
+        <figure><img src="/assets/showcase/unwritten-editor.webp" alt="Sora artboards on the design canvas" width="1363" height="936" loading="lazy"><figcaption>Design canvas</figcaption></figure>
+        <figure><img src="/assets/showcase/unwritten-motion.webp" alt="The same Sora artboards beside the active frame’s timeline" width="1363" height="936" loading="lazy"><figcaption>Motion timeline</figcaption></figure>
       </div>
     </section>
     <section class="case-chapter" aria-labelledby="demo-scope">
       <div class="case-chapter-header"><h2 id="demo-scope">Demo scope and next steps</h2><p>The demo is designed for desktop browsers and stores projects in the browser where they were created. To hand off an editable project today, export its JSON backup and import it on the receiving device.</p></div>
       <dl class="case-feature-list">
         <div><dt>Team workflow</dt><dd>Real-time collaboration and shared libraries are future milestones.</dd></div>
-        <div><dt>Design system and motion depth</dt><dd>The roadmap explores component variants, richer prototype interactions, and video export.</dd></div>
+        <div><dt>Design system and motion depth</dt><dd>The roadmap explores component variants and richer prototype interactions.</dd></div>
       </dl>
     </section>
     <nav class="case-pagination" aria-label="More work">
       <a class="project-link" href="/studycase">All works</a>
-      <a class="project-link" href="/studycase/passflow">Next: Passflow <span class="arrow" aria-hidden="true"></span></a>
+      <a class="project-link" href="/studycase/atlas">Next: Atlas <span class="arrow" aria-hidden="true"></span></a>
     </nav>
   </main>
   <footer class="kinetic-footer">

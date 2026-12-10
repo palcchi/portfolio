@@ -497,3 +497,32 @@ main:focus { outline: none; }
 .frame-controls [aria-pressed="true"] { background: var(--ink); color: white; }
 .copy-email { margin-block: 1rem; }
 .contact-signature { font-family: Arial,sans-serif; }
+
+.editorial-heading > p:not(.editorial-label) { margin-top: 35px; max-width: 35ch; font-size: 1.25rem; color: var(--muted); }
+.editorial-heading > .project-link { margin-top: 14px; }
+
+.motion-work { margin-top: clamp(60px, 10vw, 140px); padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 84px; }
+.motion-videos { display: grid; grid-template-columns: minmax(0, 16fr) minmax(0, 5.0625fr); align-items: start; gap: clamp(18px, 4vw, 58px); }
+.motion-videos iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: var(--ink); }
+.motion-short iframe { aspect-ratio: 9 / 16; }
+.motion-videos figcaption { margin-top: 14px; }
+
+.case-split-hero { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.case-split-hero .case-header { margin: 0; }
+.case-split-hero .case-header h1 { max-width: 12ch; font-size: clamp(46px, 6.4vw, 102px); line-height: .94; }
+.case-split-hero .case-header > p:not(.case-type) { font-size: clamp(18px, 1.9vw, 27px); }
+.case-walkthrough video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 12px; background: var(--case-tint); }
+.case-walkthrough figcaption { margin-top: 12px; font-size: .875rem; color: var(--muted); }
+.case-notes { margin-block: 28px 0; }
+.case-notes > summary { display: list-item; cursor: pointer; width: fit-content; font-weight: 600; }
+.case-notes[open] > summary { margin-bottom: 24px; }
+.case-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 0; list-style: none; margin: 0 0 34px; }
+.case-stages li { padding: 18px 0; border-top: 1px solid var(--line); color: var(--muted); line-height: 1.55; }
+.case-stages strong { display: block; margin-bottom: .4rem; color: var(--ink); }
+
+@media (max-width: 760px) {
+  .case-split-hero, .motion-videos, .case-stages { grid-template-columns: minmax(0, 1fr); }
+  .motion-short { width: min(100%, 270px); }
+}
+.motion-videos h3 { margin-bottom: 6px; font-size: clamp(1rem, 2vw, 1.375rem); font-weight: 500; }
+.case-notes + .case-chapter { margin-top: clamp(45px, 8vw, 90px); }

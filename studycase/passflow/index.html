@@ -23,7 +23,7 @@
     <header class="case-header" data-reveal>
       <p class="case-type">Event registration and check-in</p>
       <h1>PassFlow</h1>
-      <p>PassFlow helps guests register and carry their passes, and gives event teams one place to manage entry.</p>
+      <p>One event flow, from setting up a ticket to checking a guest in at the door.</p>
       <a class="project-link" href="https://passflow.my.id/">Open PassFlow <span class="arrow" aria-hidden="true"></span></a>
     </header>
     <dl class="case-meta">
@@ -31,40 +31,34 @@
       <div><dt>Product</dt><dd>Event ticketing</dd></div>
       <div><dt>Experience</dt><dd>Guest + organizer</dd></div>
     </dl>
-    <div class="study-frames"><figure><img src="/assets/showcase/passflow-events.webp" alt="Event discovery screen" loading="lazy"><figcaption>Discover</figcaption></figure><figure><img src="/assets/showcase/passflow-detail.webp" alt="Event details and registration entry" loading="lazy"><figcaption>Review event</figcaption></figure><figure><img src="/assets/showcase/passflow-register.webp" alt="Guest registration form" loading="lazy"><figcaption>Register</figcaption></figure></div>
-    <div class="case-narrative" data-reveal>
-      <section><p class="case-type">The problem</p><h2>Registration and check-in need the same information</h2><p>Guests need clear event details and a pass they can find at the door. Event teams need the registration list, pass status, and scanner setup to agree during check-in.</p></section>
-      <section><p class="case-type">The approach</p><h2>Give both sides a view of the same event</h2><p>The public event page supports the guest’s decision to register. A separate organizer workspace groups the tasks needed to prepare the event and run entry. The pass connects the guest’s registration to the moment staff scan it.</p></section>
+    <div class="case-narrative">
+      <section><p class="case-type">The problem</p><h2>A ticket has two jobs.</h2><p>For a guest it needs to be easy to find after registration. For event staff it needs to identify the right registration at the scanner. The experience depends on keeping those two views tied to the same event.</p></section>
+      <section><p class="case-type">The design decision</p><h2>Make the pass the handoff.</h2><p>The guest-facing page focuses on date, venue, and ticket type. The organizer workspace groups setup and check-in. The issued or claimed pass carries the registration from one side to the other.</p></section>
     </div>
-    <section class="case-chapter" aria-labelledby="passflow-features">
-      <div class="case-chapter-header">
-        <h2 id="passflow-features">How PassFlow works</h2>
+    <section class="case-chapter" aria-labelledby="passflow-setup">
+      <div class="case-chapter-header"><h2 id="passflow-setup">01 / Set up the event</h2><p>Organizers create an event, configure pass types, and decide how guests receive credentials. Direct issuance and claims for printed credentials use the same event setup.</p></div>
+      <div class="case-gallery">
+        <figure><a href="/assets/showcase/passflow-create-event.webp"><img src="/assets/showcase/passflow-create-event.webp" loading="lazy" alt="PassFlow event setup form" width="1334" height="861" decoding="async"></a><figcaption>The event form gathers the details guests will need before registering.</figcaption></figure>
+        <figure><a href="/assets/showcase/passflow-pass-setup.webp"><img src="/assets/showcase/passflow-pass-setup.webp" loading="lazy" alt="PassFlow organizer pass configuration" width="1120" height="424" decoding="async"></a><figcaption>Pass configuration gives organizers a place to define how access is issued.</figcaption></figure>
       </div>
-      <dl class="case-feature-list">
-        <div><dt>Discover and register</dt><dd>Guests browse events, check the date, venue, and ticket type on the event page, then sign in or create an account to register.</dd></div>
-        <div><dt>Issue or claim a pass</dt><dd>Organizers configure pass types and choose between direct issuance and a claim flow for printed credentials. Guests can return to their account to find their digital pass.</dd></div>
-        <div><dt>Set up the event</dt><dd>The organizer workspace brings the event form, setup checklist, registration totals, and pass settings together so the team can see what remains before entry opens.</dd></div>
-        <div><dt>Scan at the door</dt><dd>Staff use scanner stations to check in guests by QR code. Organizers can follow check-in activity alongside registration totals in the event overview.</dd></div>
-      </dl>
     </section>
     <section class="case-chapter" aria-labelledby="chapter-0">
-      <div class="case-chapter-header"><h2 id="chapter-0">The guest journey</h2><p>Discover an event, review its details, and sign in to register.</p></div>
+      <div class="case-chapter-header"><h2 id="chapter-0">02 / Register and find the pass</h2><p>Guests review the details before signing in to register. After registration, their account gives them a place to return to for the digital pass.</p></div>
       <div class="case-gallery">
       <figure><a href="/assets/showcase/passflow-events.webp"><img src="/assets/showcase/passflow-events.webp" loading="lazy" alt="PassFlow — Discover events" width="1348" height="926" decoding="async"></a><figcaption>Discover events</figcaption></figure>
-      <figure><a href="/assets/showcase/passflow-detail.webp"><img src="/assets/showcase/passflow-detail.webp" loading="lazy" alt="PassFlow — Event details" width="1348" height="1306" decoding="async"></a><figcaption>Event details</figcaption></figure>
+      <figure><a href="/assets/showcase/passflow-detail.webp"><img src="/assets/showcase/passflow-detail.webp" loading="lazy" alt="PassFlow — Event details" width="1348" height="1306" decoding="async"></a><figcaption>Date, venue, and ticket information are visible before the guest starts registration.</figcaption></figure>
       <figure><a href="/assets/showcase/passflow-login.webp"><img src="/assets/showcase/passflow-login.webp" loading="lazy" alt="PassFlow — Sign in" width="1363" height="936" decoding="async"></a><figcaption>Sign in</figcaption></figure>
       <figure><a href="/assets/showcase/passflow-register.webp"><img src="/assets/showcase/passflow-register.webp" loading="lazy" alt="PassFlow — Create an account" width="1348" height="926" decoding="async"></a><figcaption>Create an account</figcaption></figure>
       </div>
     </section>
     <section class="case-chapter" aria-labelledby="chapter-1">
-      <div class="case-chapter-header"><h2 id="chapter-1">The organizer workspace</h2><p>Set up an event, configure ticket types, and follow check-in activity from one workspace.</p></div>
-      <div class="case-gallery">
-      <figure><a href="/assets/showcase/passflow-organizer.webp"><img src="/assets/showcase/passflow-organizer.webp" loading="lazy" alt="PassFlow — Organizer introduction" width="1348" height="2147" decoding="async"></a><figcaption>Organizer introduction</figcaption></figure>
-      <figure><a href="/assets/showcase/passflow-dashboard.webp"><img src="/assets/showcase/passflow-dashboard.webp" loading="lazy" alt="PassFlow — Organizer dashboard" width="1334" height="861" decoding="async"></a><figcaption>Organizer dashboard</figcaption></figure>
-      <figure><a href="/assets/showcase/passflow-event-overview.webp"><img src="/assets/showcase/passflow-event-overview.webp" loading="lazy" alt="PassFlow — Event overview" width="1334" height="861" decoding="async"></a><figcaption>Event overview</figcaption></figure>
-      <figure><a href="/assets/showcase/passflow-create-event.webp"><img src="/assets/showcase/passflow-create-event.webp" loading="lazy" alt="PassFlow — Create an event" width="1334" height="861" decoding="async"></a><figcaption>Create an event</figcaption></figure>
-      <figure><a href="/assets/showcase/passflow-pass-setup.webp"><img src="/assets/showcase/passflow-pass-setup.webp" loading="lazy" alt="PassFlow — Pass setup" width="1120" height="424" decoding="async"></a><figcaption>Pass setup</figcaption></figure>
-      </div>
+      <div class="case-chapter-header"><h2 id="chapter-1">03 / Check in at the door</h2><p>Staff scan the pass QR code at a station. The event overview lets organizers see check-in activity alongside registrations.</p></div>
+      <ol class="case-stages">
+        <li><strong>Guest presents the pass</strong>The digital pass carries the QR code used for entry.</li>
+        <li><strong>Staff scan the code</strong>The scanner station checks the pass against the event.</li>
+        <li><strong>Organizer reviews entry</strong>The event overview displays check-in activity and registration totals.</li>
+      </ol>
+      <figure class="case-cover"><img src="/assets/showcase/passflow-event-overview.webp" loading="lazy" alt="PassFlow organizer event overview" width="1334" height="861" decoding="async"></figure>
     </section>
     <nav class="case-pagination" aria-label="More work">
       <a class="project-link" href="/studycase">All works</a>

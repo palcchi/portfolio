@@ -7,6 +7,22 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   if (!window.IntersectionObserver) return;
 
+  const title = document.querySelector(".art-title");
+  if (title && !motion.matches && !document.hidden) {
+    title.dataset.beat = "engineer";
+    const correction = setTimeout(() => { title.dataset.beat = "correction"; }, 1800);
+    const finish = () => {
+      clearTimeout(correction);
+      clearTimeout(end);
+      delete title.dataset.beat;
+      motion.removeEventListener("change", finish);
+      document.removeEventListener("visibilitychange", finish);
+    };
+    const end = setTimeout(finish, 3300);
+    motion.addEventListener("change", finish);
+    document.addEventListener("visibilitychange", finish);
+  }
+
   function reset(slot) {
     const state = states.get(slot);
     clearTimeout(state.timer);

@@ -21,3 +21,16 @@
   .art-insert { animation:art-arrive .35s ease-out 1.45s backwards; }
 }
 @keyframes art-arrive { from { scale:0; opacity:0; } }
+
+.role-beat { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .art-title[data-beat] .role-final { display: none; }
+  .art-title[data-beat="engineer"] [data-beat="engineer"],
+  .art-title[data-beat="correction"] [data-beat="correction"] {
+    display: block;
+    animation: role-cut 120ms ease-out;
+  }
+  .art-title[data-beat] .object-letter { color: inherit; padding: 0; }
+  .art-title[data-beat] .object-letter::after { content: none; }
+}
+@keyframes role-cut { from { transform: scale(1.02, .97); } }

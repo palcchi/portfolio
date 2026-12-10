@@ -45,7 +45,7 @@
 }
 .food-egg { --cell: 66.6667%; }
 .food-toast { --cell: 55.5556%; }
-.food-cucumber::after { background: url("/assets/hero/cucumber.svg") center / contain no-repeat; mask: none; }
+.food-tomato { --cell: 77.7778%; }
 @media (forced-colors: active) {
   .food-glyph { color: CanvasText; }
   .food-glyph::after { display: none; }

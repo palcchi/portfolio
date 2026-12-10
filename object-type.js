@@ -111,7 +111,7 @@
     middleRow.className = "intro-middle";
     line.append(middleRow);
     const middle = document.createElement("span");
-    middle.textContent = "i mean";
+    middle.textContent = creative.textContent;
     middleRow.append(middle);
     const roleWord = document.createElement("span");
     line.append(roleWord);
@@ -154,18 +154,7 @@
       creative.hidden = true;
       middleRow.classList.add("is-visible");
       morphWord(roleWord, "designer", 6, specialtyMorph);
-      middle.replaceChildren();
-      ["i ", "me", "an"].forEach(text => {
-        const pair = document.createElement("span");
-        pair.className = "intro-glyph";
-        pair.textContent = text;
-        middle.append(pair);
-      });
-      middle.classList.add("correction-reveal");
-      const center = middle.children[1];
-      photo(center, 6);
-      after(720, () => setPicture(center, 5));
-      after(correctionMorph, () => clearPhoto(center));
+      morphWord(middle, "i mean", 7, correctionMorph);
     });
     after(revealCorrection + correctionMorph + 850, () => {
       reposition(() => { creative.hidden = false; }, 780, [line]);
@@ -175,10 +164,7 @@
       );
     });
     const restoreProduct = revealCorrection + correctionMorph + readingHold;
-    after(restoreProduct, () => {
-      middle.classList.remove("correction-reveal");
-      morphWord(middle, "product", 5);
-    });
+    after(restoreProduct, () => morphWord(middle, "product", 5));
     const openBrackets = restoreProduct + morphDuration + readingHold;
     after(openBrackets, () => reposition(() => title.classList.add("is-opening"), 780));
 

@@ -130,8 +130,9 @@
         middleRow.classList.add("is-visible");
         roleWord.append(...reordered);
       }, 650);
-      middleRow.animate([{ opacity: 0, transform: "translateY(.16em)" }, { opacity: 1, transform: "none" }],
-        { duration: 460, delay: 100, easing, fill: "backwards" });
+      // Hold the cut until the rising title has made room for the new line.
+      middleRow.animate([{ opacity: 0 }, { opacity: 1 }],
+        { duration: 360, easing: "step-end" });
       reordered.forEach((glyph, i) => {
         const offset = before[order[i]] - glyph.getBoundingClientRect().left;
         glyph.animate([{ transform: "translateX(" + offset + "px)" }, { transform: "none" }],

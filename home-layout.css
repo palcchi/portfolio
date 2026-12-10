@@ -3,7 +3,7 @@
 .art-stage { position: relative; height: 100svh; min-height: 520px; isolation: isolate; overflow: clip; container-type: size; }
 .art-title { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; pointer-events:none; font-size:min(13.2cqw,18cqh); font-weight:700; line-height:.84; letter-spacing:-.085em; }
 .art-period { color:#ff512a; }
-.art-insert { display:flex; gap:.07em; align-items:center; font-size:.8em; margin:.07em 0 .14em; }
+.art-insert { display:flex; gap:.06em; align-items:center; letter-spacing:0; font-size:.8em; margin:.07em 0 .14em; }
 .studio-intro { padding:clamp(80px,13vw,200px) 7vw; }
 .studio-intro p { font-size:clamp(36px,6.4vw,104px); max-width:19ch; line-height:1.02; letter-spacing:-.065em; }
 .studio-intro a { margin-top:2em; }

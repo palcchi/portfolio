@@ -8,7 +8,7 @@
 }
 .object-insert {
   width: var(--size, .85em);
-  height: .82em;
+  height: 1.18em;
   vertical-align: -.05em;
 }
 .object-letter.is-object::after, .object-insert::after {
@@ -17,14 +17,39 @@
   width: var(--size, .85em);
   aspect-ratio: 1;
   left: 50%;
-  bottom: -.035em;
-  translate: -50%;
+  top: 50%;
+  translate: -50% -50%;
   background: var(--picture, url("/assets/hero/objects.webp")) var(--position, 0%) center / var(--fit, 1000% 100%) no-repeat;
   mask: var(--mask, url("/assets/hero/silhouettes.png")) var(--position, 0%) center / var(--fit, 1000% 100%) no-repeat;
 }
-.object-letter.is-object::after { max-width: calc(100% + .07em); }
-.object-insert[data-objects^="bread"] { --picture: url("/assets/bread.webp"); --mask: none; --fit: contain; }
-.object-insert[data-objects^="basket"] { --picture: url("/assets/basket.webp"); --mask: none; --fit: contain; }
+.object-letter.is-object::after {
+  /* Account for the title’s negative tracking, which sits after each glyph. */
+  left: calc(50% + .04em);
+  max-width: calc(100% + .14em);
+}
+.food-glyph {
+  display: inline-block;
+  position: relative;
+  color: transparent;
+}
+.food-glyph::after {
+  content: "";
+  position: absolute;
+  width: .56em;
+  height: .56em;
+  left: calc(50% + .03em);
+  bottom: .18em;
+  translate: -50%;
+  background: url("/assets/hero/objects.webp") var(--cell) center / 1000% 100% no-repeat;
+  mask: url("/assets/hero/silhouettes.png") var(--cell) center / 1000% 100% no-repeat;
+}
+.food-egg { --cell: 66.6667%; }
+.food-toast { --cell: 55.5556%; }
+.food-cucumber::after { background: url("/assets/hero/cucumber.svg") center / contain no-repeat; mask: none; }
+@media (forced-colors: active) {
+  .food-glyph { color: CanvasText; }
+  .food-glyph::after { display: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .object-letter, .object-insert { transition: padding-inline 100ms ease-out, width 100ms ease-out; }
   .object-letter.is-object, .object-insert { transform-origin: center 85%; }

@@ -30,7 +30,7 @@
       slot.style.setProperty("--fit", sprite ? "1000% 100%" : "contain");
       slot.style.setProperty("--position", sprite ? (100 * cell / 9) + "%" : "center");
       const variation = Math.random();
-      slot.style.setProperty("--size", ((letter ? .58 : .78) + variation * .26) + "em");
+      slot.style.setProperty("--size", ((letter ? .70 : 1.12) + variation * .26) + "em");
       slot.style.setProperty("--shift", (.025 + variation * .075) + "em");
     }
     slot.animate?.([{ scale: "1.045 .96" }, { scale: "1 1" }], { duration: 100, easing: "ease-out" });

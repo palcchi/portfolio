@@ -152,7 +152,9 @@
       morphWord(roleWord, "designer", 6, specialtyMorph);
       morphWord(middle, "i mean", 7, correctionMorph);
     });
-    const openBrackets = revealCorrection + correctionMorph + 850;
+    const morphCreative = revealCorrection + correctionMorph + 850;
+    after(morphCreative, () => morphWord(middle, "creative", 4, morphDuration));
+    const openBrackets = morphCreative + morphDuration + 500;
     after(openBrackets, () => {
       const top = middle.getBoundingClientRect().top;
       const bottom = roleWord.getBoundingClientRect().top;
@@ -162,11 +164,10 @@
       title.classList.add("is-opening");
       moveFrom(creative, 0, top - creative.getBoundingClientRect().top, 680);
       moveFrom(line, 0, bottom - roleWord.getBoundingClientRect().top, 680);
-      after(170, () => morphWord(creative, "creative", 4, morphDuration));
     });
 
-    // The closing bracket settles at 1760 ms, then holds on its own.
-    const revealProduct = openBrackets + 2860;
+    // The fade lasts 400 ms, followed by a 1.1-second hold.
+    const revealProduct = openBrackets + 1500;
     after(revealProduct, () => {
       const brackets = insert.parentElement;
       const left = brackets.getBoundingClientRect().left;

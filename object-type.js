@@ -110,13 +110,14 @@
   function playIntroduction() {
     const creative = title.firstElementChild;
     const line = document.createElement("span");
-    const easing = "cubic-bezier(.22, 1, .36, 1)";
-    function reposition(change, duration) {
-      const roleTop = roleWord.getBoundingClientRect().top;
-      change();
-      const offset = roleTop - roleWord.getBoundingClientRect().top;
-      line.animate([{ transform: "translateY(" + offset + "px)" }, { transform: "none" }],
-        { duration, easing });
+    function splitSlide(element, x, y) {
+      const position = fraction => "translate(" + (x * fraction) + "px, " + (y * fraction) + "px)";
+      element.animate([
+        { transform: position(1) },
+        { transform: position(.62), offset: .27 },
+        { transform: position(.62), offset: .40 },
+        { transform: "none" }
+      ], { duration: 1280, easing: "ease-in-out" });
     }
 
     line.setAttribute("aria-hidden", "true");
@@ -181,33 +182,34 @@
       const source = document.createElement("span");
       source.className = "insert-source";
       source.textContent = pair.toString();
-      reposition(() => {
-        creative.hidden = false;
-        middleRow.classList.remove("is-visible");
-        title.classList.add("is-opening", "is-splitting");
-      }, 780);
+      const roleTop = roleWord.getBoundingClientRect().top;
+      creative.hidden = false;
+      creative.textContent = "i";
+      middleRow.classList.remove("is-visible");
+      title.classList.add("is-opening", "is-splitting");
+      splitSlide(line, 0, roleTop - roleWord.getBoundingClientRect().top);
+      splitSlide(creative, 0, correctionTop - creative.getBoundingClientRect().top);
       const destination = insert.getBoundingClientRect();
       const x = (pairBounds.left + pairBounds.width / 2) - (destination.left + destination.width / 2);
       const y = (pairBounds.top + pairBounds.height / 2) - (destination.top + destination.height / 2);
       insert.append(source);
-      insert.animate([
-        { transform: "translate(" + x + "px, " + y + "px)" },
-        { transform: "translate(" + x + "px, " + y + "px)", offset: .16 },
-        { transform: "none" }
-      ], { duration: 780, easing: "ease-in-out" });
-      after(125, () => {
+      splitSlide(insert, x, y);
+      after(345, () => {
         source.remove();
         setPicture(insert, 6);
+        photo(creative, 4);
+        photo(roleWord, 8);
       });
-      after(425, () => setPicture(insert, 0));
-      const rise = correctionTop - creative.getBoundingClientRect().top;
-      creative.animate([{ transform: "translateY(" + rise + "px)" }, { transform: "none" }],
-        { duration: 780, easing });
-      morphIn(creative, "creative", [0, 4, 3, 2]);
-      morphWord(roleWord, "i swear", 8, specialtyMorph);
+      after(740, () => {
+        setPicture(insert, 0);
+        clearPhoto(creative);
+        clearPhoto(roleWord);
+        morphIn(creative, "creative", [0, 4, 3, 2]);
+        morphWord(roleWord, "i swear", 8, specialtyMorph);
+      });
     });
     // Let the completed brackets hold on their own before the word cuts in.
-    const revealProduct = openBrackets + 1650;
+    const revealProduct = openBrackets + 2030;
     after(revealProduct, () => {
       title.classList.add("has-specialty");
       photo(specialty, 10);
@@ -221,6 +223,7 @@
 
     function finish() {
       cancelTimers();
+      clearPhoto(creative);
       creative.textContent = "creative";
       creative.hidden = false;
       creative.getAnimations().forEach(animation => animation.cancel());

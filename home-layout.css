@@ -34,6 +34,8 @@
 .is-opening .object-insert { animation: type-in 260ms ease-out 420ms backwards; }
 .is-opening .bracket-close { animation: type-in 200ms ease-out 720ms backwards; }
 .is-opening.is-splitting .object-insert { animation: none; }
+.is-splitting .bracket-open { animation-delay: 600ms; }
+.is-splitting .bracket-close { animation-delay: 1040ms; }
 .object-insert:has(.insert-source)::after { visibility: hidden; }
 .insert-source {
   position: absolute;

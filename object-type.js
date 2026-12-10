@@ -8,17 +8,86 @@
   if (!window.IntersectionObserver) return;
 
   const title = document.querySelector(".art-title");
-  if (title && !motion.matches && !document.hidden) {
-    title.dataset.beat = "engineer";
-    const correction = setTimeout(() => { title.dataset.beat = "correction"; }, 1800);
-    const finish = () => {
-      clearTimeout(correction);
-      clearTimeout(end);
-      delete title.dataset.beat;
+  let introducing = Boolean(title && !motion.matches && !document.hidden);
+
+  function playIntroduction() {
+    const line = document.createElement("span");
+    line.setAttribute("aria-hidden", "true");
+    title.classList.add("is-introducing");
+    title.append(line);
+    const timers = [];
+    function after(ms, callback) { timers.push(setTimeout(callback, ms)); }
+
+    function letters(word) {
+      return [...word].map(char => {
+        const glyph = document.createElement("span");
+        glyph.className = "intro-glyph";
+        glyph.textContent = char;
+        line.append(glyph);
+        return glyph;
+      });
+    }
+
+    const middle = letters("product");
+    line.append(document.createElement("br"));
+    const role = letters("engineer");
+    const period = document.createElement("span");
+    period.className = "art-period";
+    period.textContent = ".";
+    line.append(period);
+
+    function photo(glyph, cell) {
+      glyph.classList.add("object-letter", "is-object");
+      glyph.style.setProperty("--position", (cell * 100 / 9) + "%");
+      glyph.style.setProperty("--size", ".72em");
+    }
+    function clearPhoto(glyph) {
+      glyph.classList.remove("is-object");
+      glyph.style.removeProperty("--position");
+      glyph.style.removeProperty("--size");
+    }
+    function morph(glyphs, word) {
+      glyphs.forEach((glyph, i) => {
+        const next = word[i] || "";
+        if (glyph.textContent === next) return;
+        after(i * 38, () => photo(glyph, (i + 5) % 10));
+        after(255 + i * 38, () => {
+          glyph.textContent = next;
+          clearPhoto(glyph);
+        });
+      });
+    }
+    // Reuse every shared letter, including the g that moves across the i.
+    const order = [5, 0, 1, 3, 2, 4, 6, 7];
+    const creative = title.querySelector(".object-letter");
+    after(1000, () => {
+      photo(creative, 0);
+      after(260, () => clearPhoto(creative));
+      morph(middle, "i mean");
+      const before = role.map(glyph => glyph.getBoundingClientRect().left);
+      const reordered = order.map(i => role[i]);
+      reordered.forEach(glyph => line.insertBefore(glyph, period));
+      reordered.forEach((glyph, i) => {
+        const offset = before[order[i]] - glyph.getBoundingClientRect().left;
+        glyph.animate([{ transform: "translateX(" + offset + "px)" }, { transform: "none" }],
+          { duration: 270, easing: "steps(5, end)" });
+      });
+      morph(reordered, "designer");
+    });
+    after(2650, () => morph(middle, "product"));
+    after(3240, () => title.classList.add("is-opening"));
+
+    function finish() {
+      timers.forEach(clearTimeout);
+      line.remove();
+      clearPhoto(creative);
+      title.classList.remove("is-introducing", "is-opening");
+      introducing = false;
+      slots.forEach(sync);
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
-    };
-    const end = setTimeout(finish, 3300);
+    }
+    after(3760, finish);
     motion.addEventListener("change", finish);
     document.addEventListener("visibilitychange", finish);
   }
@@ -56,7 +125,7 @@
 
   function sync(slot) {
     reset(slot);
-    if (visible.has(slot) && !motion.matches && !document.hidden) {
+    if (!introducing && visible.has(slot) && !motion.matches && !document.hidden) {
       states.get(slot).timer = setTimeout(() => cut(slot), states.get(slot).delay);
     }
   }
@@ -71,6 +140,7 @@
     states.set(slot, { names: slot.dataset.objects.split(" "), index: 0, beat: 0, delay: (index % 6) * 160 });
     observer.observe(slot);
   });
+  if (introducing) playIntroduction();
   motion.addEventListener("change", () => slots.forEach(sync));
   document.addEventListener("visibilitychange", () => slots.forEach(sync));
 })();

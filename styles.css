@@ -42,11 +42,11 @@ main:focus { outline: none; }
 .skip:focus { transform: translateY(0); }
 
 /* Stable four-corner navigation, legible over white, orange, and black. */
-.masthead { position: fixed; inset: 0; z-index: 80; pointer-events: none; }
+.masthead { mix-blend-mode: difference; position: fixed; inset: 0; z-index: 80; pointer-events: none; }
 .masthead nav { display: contents; }
 .wordmark, .masthead nav a {
   position: absolute; display: inline-flex; align-items: center; min-height: 48px;
-  pointer-events: auto; color: #131411; background: #fff; border-radius: 3px; text-decoration: none; font-weight: 650;
+  pointer-events: auto; color: white; background: transparent; border-radius: 3px; text-decoration: none; font-weight: 650;
   font-size: 1.5rem; letter-spacing: -.055em; line-height: 1.15;
   padding: 6px 8px;
 }
@@ -55,7 +55,7 @@ main:focus { outline: none; }
 .masthead nav a:nth-child(1) { top: max(18px,env(safe-area-inset-top)); right: max(32px,env(safe-area-inset-right)); }
 .masthead nav a:nth-child(2) { bottom: max(18px,env(safe-area-inset-bottom)); left: max(32px,env(safe-area-inset-left)); }
 .masthead nav a:nth-child(3) { bottom: max(18px,env(safe-area-inset-bottom)); right: max(32px,env(safe-area-inset-right)); }
-.masthead :is(a:hover,a:focus-visible,a[aria-current="page"]) { color: #b32c00; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.masthead :is(a:hover,a:focus-visible,a[aria-current="page"]) { color: white; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
 .masthead a:focus-visible { outline-color: #1538ed; }
 .eyebrow, .editorial-label, .case-type, .footer-kicker { font-size: .875rem; font-weight: 500; line-height: 1.5; }
 .eyebrow, .editorial-label, .case-type { letter-spacing: -.01em; }

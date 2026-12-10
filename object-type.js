@@ -166,12 +166,12 @@
       moveFrom(line, 0, bottom - roleWord.getBoundingClientRect().top, 680);
     });
 
-    // The fade lasts 400 ms, followed by a 1.1-second hold.
-    const revealProduct = openBrackets + 1500;
+    // Give the bracket photo a short beat after its 400 ms fade.
+    const revealProduct = openBrackets + 1050;
     after(revealProduct, () => {
       const space = specialty.parentElement;
-      const typing = ["pr", "o", "du", "c", "t"];
-      const beats = [220, 480, 620, 825, 960];
+      const typing = ["pr", "o", "d", "u", "c", "t"];
+      const beats = [175, 340, 415, 490, 565, 640];
       const chunks = typing.map(text => {
         const chunk = document.createElement("span");
         chunk.className = "intro-glyph";
@@ -191,28 +191,26 @@
         if (index > 0) {
           keyframes.push({
             width: widths[index - 1] + "px", paddingInlineStart: padding,
-            offset: (beats[index] - 110) / duration, easing: "ease-out"
+            offset: (beats[index] - 65) / duration, easing: "ease-out"
           });
         }
-        keyframes.push({ width: width + "px", paddingInlineStart: padding, offset: beats[index] / duration });
+        keyframes.push({ width: width + "px", paddingInlineStart: padding, offset: (beats[index] - 24) / duration });
       });
+      keyframes.push({ ...keyframes.at(-1), offset: 1 });
       keyframes[0].easing = "ease-out";
       space.animate(keyframes, { duration });
 
-      const [lead, , middlePair] = chunks;
+      const [lead] = chunks;
       lead.style.visibility = "";
       photo(lead, 10);
       lead.animate([{ scale: ".15", transformOrigin: "left center" }, { scale: "1", transformOrigin: "left center" }],
         { duration: beats[0], easing: "ease-out" });
-      after(345, () => clearPhoto(lead));
+      after(245, () => {
+        clearPhoto(lead);
+        lead.animate([{ scale: "1 .96" }, { scale: "1" }], { duration: 110, easing: "ease-out" });
+      });
       chunks.slice(1).forEach((chunk, index) => {
-        after(beats[index + 1], () => {
-          chunk.style.visibility = "";
-          if (chunk === middlePair) {
-            photo(chunk, 5);
-            after(145, () => clearPhoto(chunk));
-          }
-        });
+        after(beats[index + 1], () => { chunk.style.visibility = ""; });
       });
     });
 
@@ -230,7 +228,7 @@
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
     }
-    after(revealProduct + 1100, finish);
+    after(revealProduct + 760, finish);
     motion.addEventListener("change", finish);
     document.addEventListener("visibilitychange", finish);
   }

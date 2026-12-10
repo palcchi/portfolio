@@ -29,8 +29,8 @@
     });
   }
 
-  function photo(glyph, cell) {
-    glyph.classList.add("object-letter", "is-object");
+  function setPicture(glyph, cell) {
+    for (const name of ["--picture", "--position", "--mask", "--fit"]) glyph.style.removeProperty(name);
     const groceries = ["basket", "bread", "fish", "cheese", "beef"];
     if (cell >= cells.length) {
       glyph.style.setProperty("--picture", 'url("/assets/' + groceries[cell - cells.length] + '.webp")');
@@ -39,6 +39,10 @@
     } else {
       glyph.style.setProperty("--position", (cell * 100 / 9) + "%");
     }
+  }
+  function photo(glyph, cell) {
+    setPicture(glyph, cell);
+    glyph.classList.add("object-letter", "is-object");
     glyph.style.setProperty("--size", ".72em");
   }
   function clearPhoto(glyph) {
@@ -47,11 +51,35 @@
     glyph.style.removeProperty("--size");
   }
   function morphWord(slot, word, cell) {
-    photo(slot, cell);
-    after(morphDuration, () => {
-      slot.textContent = word;
-      clearPhoto(slot);
+    const old = slot.textContent;
+    const pairs = [];
+    slot.replaceChildren();
+    for (let i = 0; i < Math.max(old.length, word.length); i += 2) {
+      const pair = document.createElement("span");
+      pair.className = "intro-glyph";
+      pair.textContent = old.slice(i, i + 2);
+      slot.append(pair);
+      const next = word.slice(i, i + 2);
+      if (pair.textContent !== next) pairs.push({ pair, next });
+    }
+    // Shuffle the timing without changing the reading order of the letters.
+    for (let i = pairs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+    }
+    const photoIndex = pairs.findIndex(({ pair, next }) =>
+      pair.textContent.length === 2 && next.length === 2);
+    pairs.forEach(({ pair, next }, i) => {
+      after(45 * i, () => {
+        if (i === photoIndex) {
+          photo(pair, cell);
+          after(220, () => { clearPhoto(pair); pair.textContent = next; });
+        } else {
+          pair.textContent = next;
+        }
+      });
     });
+    after(morphDuration, () => { slot.textContent = word; });
   }
   function playIntroduction() {
     const line = document.createElement("span");
@@ -74,8 +102,11 @@
 
     // Reuse every shared letter, including the g that moves across the i.
     const order = [5, 0, 1, 3, 2, 4, 6, 7];
-    photo(roleWord, 0);
-    after(morphDuration, () => clearPhoto(roleWord));
+    const openingPair = document.createElement("span");
+    roleWord.prepend(openingPair);
+    openingPair.append(role[0], role[1]);
+    photo(openingPair, 0);
+    after(morphDuration, () => openingPair.replaceWith(...openingPair.childNodes));
     const revealCorrection = morphDuration + 2000;
     after(revealCorrection, () => {
       middleRow.classList.add("is-visible");
@@ -121,6 +152,13 @@
   const words = ["product", "motion", "graphic"];
   let inView = false;
   let objectIndex = 10;
+  const insert = title.querySelector(".object-insert");
+  let insertIndex = 0;
+  function advanceInsert() {
+    insertIndex = (insertIndex + 1) % 15;
+    setPicture(insert, insertIndex);
+    after(readingHold, advanceInsert);
+  }
 
   function syncLoop() {
     if (introducing) return;
@@ -130,6 +168,7 @@
     specialty.textContent = "product";
     if (!inView || motion.matches || document.hidden) return;
 
+    after(readingHold, advanceInsert);
     let index = 0;
     function advance() {
       index = (index + 1) % words.length;

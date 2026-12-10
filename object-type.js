@@ -155,9 +155,15 @@
     after(revealCorrection, () => {
       const before = role.map(glyph => glyph.getBoundingClientRect().left);
       const reordered = order.map(i => role[i]);
+      const [d, , s] = reordered;
       reposition(() => {
         middleRow.classList.add("is-visible");
         roleWord.append(...reordered);
+        // Set the final widths under the photos so the word never snaps on reveal.
+        d.textContent = "d";
+        s.textContent = "s";
+        photo(d, 0);
+        photo(s, 6);
       }, 650);
       // Keep each photo in the space of its letters and cut between two poses.
       middle.replaceChildren();
@@ -181,23 +187,17 @@
         setPicture(center, 5);
       });
       after(730, () => clearPhoto(end));
+      const offsets = reordered.map((glyph, i) => before[order[i]] - glyph.getBoundingClientRect().left);
       reordered.forEach((glyph, i) => {
-        const offset = before[order[i]] - glyph.getBoundingClientRect().left;
+        const offset = offsets[i];
         glyph.animate([{ transform: "translateX(" + offset + "px)" }, { transform: "none" }],
-          { duration: morphDuration, easing });
+          { duration: 620, easing });
       });
-      // Only two letters change. One photo covers the correction while the shared letters move.
-      const changed = reordered.filter((glyph, i) => glyph.textContent !== "designer"[i]);
-      photo(changed[0], 0);
-      after(330, () => setPicture(changed[0], 3));
-      after(670, () => setPicture(changed[0], 9));
-      changed[1].style.visibility = "hidden";
-      after(correctionMorph, () => {
-        clearPhoto(center);
-        reordered.forEach((glyph, i) => { glyph.textContent = "designer"[i]; });
-        clearPhoto(changed[0]);
-        changed[1].style.visibility = "";
-      });
+      after(270, () => setPicture(d, 3));
+      after(390, () => setPicture(s, 9));
+      after(650, () => clearPhoto(d));
+      after(880, () => clearPhoto(s));
+      after(correctionMorph, () => clearPhoto(center));
     });
     const restoreProduct = revealCorrection + correctionMorph + readingHold;
     after(restoreProduct, () => morphWord(middle, "product", 5));

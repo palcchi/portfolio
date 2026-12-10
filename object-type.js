@@ -121,8 +121,6 @@
     period.textContent = ".";
     line.append(period);
 
-    // Reuse every shared letter, including the g that moves across the i.
-    const order = [5, 0, 1, 3, 2, 4, 6, 7];
     const creativePairs = ["cr", "ea", "ti", "ve"];
     creative.replaceChildren();
     const opening = creativePairs.map(text => {
@@ -152,18 +150,10 @@
     const correctionMorph = 1000;
     const revealCorrection = openingDuration + 2000;
     after(revealCorrection, () => {
-      const before = role.map(glyph => glyph.getBoundingClientRect().left);
-      const reordered = order.map(i => role[i]);
-      const [d, , s] = reordered;
       // The correction takes creative's existing line, so the role keeps its baseline.
       creative.hidden = true;
       middleRow.classList.add("is-visible");
-      roleWord.append(...reordered);
-      // Set the final widths under the photos so the word never snaps on reveal.
-      d.textContent = "d";
-      s.textContent = "s";
-      photo(d, 0);
-      photo(s, 6);
+      morphWord(roleWord, "designer", 6, specialtyMorph);
       middle.replaceChildren();
       ["i ", "me", "an"].forEach(text => {
         const pair = document.createElement("span");
@@ -175,16 +165,6 @@
       const center = middle.children[1];
       photo(center, 6);
       after(720, () => setPicture(center, 5));
-      const offsets = reordered.map((glyph, i) => before[order[i]] - glyph.getBoundingClientRect().left);
-      reordered.forEach((glyph, i) => {
-        const offset = offsets[i];
-        glyph.animate([{ transform: "translateX(" + offset + "px)" }, { transform: "none" }],
-          { duration: 620, easing });
-      });
-      after(270, () => setPicture(d, 3));
-      after(390, () => setPicture(s, 9));
-      after(650, () => clearPhoto(d));
-      after(880, () => clearPhoto(s));
       after(correctionMorph, () => clearPhoto(center));
     });
     after(revealCorrection + correctionMorph + 850, () => {

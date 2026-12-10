@@ -90,6 +90,23 @@
     });
     after(duration, () => { slot.textContent = word; });
   }
+  function morphIn(slot, word, pictures) {
+    slot.replaceChildren();
+    pictures.forEach((cell, index) => {
+      const pair = document.createElement("span");
+      const offset = index * 2;
+      pair.className = "intro-glyph";
+      pair.textContent = word.slice(offset, offset + 2);
+      slot.append(pair);
+      photo(pair, cell);
+      const direction = index % 2 === 0 ? -1 : 1;
+      pair.animate([{ transform: "translateX(" + (.12 * direction) + "em) scaleX(1.08)" },
+        { transform: "none" }], { duration: 440, easing: "ease-out" });
+      after(120 + index * 90, () => clearPhoto(pair));
+    });
+    after(480, () => { slot.textContent = word; });
+  }
+
   function playIntroduction() {
     const creative = title.firstElementChild;
     const line = document.createElement("span");
@@ -163,10 +180,7 @@
         middleRow.classList.remove("is-visible");
         title.classList.add("is-opening");
       }, 780, [line]);
-      creative.animate(
-        [{ opacity: 0, transform: "translateY(.08em)" }, { opacity: 1, transform: "none" }],
-        { duration: 280, easing: "ease-out" }
-      );
+      morphIn(creative, "creative", [0, 4, 3, 2]);
     });
     // The last parenthesis finishes at 960 ms. Give it a beat before adding product.
     const revealProduct = openBrackets + 1050;
@@ -175,10 +189,7 @@
         middle.textContent = "product";
         middleRow.classList.add("is-visible");
       }, 500);
-      middleRow.animate(
-        [{ opacity: 0, transform: "translateY(.08em)" }, { opacity: 1, transform: "none" }],
-        { duration: 280, delay: 120, easing: "ease-out", fill: "backwards" }
-      );
+      morphIn(middle, "product", [5, 6, 7, 9]);
     });
 
     function finish() {

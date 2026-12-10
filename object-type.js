@@ -164,29 +164,18 @@
         s.textContent = "s";
         photo(d, 0);
         photo(s, 6);
-      }, 650);
-      // Keep each photo in the space of its letters and cut between two poses.
+      }, 780);
       middle.replaceChildren();
-      const [first, center, end] = ["i ", "me", "an"].map(text => {
+      ["i ", "me", "an"].forEach(text => {
         const pair = document.createElement("span");
         pair.className = "intro-glyph";
         pair.textContent = text;
         middle.append(pair);
-        return pair;
       });
-      first.style.visibility = "hidden";
-      photo(end, 7);
-      center.style.visibility = "hidden";
-      after(160, () => {
-        center.style.visibility = "";
-        photo(center, 6);
-      });
-      after(320, () => setPicture(end, 4));
-      after(490, () => {
-        first.style.visibility = "";
-        setPicture(center, 5);
-      });
-      after(730, () => clearPhoto(end));
+      middle.classList.add("correction-reveal");
+      const center = middle.children[1];
+      photo(center, 6);
+      after(720, () => setPicture(center, 5));
       const offsets = reordered.map((glyph, i) => before[order[i]] - glyph.getBoundingClientRect().left);
       reordered.forEach((glyph, i) => {
         const offset = offsets[i];
@@ -200,7 +189,10 @@
       after(correctionMorph, () => clearPhoto(center));
     });
     const restoreProduct = revealCorrection + correctionMorph + readingHold;
-    after(restoreProduct, () => morphWord(middle, "product", 5));
+    after(restoreProduct, () => {
+      middle.classList.remove("correction-reveal");
+      morphWord(middle, "product", 5);
+    });
     const openBrackets = restoreProduct + morphDuration + readingHold;
     after(openBrackets, () => reposition(() => title.classList.add("is-opening"), 780));
 

@@ -156,17 +156,30 @@
       morphWord(roleWord, "designer", 6, specialtyMorph);
       morphWord(middle, "i mean", 7, correctionMorph);
     });
-    after(revealCorrection + correctionMorph + 850, () => {
-      reposition(() => { creative.hidden = false; }, 780, [line]);
+    const openBrackets = revealCorrection + correctionMorph + 850;
+    after(openBrackets, () => {
+      reposition(() => {
+        creative.hidden = false;
+        middleRow.classList.remove("is-visible");
+        title.classList.add("is-opening");
+      }, 780, [line]);
       creative.animate(
         [{ opacity: 0, transform: "translateY(.08em)" }, { opacity: 1, transform: "none" }],
-        { duration: 280, delay: 170, easing: "ease-out", fill: "backwards" }
+        { duration: 280, easing: "ease-out" }
       );
     });
-    const restoreProduct = revealCorrection + correctionMorph + readingHold;
-    after(restoreProduct, () => morphWord(middle, "product", 5));
-    const openBrackets = restoreProduct + morphDuration + readingHold;
-    after(openBrackets, () => reposition(() => title.classList.add("is-opening"), 780));
+    // The last parenthesis finishes at 960 ms. Give it a beat before adding product.
+    const revealProduct = openBrackets + 1050;
+    after(revealProduct, () => {
+      reposition(() => {
+        middle.textContent = "product";
+        middleRow.classList.add("is-visible");
+      }, 500);
+      middleRow.animate(
+        [{ opacity: 0, transform: "translateY(.08em)" }, { opacity: 1, transform: "none" }],
+        { duration: 280, delay: 120, easing: "ease-out", fill: "backwards" }
+      );
+    });
 
     function finish() {
       cancelTimers();
@@ -180,7 +193,7 @@
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
     }
-    after(openBrackets + 1050, finish);
+    after(revealProduct + 550, finish);
     motion.addEventListener("change", finish);
     document.addEventListener("visibilitychange", finish);
   }

@@ -118,6 +118,17 @@
     title.classList.add("is-introducing");
     title.append(intro);
 
+    function fitLines() {
+      const available = title.clientWidth * .94;
+      rows.forEach(row => {
+        row.style.setProperty("--line-fit", Math.min(1, available / Math.max(1, row.offsetWidth)));
+      });
+    }
+    fitLines();
+    const lineSizes = new ResizeObserver(fitLines);
+    lineSizes.observe(title);
+    rows.forEach(row => lineSizes.observe(row));
+
     const interval = readingHold + specialtyMorph;
     phrases.slice(1).forEach((phrase, index) => {
       after(readingHold + index * interval, () => {
@@ -127,6 +138,7 @@
     });
     const openBrackets = readingHold + (phrases.length - 1) * interval;
     after(openBrackets, () => {
+      lineSizes.disconnect();
       intro.remove();
       title.classList.add("is-opening");
       morphIn(creative, "creative", [0, 4, 3, 2]);
@@ -147,6 +159,7 @@
 
     function finish() {
       cancelTimers();
+      lineSizes.disconnect();
       intro.remove();
       creative.textContent = "creative";
       role.textContent = "designer";

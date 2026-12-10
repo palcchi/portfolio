@@ -474,3 +474,26 @@ main:focus { outline: none; }
 [data-variant="beef"] .sticker-flower { --sticker-x: 13px; --sticker-y: 21px; --sticker-turn: -9deg; }
 [data-variant="fish"] .sticker-flower { --sticker-x: 29px; --sticker-y: 32px; --sticker-turn: 26deg; }
 [data-variant="fish"] .sticker-spiral { --sticker-x: -17px; --sticker-y: -14px; --sticker-turn: -10deg; }
+
+.editorial-cover img { grid-area: 1 / 1; }
+.editorial-cover .detail-frame { visibility: hidden; }
+@media (hover: hover) and (pointer: fine) {
+  .editorial-project-link:hover .detail-frame { visibility: visible; }
+  .editorial-project-link:hover .editorial-cover img:first-child { visibility: hidden; }
+}
+.editorial-project-link:focus-visible .detail-frame { visibility: visible; }
+.editorial-project-link:focus-visible .editorial-cover img:first-child { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .detail-frame { transform: scaleX(.97); transition: transform 180ms ease-out; }
+  .editorial-project-link:is(:hover,:focus-visible) .detail-frame { transform: none; }
+}
+.study-frames { margin-block: 1.5rem 3rem; }
+.study-frames figure { margin: 0; }
+.study-frames img { width: 100%; height: min(56vw,60vh); object-fit: contain; background: #f1f1ef; }
+.study-frames figcaption { margin-block: .6rem; }
+.frame-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
+.frame-controls button, .copy-email { cursor: pointer; }
+.frame-controls button { font: inherit; border: 1px solid currentColor; border-radius: 2em; padding: .5em 1em; background: transparent; color: inherit; }
+.frame-controls [aria-pressed="true"] { background: var(--ink); color: white; }
+.copy-email { margin-block: 1rem; }
+.contact-signature { font-family: Arial,sans-serif; }

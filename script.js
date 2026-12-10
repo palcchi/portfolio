@@ -25,3 +25,40 @@
     navigationTimer = window.setTimeout(() => location.assign(next.href), 120);
   });
 })();
+
+document.querySelectorAll(".study-frames").forEach(gallery => {
+  const frames = [...gallery.querySelectorAll("figure")];
+  const controls = document.createElement("div");
+  controls.className = "frame-controls";
+  controls.setAttribute("role", "group");
+  controls.setAttribute("aria-label", "Choose a project view");
+  const buttons = frames.map((frame, index) => {
+    const button = document.createElement("button");
+    button.textContent = frame.querySelector("figcaption").textContent;
+    button.addEventListener("click", () => select(index));
+    controls.append(button);
+    return button;
+  });
+  function select(index) {
+    frames.forEach((frame, i) => {
+      frame.hidden = i !== index;
+      buttons[i].setAttribute("aria-pressed", String(i === index));
+    });
+  }
+  gallery.prepend(controls);
+  select(0);
+});
+const copyEmail = document.querySelector(".copy-email");
+if (copyEmail && navigator.clipboard) {
+  copyEmail.hidden = false;
+  copyEmail.addEventListener("click", async () => {
+    const address = document.querySelector(".contact-email").textContent.trim();
+    const status = document.querySelector(".copy-status");
+    try {
+      await navigator.clipboard.writeText(address);
+      status.textContent = "Copied";
+    } catch {
+      status.textContent = "Select the email address to copy it.";
+    }
+  });
+}

@@ -19,23 +19,16 @@
   }
 
   .shape-slot::after { animation-delay: var(--hold); }
-  .rect-circle { --hold: 440ms; --cut: 880ms; }
-  .triangle-rect { --hold: 610ms; --cut: 1220ms; }
-  .circle-triangle { --hold: 540ms; --cut: 1080ms; }
-  em .rect-circle { --hold: 710ms; --cut: 1420ms; }
+  .duck-fish { --hold:440ms; --cut:880ms; --first:0%; --second:11.1111%; }
+  .screw-tap { --hold:610ms; --cut:1220ms; --first:33.3333%; --second:22.2222%; }
+  .egg-clock { --hold:540ms; --cut:1080ms; --first:66.6667%; --second:88.8889%; }
+  .cube-camera { --hold:710ms; --cut:1420ms; --first:44.4444%; --second:100%; }
 
-  .rect-circle::before, .triangle-rect::after {
-    background: #f35c28;
-    clip-path: inset(20% 0);
+  .shape-slot::before, .shape-slot::after {
+    background: url("/assets/hero/objects.webp") var(--first) center / 1000% 100% no-repeat;
+    mix-blend-mode: multiply;
   }
-  .circle-triangle::before, .rect-circle::after {
-    background: #13ad77;
-    border-radius: 50%;
-  }
-  .triangle-rect::before, .circle-triangle::after {
-    background: #3964ed;
-    clip-path: polygon(50% 4%, 99% 94%, 1% 94%);
-  }
+  .shape-slot::after { background-position-x:var(--second); }
 
   @keyframes hold-pose {
     0%, 91% { visibility: visible; scale: 1; }

@@ -94,8 +94,7 @@
     const creative = title.firstElementChild;
     const line = document.createElement("span");
     const easing = "cubic-bezier(.22, 1, .36, 1)";
-    function reposition(change, duration) {
-      const rows = [creative, line];
+    function reposition(change, duration, rows = [creative, line]) {
       const tops = rows.map(row => row.getBoundingClientRect().top);
       change();
       const offsets = rows.map((row, index) => tops[index] - row.getBoundingClientRect().top);
@@ -157,6 +156,7 @@
       const reordered = order.map(i => role[i]);
       const [d, , s] = reordered;
       reposition(() => {
+        creative.hidden = true;
         middleRow.classList.add("is-visible");
         roleWord.append(...reordered);
         // Set the final widths under the photos so the word never snaps on reveal.
@@ -164,7 +164,7 @@
         s.textContent = "s";
         photo(d, 0);
         photo(s, 6);
-      }, 780);
+      }, 780, [line]);
       middle.replaceChildren();
       ["i ", "me", "an"].forEach(text => {
         const pair = document.createElement("span");
@@ -188,6 +188,13 @@
       after(880, () => clearPhoto(s));
       after(correctionMorph, () => clearPhoto(center));
     });
+    after(revealCorrection + correctionMorph + 850, () => {
+      reposition(() => { creative.hidden = false; }, 780, [line]);
+      creative.animate(
+        [{ opacity: 0, transform: "translateY(.08em)" }, { opacity: 1, transform: "none" }],
+        { duration: 280, delay: 170, easing: "ease-out", fill: "backwards" }
+      );
+    });
     const restoreProduct = revealCorrection + correctionMorph + readingHold;
     after(restoreProduct, () => {
       middle.classList.remove("correction-reveal");
@@ -199,6 +206,7 @@
     function finish() {
       cancelTimers();
       creative.textContent = "creative";
+      creative.hidden = false;
       creative.getAnimations().forEach(animation => animation.cancel());
       line.remove();
       title.classList.remove("is-introducing", "is-opening");

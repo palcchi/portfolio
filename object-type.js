@@ -8,9 +8,7 @@
   const title = document.querySelector(".art-title");
   let introducing = Boolean(title && !motion.matches && !document.hidden);
 
-  const photoHold = 900;
-  const letterStagger = 100;
-  const morphDuration = photoHold + 6 * letterStagger;
+  const morphDuration = 450;
   const timers = new Set();
   function after(ms, callback) {
     const timer = setTimeout(() => { timers.delete(timer); callback(); }, ms);
@@ -48,15 +46,11 @@
     for (const name of ["--position", "--picture", "--mask", "--fit"]) glyph.style.removeProperty(name);
     glyph.style.removeProperty("--size");
   }
-  function morph(glyphs, word, offset = 5) {
-    glyphs.forEach((glyph, i) => {
-      const next = word[i] || "";
-      if (glyph.textContent === next) return;
-      after(i * letterStagger, () => photo(glyph, (i + offset) % 15));
-      after(photoHold + i * letterStagger, () => {
-        glyph.textContent = next;
-        clearPhoto(glyph);
-      });
+  function morphWord(slot, word, cell) {
+    photo(slot, cell);
+    after(morphDuration, () => {
+      slot.textContent = word;
+      clearPhoto(slot);
     });
   }
   function playIntroduction() {
@@ -67,8 +61,12 @@
     const middleRow = document.createElement("span");
     middleRow.className = "intro-middle";
     line.append(middleRow);
-    const middle = letters("i mean ", middleRow);
-    const role = letters("engineer", line);
+    const middle = document.createElement("span");
+    middle.textContent = "i mean";
+    middleRow.append(middle);
+    const roleWord = document.createElement("span");
+    line.append(roleWord);
+    const role = letters("engineer", roleWord);
     const period = document.createElement("span");
     period.className = "art-period";
     period.textContent = ".";
@@ -76,26 +74,31 @@
 
     // Reuse every shared letter, including the g that moves across the i.
     const order = [5, 0, 1, 3, 2, 4, 6, 7];
-    const entrance = [[role[0], 0], [role[2], 6], [role[4], 8]];
-    entrance.forEach(([glyph, cell], index) => {
-      photo(glyph, cell);
-      after(photoHold + index * letterStagger, () => clearPhoto(glyph));
-    });
-    const revealCorrection = photoHold + 2 * letterStagger + 2000;
+    photo(roleWord, 0);
+    after(morphDuration, () => clearPhoto(roleWord));
+    const revealCorrection = morphDuration + 2000;
     after(revealCorrection, () => {
       middleRow.classList.add("is-visible");
       const before = role.map(glyph => glyph.getBoundingClientRect().left);
       const reordered = order.map(i => role[i]);
-      reordered.forEach(glyph => line.insertBefore(glyph, period));
+      roleWord.append(...reordered);
       reordered.forEach((glyph, i) => {
         const offset = before[order[i]] - glyph.getBoundingClientRect().left;
         glyph.animate([{ transform: "translateX(" + offset + "px)" }, { transform: "none" }],
-          { duration: 800, easing: "steps(5, end)" });
+          { duration: morphDuration, easing: "steps(5, end)" });
       });
-      morph(reordered, "designer");
+      // Only two letters change. One photo covers the correction while the shared letters move.
+      const changed = reordered.filter((glyph, i) => glyph.textContent !== "designer"[i]);
+      photo(changed[0], 6);
+      changed[1].style.visibility = "hidden";
+      after(morphDuration, () => {
+        reordered.forEach((glyph, i) => { glyph.textContent = "designer"[i]; });
+        clearPhoto(changed[0]);
+        changed[1].style.visibility = "";
+      });
     });
     const restoreProduct = revealCorrection + morphDuration + readingHold;
-    after(restoreProduct, () => morph(middle, "product"));
+    after(restoreProduct, () => morphWord(middle, "product", 5));
     const openBrackets = restoreProduct + morphDuration + readingHold;
     after(openBrackets, () => title.classList.add("is-opening"));
 
@@ -117,19 +120,21 @@
   const aside = title.querySelector(".engineer-aside");
   const words = ["product", "motion", "graphic"];
   let inView = false;
+  let objectIndex = 10;
 
   function syncLoop() {
     if (introducing) return;
     cancelTimers();
     aside.hidden = true;
+    clearPhoto(specialty);
     specialty.textContent = "product";
     if (!inView || motion.matches || document.hidden) return;
-    specialty.replaceChildren();
-    const glyphs = letters("product", specialty);
+
     let index = 0;
     function advance() {
       index = (index + 1) % words.length;
-      morph(glyphs, words[index], index * 5);
+      morphWord(specialty, words[index], objectIndex);
+      objectIndex = (objectIndex + 1) % 15;
       const hold = morphDuration + readingHold;
       if (words[index] === "graphic") {
         after(hold, () => { aside.hidden = false; });

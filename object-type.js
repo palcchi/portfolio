@@ -52,20 +52,6 @@
     for (const name of ["--position", "--picture", "--mask", "--fit"]) glyph.style.removeProperty(name);
     glyph.style.removeProperty("--size");
   }
-  function liftPair(pair, cell, duration, reveal) {
-    photo(pair, cell);
-    pair.animate([
-      { transform: "translateY(.12em) scaleX(1.08)" },
-      { transform: "translateY(-.09em) scaleX(1.03)", offset: .64 },
-      { transform: "none" }
-    ], { duration, easing: "ease-in-out" });
-    after(duration * .42, () => setPicture(pair, (cell + 1) % 15));
-    after(duration * .72, () => {
-      clearPhoto(pair);
-      reveal?.();
-    });
-  }
-
   function morphWord(slot, word, cell, duration = morphDuration) {
     const old = slot.textContent;
     const pairs = [];
@@ -83,14 +69,24 @@
       const j = Math.floor(Math.random() * (i + 1));
       [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
     }
-    pairs.forEach(({ pair, next }, index) => {
-      const delay = duration * .28 * index / Math.max(1, pairs.length - 1);
-      after(delay, () => {
-        if (!pair.textContent) pair.textContent = next;
-        liftPair(pair, (cell + index * 2) % 15, duration * .72, () => {
-          pair.textContent = next;
+    const photoIndex = pairs.findIndex(({ pair, next }) =>
+      pair.textContent.length === 2 && next.length === 2);
+    const settlePair = (pair, next) => {
+      pair.textContent = next;
+      pair.animate([{ transform: "scale(1.03, .96)" }, { transform: "none" }],
+        { duration: 140, easing: "ease-out" });
+    };
+    pairs.forEach(({ pair, next }, i) => {
+      const beat = duration * i / pairs.length;
+      if (i === photoIndex) {
+        after(beat, () => photo(pair, cell));
+        after(beat + duration * .36, () => {
+          clearPhoto(pair);
+          settlePair(pair, next);
         });
-      });
+      } else {
+        after(beat, () => settlePair(pair, next));
+      }
     });
     after(duration, () => { slot.textContent = word; });
   }
@@ -102,9 +98,13 @@
       pair.className = "intro-glyph";
       pair.textContent = word.slice(offset, offset + 2);
       slot.append(pair);
-      liftPair(pair, cell, 440 + index * 40);
+      photo(pair, cell);
+      const direction = index % 2 === 0 ? -1 : 1;
+      pair.animate([{ transform: "translateX(" + (.12 * direction) + "em) scaleX(1.08)" },
+        { transform: "none" }], { duration: 440, easing: "ease-out" });
+      after(120 + index * 90, () => clearPhoto(pair));
     });
-    after(580, () => { slot.textContent = word; });
+    after(480, () => { slot.textContent = word; });
   }
 
   function playIntroduction() {
@@ -153,7 +153,9 @@
     });
     [opening[2], engineerPairs[0], opening[0], engineerPairs[1]].forEach((pair, index) => {
       const first = [4, 0, 1, 6][index];
-      liftPair(pair, first, 440 + index * 70);
+      photo(pair, first);
+      after(170 + index * 80, () => setPicture(pair, first + 1));
+      after(360 + index * 110, () => clearPhoto(pair));
     });
     const openingDuration = 720;
     after(openingDuration, () => {
@@ -187,9 +189,13 @@
     const revealProduct = openBrackets + 1650;
     after(revealProduct, () => {
       title.classList.add("has-specialty");
-      liftPair(specialty, 10, 390, () => morphIn(specialty, "product", [5, 6, 7, 9]));
+      photo(specialty, 10);
       specialty.style.setProperty("--size", ".84em");
       morphWord(roleWord, "designer", 6, specialtyMorph);
+      after(280, () => {
+        clearPhoto(specialty);
+        morphIn(specialty, "product", [5, 6, 7, 9]);
+      });
     });
 
     function finish() {
@@ -204,7 +210,7 @@
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
     }
-    after(revealProduct + 930, finish);
+    after(revealProduct + 880, finish);
     motion.addEventListener("change", finish);
     document.addEventListener("visibilitychange", finish);
   }

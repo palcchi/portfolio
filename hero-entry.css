@@ -1,0 +1,50 @@
+/* Both poses occupy the same letter slot. The final glyph sets its width. */
+@media (prefers-reduced-motion: no-preference) {
+  #hero-title .shape-slot {
+    display: inline-block;
+    position: relative;
+    animation: settle-letter 90ms ease-out var(--cut) backwards;
+  }
+
+  .shape-slot::before, .shape-slot::after {
+    content: "";
+    position: absolute;
+    width: .47em;
+    height: .47em;
+    left: 50%;
+    bottom: .09em;
+    translate: -50%;
+    visibility: hidden;
+    animation: hold-pose var(--hold) linear;
+  }
+
+  .shape-slot::after { animation-delay: var(--hold); }
+  .rect-circle { --hold: 440ms; --cut: 880ms; }
+  .triangle-rect { --hold: 610ms; --cut: 1220ms; }
+  .circle-triangle { --hold: 540ms; --cut: 1080ms; }
+  em .rect-circle { --hold: 710ms; --cut: 1420ms; }
+
+  .rect-circle::before, .triangle-rect::after {
+    background: #f35c28;
+    clip-path: inset(20% 0);
+  }
+  .circle-triangle::before, .rect-circle::after {
+    background: #13ad77;
+    border-radius: 50%;
+  }
+  .triangle-rect::before, .circle-triangle::after {
+    background: #3964ed;
+    clip-path: polygon(50% 4%, 99% 94%, 1% 94%);
+  }
+
+  @keyframes hold-pose {
+    0%, 91% { visibility: visible; scale: 1; }
+    100% { visibility: visible; scale: 1.06 .96; }
+  }
+
+  @keyframes settle-letter {
+    0% { color: transparent; }
+    1% { color: inherit; scale: .96 1.05; }
+    100% { color: inherit; scale: 1; }
+  }
+}

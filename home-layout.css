@@ -30,35 +30,8 @@
   height: .84em;
   margin-block: .056em .112em;
 }
-.is-opening .bracket-open { animation: type-in 200ms ease-out 150ms backwards; }
-.is-opening .object-insert { animation: type-in 260ms ease-out 420ms backwards; }
-.is-opening .bracket-close { animation: type-in 200ms ease-out 720ms backwards; }
-.is-opening.is-splitting .object-insert { animation: none; }
-.is-splitting .bracket-open { animation-delay: 395ms; }
-.is-splitting .bracket-close { animation-delay: 565ms; }
-.intro-glyph[data-departing-letters] { color: transparent; }
-.intro-glyph[data-departing-letters]::before {
-  content: attr(data-departing-letters);
-  position: absolute;
-  inset: 0;
-  color: var(--ink);
-  text-align: center;
-}
-.object-insert:has(.insert-source)::after { visibility: hidden; }
-.insert-source {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 1.6667em;
-  letter-spacing: -.085em;
-}
-@keyframes type-in {
-  0% { opacity: 0; transform: translateY(.12em); }
-  24.99% { opacity: 0; transform: translateY(.12em); }
-  25% { opacity: 1; transform: translateY(.09em); }
-  100% { opacity: 1; transform: none; }
-}
+.is-opening .art-brackets { animation: bracket-fade 400ms ease-out 660ms backwards; }
+@keyframes bracket-fade { from { opacity: 0; } to { opacity: 1; } }
 
 .intro-middle {
   display: block;

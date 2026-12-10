@@ -165,8 +165,8 @@
       after(170, () => morphWord(creative, "creative", 4, morphDuration));
     });
 
-    // Fade ends at 1060 ms. Leave the brackets alone for another 1.1 seconds.
-    const revealProduct = openBrackets + 2160;
+    // The closing bracket settles at 1760 ms, then holds on its own.
+    const revealProduct = openBrackets + 2860;
     after(revealProduct, () => {
       const brackets = insert.parentElement;
       const left = brackets.getBoundingClientRect().left;
@@ -179,7 +179,7 @@
         chunk.textContent = text;
         chunk.style.visibility = "hidden";
         specialty.append(chunk);
-        after(beats[index], () => {
+        after(240 + beats[index], () => {
           chunk.style.visibility = "";
           if (text === "du") {
             photo(chunk, 5);
@@ -188,6 +188,9 @@
         });
       });
       title.classList.add("has-specialty");
+      photo(specialty, 10);
+      specialty.style.setProperty("--size", ".84em");
+      after(240, () => clearPhoto(specialty));
       moveFrom(brackets, left - brackets.getBoundingClientRect().left, 0, 330);
     });
 
@@ -204,7 +207,7 @@
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
     }
-    after(revealProduct + 780, finish);
+    after(revealProduct + 1010, finish);
     motion.addEventListener("change", finish);
     document.addEventListener("visibilitychange", finish);
   }

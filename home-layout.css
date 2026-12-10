@@ -30,8 +30,14 @@
   height: .84em;
   margin-block: .056em .112em;
 }
-.is-opening .art-brackets { animation: bracket-fade 400ms ease-out 660ms backwards; }
-@keyframes bracket-fade { from { opacity: 0; } to { opacity: 1; } }
+.is-opening .bracket-open { animation: bracket-in 200ms ease-out 1150ms backwards; }
+.is-opening .object-insert { animation: bracket-in 240ms ease-out 1350ms backwards; }
+.is-opening .bracket-close { animation: bracket-in 200ms ease-out 1560ms backwards; }
+@keyframes bracket-in {
+  0%, 24.99% { opacity: 0; transform: translateY(.12em); }
+  25% { opacity: 1; transform: translateY(.09em); }
+  100% { opacity: 1; transform: none; }
+}
 
 .intro-middle {
   display: block;

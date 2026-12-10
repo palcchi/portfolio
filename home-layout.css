@@ -1,7 +1,7 @@
 .art-stage { position: relative; height: 100svh; min-height: 520px; isolation: isolate; overflow: clip; container-type: size; }
-.art-title { position:absolute; inset:0; display:grid; grid-template:repeat(3, 1em) / minmax(0, 1fr); align-content:center; place-items:center; text-align:center; pointer-events:none; font-size:min(13.2cqw,18cqh); font-weight:700; line-height:.84; letter-spacing:-.085em; }
+.art-title { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; pointer-events:none; font-size:min(13.2cqw,18cqh); font-weight:700; line-height:.84; letter-spacing:-.085em; }
 .art-period { color:#ff512a; }
-.art-insert { display:flex; gap:.16em; align-items:center; height:.84em; }
+.art-insert { display:flex; gap:.16em; align-items:center; margin:.056em 0 .112em; height:.84em; }
 .art-brackets { display:flex; align-items:center; gap:.06em; letter-spacing:0; font-size:.6em; }
 .art-title.is-introducing:not(.has-specialty) .specialty { display:none; }
 .studio-intro { padding:clamp(80px,13vw,200px) 7vw; }
@@ -19,12 +19,17 @@
 }
 
 .intro-glyph { display: inline-block; white-space: pre; position: relative; }
-.art-title.is-introducing:not(.is-opening) > :not(.hero-intro) { visibility: hidden; }
-.hero-intro { display: contents; }
-.art-title > :nth-child(1), .hero-intro-line:nth-child(1) { grid-area: 1 / 1; }
-.art-title > :nth-child(2), .hero-intro-line:nth-child(2) { grid-area: 2 / 1; }
-.art-title > :nth-child(3), .hero-intro-line:nth-child(3) { grid-area: 3 / 1; }
-.hero-intro-line { width: max-content; white-space: nowrap; scale: var(--line-fit, 1) 1; }
+.art-title.is-introducing .role-final { display: none; }
+.art-title.is-introducing .art-insert {
+  height: 0;
+  margin-block: 0;
+  visibility: hidden;
+}
+.art-title.is-introducing.is-opening .art-insert {
+  visibility: visible;
+  height: .84em;
+  margin-block: .056em .112em;
+}
 .is-opening .bracket-open { animation: type-in 200ms ease-out 150ms backwards; }
 .is-opening .object-insert { animation: type-in 260ms ease-out 420ms backwards; }
 .is-opening .bracket-close { animation: type-in 200ms ease-out 720ms backwards; }
@@ -35,6 +40,12 @@
   100% { opacity: 1; transform: none; }
 }
 
+.intro-middle {
+  display: block;
+  height: 0;
+  visibility: hidden;
+}
+.intro-middle.is-visible { visibility: visible; height: .84em; }
 .art-insert .object-insert { --size: 1.12em; }
 
 .role-final { position: relative; }

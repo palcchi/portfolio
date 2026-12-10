@@ -21,6 +21,16 @@
     timers.clear();
   }
 
+  function letters(word, parent) {
+    return [...word].map(char => {
+      const glyph = document.createElement("span");
+      glyph.className = "intro-glyph";
+      glyph.textContent = char;
+      parent.append(glyph);
+      return glyph;
+    });
+  }
+
   function setPicture(glyph, cell) {
     for (const name of ["--picture", "--position", "--mask", "--fit"]) glyph.style.removeProperty(name);
     const groceries = ["basket", "bread", "fish", "cheese", "beef"];
@@ -80,7 +90,7 @@
     });
     after(duration, () => { slot.textContent = word; });
   }
-  function morphIn(slot, word, pictures, delay = 0) {
+  function morphIn(slot, word, pictures) {
     slot.replaceChildren();
     pictures.forEach((cell, index) => {
       const pair = document.createElement("span");
@@ -92,69 +102,96 @@
       const direction = index % 2 === 0 ? -1 : 1;
       pair.animate([{ transform: "translateX(" + (.12 * direction) + "em) scaleX(1.08)" },
         { transform: "none" }], { duration: 440, easing: "ease-out" });
-      after(delay + 120 + index * 90, () => clearPhoto(pair));
+      after(120 + index * 90, () => clearPhoto(pair));
     });
-    after(delay + Math.max(480, 140 + (pictures.length - 1) * 90), () => { slot.textContent = word; });
+    after(480, () => { slot.textContent = word; });
   }
 
   function playIntroduction() {
     const creative = title.firstElementChild;
-    const role = title.querySelector(".hero-role");
-    const phrases = [
-      ["hi, i’m a", "creative", "engineer."],
-      ["i mean,", "i’m a", "designer."],
-      ["very creative", "designer,", "i swear."]
-    ];
-    const intro = document.createElement("span");
-    intro.className = "hero-intro";
-    intro.setAttribute("aria-hidden", "true");
-    const rows = phrases[0].map(text => {
-      const row = document.createElement("span");
-      row.className = "hero-intro-line";
-      row.textContent = text;
-      intro.append(row);
-      return row;
-    });
-    title.classList.add("is-introducing");
-    title.append(intro);
-
-    const openingPictures = [[7, 3, 5, 2, 4], [0, 4, 3, 2], [6, 1, 8, 9, 5]];
-    rows.forEach((row, index) => morphIn(row, phrases[0][index], openingPictures[index], index * 70));
-
-    function fitLines() {
-      const available = title.clientWidth * .94;
-      rows.forEach(row => {
-        row.style.setProperty("--line-fit", Math.min(1, available / Math.max(1, row.offsetWidth)));
-      });
+    const line = document.createElement("span");
+    const easing = "cubic-bezier(.22, 1, .36, 1)";
+    function reposition(change, duration) {
+      const roleTop = roleWord.getBoundingClientRect().top;
+      change();
+      const offset = roleTop - roleWord.getBoundingClientRect().top;
+      line.animate([{ transform: "translateY(" + offset + "px)" }, { transform: "none" }],
+        { duration, easing });
     }
-    fitLines();
-    const lineSizes = new ResizeObserver(fitLines);
-    lineSizes.observe(title);
-    rows.forEach(row => lineSizes.observe(row));
 
-    const firstChange = 650 + readingHold;
-    const interval = readingHold + specialtyMorph;
-    phrases.slice(1).forEach((phrase, index) => {
-      after(firstChange + index * interval, () => {
-        rows.forEach((row, rowIndex) =>
-          morphWord(row, phrase[rowIndex], index * 3 + rowIndex, specialtyMorph));
-      });
+    line.setAttribute("aria-hidden", "true");
+    title.classList.add("is-introducing");
+    title.append(line);
+    const middleRow = document.createElement("span");
+    middleRow.className = "intro-middle";
+    line.append(middleRow);
+    const middle = document.createElement("span");
+    middle.textContent = creative.textContent;
+    middleRow.append(middle);
+    const roleWord = document.createElement("span");
+    line.append(roleWord);
+    const role = letters("engineer", roleWord);
+    const period = document.createElement("span");
+    period.className = "art-period";
+    period.textContent = ".";
+    line.append(period);
+
+    const creativePairs = ["cr", "ea", "ti", "ve"];
+    creative.replaceChildren();
+    const opening = creativePairs.map(text => {
+      const pair = document.createElement("span");
+      pair.className = "intro-glyph";
+      pair.textContent = text;
+      creative.append(pair);
+      return pair;
     });
-    const openBrackets = firstChange + (phrases.length - 1) * interval;
+    const engineerPairs = [0, 4].map(index => {
+      const pair = document.createElement("span");
+      role[index].before(pair);
+      pair.append(role[index], role[index + 1]);
+      return pair;
+    });
+    [opening[2], engineerPairs[0], opening[0], engineerPairs[1]].forEach((pair, index) => {
+      const first = [4, 0, 1, 6][index];
+      photo(pair, first);
+      after(170 + index * 80, () => setPicture(pair, first + 1));
+      after(360 + index * 110, () => clearPhoto(pair));
+    });
+    const openingDuration = 720;
+    after(openingDuration, () => {
+      creative.textContent = "creative";
+      engineerPairs.forEach(pair => pair.replaceWith(...pair.childNodes));
+    });
+    const correctionMorph = 1000;
+    const revealCorrection = openingDuration + 2000;
+    after(revealCorrection, () => {
+      // The correction takes creative's existing line, so the role keeps its baseline.
+      creative.hidden = true;
+      middleRow.classList.add("is-visible");
+      morphWord(roleWord, "designer", 6, specialtyMorph);
+      morphWord(middle, "i mean", 7, correctionMorph);
+    });
+    const openBrackets = revealCorrection + correctionMorph + 850;
     after(openBrackets, () => {
-      lineSizes.disconnect();
-      intro.remove();
-      title.classList.add("is-opening");
+      const correctionTop = middleRow.getBoundingClientRect().top;
+      reposition(() => {
+        creative.hidden = false;
+        middleRow.classList.remove("is-visible");
+        title.classList.add("is-opening");
+      }, 780);
+      const rise = correctionTop - creative.getBoundingClientRect().top;
+      creative.animate([{ transform: "translateY(" + rise + "px)" }, { transform: "none" }],
+        { duration: 780, easing });
       morphIn(creative, "creative", [0, 4, 3, 2]);
-      role.textContent = "i swear";
-      morphWord(role, "designer", 6, specialtyMorph);
+      morphWord(roleWord, "i swear", 8, specialtyMorph);
     });
-
+    // Let the completed brackets hold on their own before the word cuts in.
     const revealProduct = openBrackets + 1650;
     after(revealProduct, () => {
       title.classList.add("has-specialty");
       photo(specialty, 10);
       specialty.style.setProperty("--size", ".84em");
+      morphWord(roleWord, "designer", 6, specialtyMorph);
       after(280, () => {
         clearPhoto(specialty);
         morphIn(specialty, "product", [5, 6, 7, 9]);
@@ -163,10 +200,10 @@
 
     function finish() {
       cancelTimers();
-      lineSizes.disconnect();
-      intro.remove();
       creative.textContent = "creative";
-      role.textContent = "designer";
+      creative.hidden = false;
+      creative.getAnimations().forEach(animation => animation.cancel());
+      line.remove();
       title.classList.remove("is-introducing", "is-opening", "has-specialty");
       introducing = false;
       syncLoop(1600);

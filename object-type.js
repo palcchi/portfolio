@@ -187,14 +187,11 @@
       }, 780);
       morphIn(creative, "creative", [0, 4, 3, 2]);
     });
-    // The last parenthesis finishes at 960 ms. Give it a beat before adding product.
-    const revealProduct = openBrackets + 1050;
+    // Let the completed brackets hold on their own before the word cuts in.
+    const revealProduct = openBrackets + 1650;
     after(revealProduct, () => {
-      reposition(() => {
-        middle.textContent = "product";
-        middleRow.classList.add("is-visible");
-      }, 720, true);
-      morphIn(middle, "product", [5, 6, 7, 9]);
+      title.classList.add("has-specialty");
+      morphIn(specialty, "product", [5, 6, 7, 9]);
     });
 
     function finish() {
@@ -203,7 +200,7 @@
       creative.hidden = false;
       creative.getAnimations().forEach(animation => animation.cancel());
       line.remove();
-      title.classList.remove("is-introducing", "is-opening");
+      title.classList.remove("is-introducing", "is-opening", "has-specialty");
       introducing = false;
       syncLoop(1600);
       motion.removeEventListener("change", finish);

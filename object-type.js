@@ -179,7 +179,7 @@
       moveFrom(line, 0, bottom - roleWord.getBoundingClientRect().top, 680);
     });
 
-    const revealProduct = openBrackets + 1480;
+    const revealProduct = openBrackets + 2250;
     after(revealProduct, () => {
       const space = specialty.parentElement;
       title.classList.remove("is-typing");
@@ -236,21 +236,45 @@
     after(insertHold, advanceInsert);
   }
 
+  const endWords = [
+    { slot: title.firstElementChild, word: "creative", positions: [2, 4], photos: [4, 3] },
+    { slot: title.querySelector(".hero-role"), word: "designer", positions: [0, 3], photos: [8, 6] }
+  ];
+
+  function accentWord({ slot, word, positions, photos }, variant) {
+    const start = positions[variant % positions.length];
+    const pair = document.createElement("span");
+    pair.className = "intro-glyph";
+    pair.textContent = word.slice(start, start + 2);
+    slot.replaceChildren(word.slice(0, start), pair, word.slice(start + 2));
+    photo(pair, photos[variant % photos.length]);
+    after(300, () => { slot.textContent = word; });
+  }
+
   function syncLoop(firstHold = specialtyHold) {
     if (introducing) return;
     cancelTimers();
     aside.hidden = true;
     clearPhoto(specialty);
     specialty.textContent = "product";
+    endWords.forEach(({ slot, word }) => { slot.textContent = word; });
     if (!inView || motion.matches || document.hidden) return;
 
     after(insertHold, advanceInsert);
     let index = 0;
+    let accentBeat = 0;
+    function accentDuringHold(delay) {
+      const variant = accentBeat++;
+      after(delay, () => accentWord(endWords[0], variant));
+      after(delay + 640, () => accentWord(endWords[1], variant));
+    }
+    accentDuringHold(270);
     function advance() {
       index = (index + 1) % words.length;
       morphWord(specialty, words[index], objectIndex, specialtyMorph);
       objectIndex = (objectIndex + 1) % 15;
       const hold = specialtyMorph + specialtyHold;
+      accentDuringHold(specialtyMorph + 700);
       if (words[index] === "graphic") {
         after(hold, () => { aside.hidden = false; });
         after(hold + readingHold, () => {

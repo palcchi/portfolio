@@ -43,14 +43,16 @@
   gap: .1em;
   font-size: .6em;
   letter-spacing: 0;
-  animation: bracket-fade 280ms ease-out backwards;
+  color: #ff512a;
+  animation: bracket-fade 440ms ease-out 740ms backwards;
 }
-.hero-typing > span { animation: typing-pulse 720ms ease-in-out infinite; }
-.hero-typing > span:nth-child(2) { animation-delay: 120ms; }
-.hero-typing > span:nth-child(3) { animation-delay: 240ms; }
+.hero-typing > span { animation: typing-pulse 720ms ease-in-out 1180ms infinite; }
+.hero-typing > span:nth-child(2) { animation-delay: 1300ms; }
+.hero-typing > span:nth-child(3) { animation-delay: 1420ms; }
 .is-morphing-brackets .object-insert::after { visibility: hidden; }
 .is-morphing-brackets .object-insert::before {
   content: "•";
+  color: #ff512a;
   position: absolute;
   inset: 0;
   display: grid;

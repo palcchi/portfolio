@@ -155,16 +155,15 @@
       const before = role.map(glyph => glyph.getBoundingClientRect().left);
       const reordered = order.map(i => role[i]);
       const [d, , s] = reordered;
-      reposition(() => {
-        creative.hidden = true;
-        middleRow.classList.add("is-visible");
-        roleWord.append(...reordered);
-        // Set the final widths under the photos so the word never snaps on reveal.
-        d.textContent = "d";
-        s.textContent = "s";
-        photo(d, 0);
-        photo(s, 6);
-      }, 780, [line]);
+      // The correction takes creative's existing line, so the role keeps its baseline.
+      creative.hidden = true;
+      middleRow.classList.add("is-visible");
+      roleWord.append(...reordered);
+      // Set the final widths under the photos so the word never snaps on reveal.
+      d.textContent = "d";
+      s.textContent = "s";
+      photo(d, 0);
+      photo(s, 6);
       middle.replaceChildren();
       ["i ", "me", "an"].forEach(text => {
         const pair = document.createElement("span");

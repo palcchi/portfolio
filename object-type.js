@@ -71,15 +71,22 @@
     }
     const photoIndex = pairs.findIndex(({ pair, next }) =>
       pair.textContent.length === 2 && next.length === 2);
+    const settlePair = (pair, next) => {
+      pair.textContent = next;
+      pair.animate([{ transform: "scale(1.03, .96)" }, { transform: "none" }],
+        { duration: 140, easing: "ease-out" });
+    };
     pairs.forEach(({ pair, next }, i) => {
-      after(duration * 0.1 * i, () => {
-        if (i === photoIndex) {
-          photo(pair, cell);
-          after(duration * 0.49, () => { clearPhoto(pair); pair.textContent = next; });
-        } else {
-          pair.textContent = next;
-        }
-      });
+      const beat = duration * i / pairs.length;
+      if (i === photoIndex) {
+        after(beat, () => photo(pair, cell));
+        after(beat + duration * .36, () => {
+          clearPhoto(pair);
+          settlePair(pair, next);
+        });
+      } else {
+        after(beat, () => settlePair(pair, next));
+      }
     });
     after(duration, () => { slot.textContent = word; });
   }
@@ -117,13 +124,34 @@
 
     // Reuse every shared letter, including the g that moves across the i.
     const order = [5, 0, 1, 3, 2, 4, 6, 7];
-    const openingPair = document.createElement("span");
-    roleWord.prepend(openingPair);
-    openingPair.append(role[0], role[1]);
-    photo(openingPair, 0);
-    after(morphDuration, () => openingPair.replaceWith(...openingPair.childNodes));
+    const creativePairs = ["cr", "ea", "ti", "ve"];
+    creative.replaceChildren();
+    const opening = creativePairs.map(text => {
+      const pair = document.createElement("span");
+      pair.className = "intro-glyph";
+      pair.textContent = text;
+      creative.append(pair);
+      return pair;
+    });
+    const engineerPairs = [0, 4].map(index => {
+      const pair = document.createElement("span");
+      role[index].before(pair);
+      pair.append(role[index], role[index + 1]);
+      return pair;
+    });
+    [opening[2], engineerPairs[0], opening[0], engineerPairs[1]].forEach((pair, index) => {
+      const first = [4, 0, 1, 6][index];
+      photo(pair, first);
+      after(170 + index * 80, () => setPicture(pair, first + 1));
+      after(360 + index * 110, () => clearPhoto(pair));
+    });
+    const openingDuration = 720;
+    after(openingDuration, () => {
+      creative.textContent = "creative";
+      engineerPairs.forEach(pair => pair.replaceWith(...pair.childNodes));
+    });
     const correctionMorph = 1000;
-    const revealCorrection = morphDuration + 2000;
+    const revealCorrection = openingDuration + 2000;
     after(revealCorrection, () => {
       const before = role.map(glyph => glyph.getBoundingClientRect().left);
       const reordered = order.map(i => role[i]);
@@ -178,11 +206,12 @@
 
     function finish() {
       cancelTimers();
+      creative.textContent = "creative";
       creative.getAnimations().forEach(animation => animation.cancel());
       line.remove();
       title.classList.remove("is-introducing", "is-opening");
       introducing = false;
-      syncLoop();
+      syncLoop(1600);
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
     }
@@ -204,7 +233,7 @@
     after(readingHold, advanceInsert);
   }
 
-  function syncLoop() {
+  function syncLoop(firstHold = specialtyHold) {
     if (introducing) return;
     cancelTimers();
     aside.hidden = true;
@@ -229,7 +258,7 @@
         after(hold, advance);
       }
     }
-    after(specialtyHold, advance);
+    after(firstHold, advance);
   }
 
   const observer = new IntersectionObserver(([entry]) => {
@@ -238,6 +267,6 @@
   });
   observer.observe(title);
   if (introducing) playIntroduction();
-  motion.addEventListener("change", syncLoop);
-  document.addEventListener("visibilitychange", syncLoop);
+  motion.addEventListener("change", () => syncLoop());
+  document.addEventListener("visibilitychange", () => syncLoop());
 })();

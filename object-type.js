@@ -101,7 +101,7 @@
       photo(pair, cell);
       const direction = index % 2 === 0 ? -1 : 1;
       pair.animate([{ transform: "translateX(" + (.12 * direction) + "em) scaleX(1.08)" },
-        { transform: "none" }], { duration: 440, easing: "ease-out" });
+        { transform: "none" }], { duration: 440, easing: "steps(7, end)" });
       after(120 + index * 90, () => clearPhoto(pair));
     });
     after(480, () => { slot.textContent = word; });
@@ -111,19 +111,12 @@
     const creative = title.firstElementChild;
     const line = document.createElement("span");
     const easing = "cubic-bezier(.22, 1, .36, 1)";
-    function reposition(change, duration, moveCreative = false) {
+    function reposition(change, duration) {
       const roleTop = roleWord.getBoundingClientRect().top;
-      const creativeTop = creative.getBoundingClientRect().top;
       change();
-      const roleOffset = roleTop - roleWord.getBoundingClientRect().top;
-      const creativeOffset = creativeTop - creative.getBoundingClientRect().top;
-      // Anchor the visible role, since inserting a row changes its offset within line.
-      const slide = (element, offset) => element.animate(
-        [{ transform: "translateY(" + offset + "px)" }, { transform: "none" }],
-        { duration, easing: "cubic-bezier(.35, 0, .25, 1)" }
-      );
-      slide(line, roleOffset);
-      if (moveCreative) slide(creative, creativeOffset);
+      const offset = roleTop - roleWord.getBoundingClientRect().top;
+      line.animate([{ transform: "translateY(" + offset + "px)" }, { transform: "none" }],
+        { duration, easing: "steps(12, end)" });
     }
 
     line.setAttribute("aria-hidden", "true");

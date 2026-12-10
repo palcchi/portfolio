@@ -1,9 +1,8 @@
 .art-stage { position: relative; height: 100svh; min-height: 520px; isolation: isolate; overflow: clip; container-type: size; }
 .art-title { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; pointer-events:none; font-size:min(13.2cqw,18cqh); font-weight:700; line-height:.84; letter-spacing:-.085em; }
 .art-period { color:#ff512a; }
-.art-insert { display:flex; gap:.16em; align-items:center; margin:.056em 0 .112em; }
-.art-brackets { display:flex; align-items:center; gap:.06em; letter-spacing:0; font-size:.8em; }
-.art-insert .specialty { font-size:.82em; }
+.art-insert { display:flex; gap:.16em; align-items:center; margin:.056em 0 .112em; height:.84em; }
+.art-brackets { display:flex; align-items:center; gap:.06em; letter-spacing:0; font-size:.6em; }
 .art-title.is-introducing:not(.has-specialty) .specialty { display:none; }
 .studio-intro { padding:clamp(80px,13vw,200px) 7vw; }
 .studio-intro p { font-size:clamp(36px,6.4vw,104px); max-width:19ch; line-height:1.02; letter-spacing:-.065em; }
@@ -28,13 +27,18 @@
 }
 .art-title.is-introducing.is-opening .art-insert {
   visibility: visible;
-  height: .944em;
+  height: .84em;
   margin-block: .056em .112em;
 }
-.is-opening .bracket-open { animation: type-in 240ms ease-out 150ms backwards; }
-.is-opening .object-insert { animation: type-in 280ms ease-out 420ms backwards; }
-.is-opening .bracket-close { animation: type-in 240ms ease-out 720ms backwards; }
-@keyframes type-in { from { opacity: 0; transform: translateY(.08em); } }
+.is-opening .bracket-open { animation: type-in 240ms steps(4, end) 150ms backwards; }
+.is-opening .object-insert { animation: type-in 280ms steps(4, end) 420ms backwards; }
+.is-opening .bracket-close { animation: type-in 240ms steps(4, end) 720ms backwards; }
+@keyframes type-in {
+  0% { opacity: 0; transform: translateY(.12em); }
+  24.99% { opacity: 0; transform: translateY(.12em); }
+  25% { opacity: 1; transform: translateY(.09em); }
+  100% { opacity: 1; transform: none; }
+}
 
 .intro-middle {
   display: block;

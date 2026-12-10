@@ -80,7 +80,7 @@
     });
     after(duration, () => { slot.textContent = word; });
   }
-  function morphIn(slot, word, pictures) {
+  function morphIn(slot, word, pictures, delay = 0) {
     slot.replaceChildren();
     pictures.forEach((cell, index) => {
       const pair = document.createElement("span");
@@ -92,9 +92,9 @@
       const direction = index % 2 === 0 ? -1 : 1;
       pair.animate([{ transform: "translateX(" + (.12 * direction) + "em) scaleX(1.08)" },
         { transform: "none" }], { duration: 440, easing: "ease-out" });
-      after(120 + index * 90, () => clearPhoto(pair));
+      after(delay + 120 + index * 90, () => clearPhoto(pair));
     });
-    after(480, () => { slot.textContent = word; });
+    after(delay + Math.max(480, 140 + (pictures.length - 1) * 90), () => { slot.textContent = word; });
   }
 
   function playIntroduction() {
@@ -118,6 +118,9 @@
     title.classList.add("is-introducing");
     title.append(intro);
 
+    const openingPictures = [[7, 3, 5, 2, 4], [0, 4, 3, 2], [6, 1, 8, 9, 5]];
+    rows.forEach((row, index) => morphIn(row, phrases[0][index], openingPictures[index], index * 70));
+
     function fitLines() {
       const available = title.clientWidth * .94;
       rows.forEach(row => {
@@ -129,14 +132,15 @@
     lineSizes.observe(title);
     rows.forEach(row => lineSizes.observe(row));
 
+    const firstChange = 650 + readingHold;
     const interval = readingHold + specialtyMorph;
     phrases.slice(1).forEach((phrase, index) => {
-      after(readingHold + index * interval, () => {
+      after(firstChange + index * interval, () => {
         rows.forEach((row, rowIndex) =>
           morphWord(row, phrase[rowIndex], index * 3 + rowIndex, specialtyMorph));
       });
     });
-    const openBrackets = readingHold + (phrases.length - 1) * interval;
+    const openBrackets = firstChange + (phrases.length - 1) * interval;
     after(openBrackets, () => {
       lineSizes.disconnect();
       intro.remove();

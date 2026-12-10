@@ -52,7 +52,7 @@
     for (const name of ["--position", "--picture", "--mask", "--fit"]) glyph.style.removeProperty(name);
     glyph.style.removeProperty("--size");
   }
-  function morphWord(slot, word, cell, duration = morphDuration) {
+  function morphWord(slot, word, cell, duration = morphDuration, entrance = false) {
     const old = slot.textContent;
     const pairs = [];
     slot.replaceChildren();
@@ -62,12 +62,15 @@
       pair.textContent = old.slice(i, i + 2);
       slot.append(pair);
       const next = word.slice(i, i + 2);
-      if (pair.textContent !== next) pairs.push({ pair, next });
+      if (entrance || pair.textContent !== next) pairs.push({ pair, next });
+      if (entrance) pair.style.visibility = "hidden";
     }
     // Shuffle the timing without changing the reading order of the letters.
-    for (let i = pairs.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+    if (!entrance) {
+      for (let i = pairs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+      }
     }
     const photoIndex = pairs.findIndex(({ pair, next }) =>
       pair.textContent.length === 2 && next.length === 2);
@@ -78,6 +81,7 @@
     };
     pairs.forEach(({ pair, next }, i) => {
       const beat = duration * i / pairs.length;
+      if (entrance) after(beat, () => { pair.style.visibility = ""; });
       if (i === photoIndex) {
         after(beat, () => photo(pair, cell));
         after(beat + duration * .36, () => {
@@ -90,34 +94,19 @@
     });
     after(duration, () => { slot.textContent = word; });
   }
-  function morphIn(slot, word, pictures) {
-    slot.replaceChildren();
-    pictures.forEach((cell, index) => {
-      const pair = document.createElement("span");
-      const offset = index * 2;
-      pair.className = "intro-glyph";
-      pair.textContent = word.slice(offset, offset + 2);
-      slot.append(pair);
-      photo(pair, cell);
-      const direction = index % 2 === 0 ? -1 : 1;
-      pair.animate([{ transform: "translateX(" + (.12 * direction) + "em) scaleX(1.08)" },
-        { transform: "none" }], { duration: 440, easing: "ease-out" });
-      after(120 + index * 90, () => clearPhoto(pair));
-    });
-    after(480, () => { slot.textContent = word; });
-  }
-
   function playIntroduction() {
     const creative = title.firstElementChild;
     const line = document.createElement("span");
-    function splitSlide(element, x, y) {
-      const position = fraction => "translate(" + (x * fraction) + "px, " + (y * fraction) + "px)";
-      element.animate([
-        { transform: position(1) },
-        { transform: position(.62), offset: .27 },
-        { transform: position(.62), offset: .40 },
-        { transform: "none" }
-      ], { duration: 1280, easing: "ease-in-out" });
+    function moveFrom(element, x, y, duration) {
+      element.animate(
+        [{ transform: "translate(" + x + "px, " + y + "px)" }, { transform: "none" }],
+        { duration, easing: "cubic-bezier(.35,.2,.25,1)" }
+      );
+    }
+
+    function centerOffset(from, to) {
+      return [(from.left + from.right - to.left - to.right) / 2,
+        (from.top + from.bottom - to.top - to.bottom) / 2];
     }
 
     line.setAttribute("aria-hidden", "true");
@@ -174,50 +163,83 @@
     });
     const openBrackets = revealCorrection + correctionMorph + 850;
     after(openBrackets, () => {
-      const correctionTop = middleRow.getBoundingClientRect().top;
-      const pair = document.createRange();
-      pair.setStart(middle.firstChild, 2);
-      pair.setEnd(middle.firstChild, 4);
-      const pairBounds = pair.getBoundingClientRect();
+      const sourceBounds = (start, end) => {
+        const pair = document.createRange();
+        pair.setStart(middle.firstChild, start);
+        pair.setEnd(middle.firstChild, end);
+        return pair.getBoundingClientRect();
+      };
+      const initial = [sourceBounds(0, 1), sourceBounds(2, 4), sourceBounds(4, 6)];
+      const roleTop = roleWord.getBoundingClientRect().top;
       const source = document.createElement("span");
       source.className = "insert-source";
-      source.textContent = pair.toString();
-      const roleTop = roleWord.getBoundingClientRect().top;
+      source.textContent = "me";
+
       creative.hidden = false;
-      creative.textContent = "i";
+      const topPairs = ["cr", "ea", "ti", "ve"].map(text => {
+        const pair = document.createElement("span");
+        pair.className = "intro-glyph";
+        pair.textContent = text;
+        return pair;
+      });
+      creative.replaceChildren(...topPairs);
+      const [left, first, second, right] = topPairs;
+      first.style.visibility = "hidden";
+      second.style.visibility = "hidden";
       middleRow.classList.remove("is-visible");
       title.classList.add("is-opening", "is-splitting");
-      splitSlide(line, 0, roleTop - roleWord.getBoundingClientRect().top);
-      splitSlide(creative, 0, correctionTop - creative.getBoundingClientRect().top);
-      const destination = insert.getBoundingClientRect();
-      const x = (pairBounds.left + pairBounds.width / 2) - (destination.left + destination.width / 2);
-      const y = (pairBounds.top + pairBounds.height / 2) - (destination.top + destination.height / 2);
       insert.append(source);
-      splitSlide(insert, x, y);
-      after(345, () => {
+
+      const leftOffset = centerOffset(initial[0], left.getBoundingClientRect());
+      const insertOffset = centerOffset(initial[1], insert.getBoundingClientRect());
+      const rightOffset = centerOffset(initial[2], right.getBoundingClientRect());
+      const roleOffset = roleTop - roleWord.getBoundingClientRect().top;
+      left.dataset.departingLetters = "i";
+      right.dataset.departingLetters = "an";
+      moveFrom(left, ...leftOffset, 710);
+      moveFrom(right, ...rightOffset, 710);
+      moveFrom(insert, ...insertOffset, 590);
+      moveFrom(line, 0, roleOffset, 720);
+
+      after(150, () => {
         source.remove();
         setPicture(insert, 6);
-        photo(creative, 4);
-        photo(roleWord, 8);
       });
-      after(740, () => {
+      after(245, () => {
+        delete left.dataset.departingLetters;
+        delete right.dataset.departingLetters;
+        photo(left, 0);
+        photo(right, 5);
+      });
+      after(420, () => {
+        const lead = document.createElement("span");
+        lead.textContent = "de";
+        roleWord.replaceChildren(lead, "signer");
+        photo(lead, 8);
+        after(190, () => { roleWord.textContent = "designer"; });
+      });
+      after(495, () => { first.style.visibility = ""; });
+      after(565, () => { second.style.visibility = ""; });
+      after(635, () => clearPhoto(left));
+      after(710, () => {
+        clearPhoto(right);
+        creative.textContent = "creative";
         setPicture(insert, 0);
-        clearPhoto(creative);
-        clearPhoto(roleWord);
-        morphIn(creative, "creative", [0, 4, 3, 2]);
-        morphWord(roleWord, "i swear", 8, specialtyMorph);
       });
     });
-    // Let the completed brackets hold on their own before the word cuts in.
-    const revealProduct = openBrackets + 2030;
+
+    const revealProduct = openBrackets + 1540;
     after(revealProduct, () => {
+      const brackets = insert.parentElement;
+      const previous = brackets.getBoundingClientRect();
       title.classList.add("has-specialty");
+      const offset = previous.left - brackets.getBoundingClientRect().left;
+      moveFrom(brackets, offset, 0, 360);
       photo(specialty, 10);
       specialty.style.setProperty("--size", ".84em");
-      morphWord(roleWord, "designer", 6, specialtyMorph);
       after(280, () => {
         clearPhoto(specialty);
-        morphIn(specialty, "product", [5, 6, 7, 9]);
+        morphWord(specialty, "product", 5, specialtyMorph, true);
       });
     });
 
@@ -236,7 +258,7 @@
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
     }
-    after(revealProduct + 880, finish);
+    after(revealProduct + 1050, finish);
     motion.addEventListener("change", finish);
     document.addEventListener("visibilitychange", finish);
   }

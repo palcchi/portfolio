@@ -1,6 +1,7 @@
 // The uploaded objects occupy ten equal cells. The basket collection uses individual cutouts.
 (() => {
   const cells = "duck goldfish tap screw cube toast egg tomato clock camera".split(" ");
+  const readingHold = 2500;
   const slots = [...document.querySelectorAll("[data-objects]")];
   const visible = new Set();
   const states = new Map();
@@ -15,6 +16,8 @@
     line.setAttribute("aria-hidden", "true");
     title.classList.add("is-introducing");
     title.append(line);
+    const photoHold = 900;
+    const letterStagger = 100;
     const timers = [];
     function after(ms, callback) { timers.push(setTimeout(callback, ms)); }
 
@@ -29,6 +32,7 @@
     }
 
     const middle = letters("product");
+    const morphDuration = photoHold + (middle.length - 1) * letterStagger;
     line.append(document.createElement("br"));
     const role = letters("engineer");
     const period = document.createElement("span");
@@ -50,8 +54,8 @@
       glyphs.forEach((glyph, i) => {
         const next = word[i] || "";
         if (glyph.textContent === next) return;
-        after(i * 38, () => photo(glyph, (i + 5) % 10));
-        after(255 + i * 38, () => {
+        after(i * letterStagger, () => photo(glyph, (i + 5) % 10));
+        after(photoHold + i * letterStagger, () => {
           glyph.textContent = next;
           clearPhoto(glyph);
         });
@@ -60,9 +64,9 @@
     // Reuse every shared letter, including the g that moves across the i.
     const order = [5, 0, 1, 3, 2, 4, 6, 7];
     const creative = title.querySelector(".object-letter");
-    after(1000, () => {
+    after(readingHold, () => {
       photo(creative, 0);
-      after(260, () => clearPhoto(creative));
+      after(photoHold, () => clearPhoto(creative));
       morph(middle, "i mean");
       const before = role.map(glyph => glyph.getBoundingClientRect().left);
       const reordered = order.map(i => role[i]);
@@ -70,12 +74,14 @@
       reordered.forEach((glyph, i) => {
         const offset = before[order[i]] - glyph.getBoundingClientRect().left;
         glyph.animate([{ transform: "translateX(" + offset + "px)" }, { transform: "none" }],
-          { duration: 270, easing: "steps(5, end)" });
+          { duration: 800, easing: "steps(5, end)" });
       });
       morph(reordered, "designer");
     });
-    after(2650, () => morph(middle, "product"));
-    after(3240, () => title.classList.add("is-opening"));
+    const restoreProduct = readingHold * 2 + morphDuration;
+    const openBrackets = restoreProduct + morphDuration + readingHold;
+    after(restoreProduct, () => morph(middle, "product"));
+    after(openBrackets, () => title.classList.add("is-opening"));
 
     function finish() {
       timers.forEach(clearTimeout);
@@ -87,7 +93,7 @@
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
     }
-    after(3760, finish);
+    after(openBrackets + 2200, finish);
     motion.addEventListener("change", finish);
     document.addEventListener("visibilitychange", finish);
   }
@@ -120,7 +126,7 @@
     }
     slot.animate?.([{ scale: "1.045 .96" }, { scale: "1 1" }], { duration: 100, easing: "ease-out" });
     state.beat++;
-    state.timer = setTimeout(() => cut(slot), showObject ? 480 : 3200);
+    state.timer = setTimeout(() => cut(slot), showObject ? readingHold : 3200);
   }
 
   function sync(slot) {

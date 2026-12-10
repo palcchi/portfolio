@@ -2,6 +2,8 @@
 (() => {
   const cells = "duck goldfish tap screw cube toast egg tomato clock camera".split(" ");
   const readingHold = 2500;
+  const specialtyHold = 4000;
+  const specialtyMorph = 700;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   if (!window.IntersectionObserver) return;
 
@@ -50,7 +52,7 @@
     for (const name of ["--position", "--picture", "--mask", "--fit"]) glyph.style.removeProperty(name);
     glyph.style.removeProperty("--size");
   }
-  function morphWord(slot, word, cell) {
+  function morphWord(slot, word, cell, duration = morphDuration) {
     const old = slot.textContent;
     const pairs = [];
     slot.replaceChildren();
@@ -70,16 +72,16 @@
     const photoIndex = pairs.findIndex(({ pair, next }) =>
       pair.textContent.length === 2 && next.length === 2);
     pairs.forEach(({ pair, next }, i) => {
-      after(45 * i, () => {
+      after(duration * 0.1 * i, () => {
         if (i === photoIndex) {
           photo(pair, cell);
-          after(220, () => { clearPhoto(pair); pair.textContent = next; });
+          after(duration * 0.49, () => { clearPhoto(pair); pair.textContent = next; });
         } else {
           pair.textContent = next;
         }
       });
     });
-    after(morphDuration, () => { slot.textContent = word; });
+    after(duration, () => { slot.textContent = word; });
   }
   function playIntroduction() {
     const line = document.createElement("span");
@@ -172,9 +174,9 @@
     let index = 0;
     function advance() {
       index = (index + 1) % words.length;
-      morphWord(specialty, words[index], objectIndex);
+      morphWord(specialty, words[index], objectIndex, specialtyMorph);
       objectIndex = (objectIndex + 1) % 15;
-      const hold = morphDuration + readingHold;
+      const hold = specialtyMorph + specialtyHold;
       if (words[index] === "graphic") {
         after(hold, () => { aside.hidden = false; });
         after(hold + readingHold, () => {
@@ -185,7 +187,7 @@
         after(hold, advance);
       }
     }
-    after(readingHold, advance);
+    after(specialtyHold, advance);
   }
 
   const observer = new IntersectionObserver(([entry]) => {

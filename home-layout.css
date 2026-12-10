@@ -30,9 +30,9 @@
   height: .84em;
   margin-block: .056em .112em;
 }
-.is-opening .bracket-open { animation: type-in 240ms steps(4, end) 150ms backwards; }
-.is-opening .object-insert { animation: type-in 280ms steps(4, end) 420ms backwards; }
-.is-opening .bracket-close { animation: type-in 240ms steps(4, end) 720ms backwards; }
+.is-opening .bracket-open { animation: type-in 200ms steps(3, end) 150ms backwards; }
+.is-opening .object-insert { animation: type-in 260ms steps(4, end) 420ms backwards; }
+.is-opening .bracket-close { animation: type-in 200ms steps(3, end) 720ms backwards; }
 @keyframes type-in {
   0% { opacity: 0; transform: translateY(.12em); }
   24.99% { opacity: 0; transform: translateY(.12em); }

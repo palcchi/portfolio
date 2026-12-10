@@ -101,7 +101,7 @@
       photo(pair, cell);
       const direction = index % 2 === 0 ? -1 : 1;
       pair.animate([{ transform: "translateX(" + (.12 * direction) + "em) scaleX(1.08)" },
-        { transform: "none" }], { duration: 440, easing: "steps(7, end)" });
+        { transform: "none" }], { duration: 440, easing: "steps(9, end)" });
       after(120 + index * 90, () => clearPhoto(pair));
     });
     after(480, () => { slot.textContent = word; });
@@ -116,7 +116,7 @@
       change();
       const offset = roleTop - roleWord.getBoundingClientRect().top;
       line.animate([{ transform: "translateY(" + offset + "px)" }, { transform: "none" }],
-        { duration, easing: "steps(12, end)" });
+        { duration, easing: "steps(16, end)" });
     }
 
     line.setAttribute("aria-hidden", "true");
@@ -179,12 +179,19 @@
         title.classList.add("is-opening");
       }, 780);
       morphIn(creative, "creative", [0, 4, 3, 2]);
+      morphWord(roleWord, "i swear", 8, specialtyMorph);
     });
     // Let the completed brackets hold on their own before the word cuts in.
     const revealProduct = openBrackets + 1650;
     after(revealProduct, () => {
       title.classList.add("has-specialty");
-      morphIn(specialty, "product", [5, 6, 7, 9]);
+      photo(specialty, 10);
+      specialty.style.setProperty("--size", ".84em");
+      morphWord(roleWord, "designer", 6, specialtyMorph);
+      after(280, () => {
+        clearPhoto(specialty);
+        morphIn(specialty, "product", [5, 6, 7, 9]);
+      });
     });
 
     function finish() {
@@ -199,7 +206,7 @@
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
     }
-    after(revealProduct + 780, finish);
+    after(revealProduct + 880, finish);
     motion.addEventListener("change", finish);
     document.addEventListener("visibilitychange", finish);
   }

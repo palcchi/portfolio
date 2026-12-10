@@ -6,7 +6,7 @@
 .specialty-space { display: grid; justify-content: center; flex: none; padding-inline-start: .16em; box-sizing: border-box; }
 .specialty { width: max-content; }
 .art-title.is-introducing:not(.has-specialty) .specialty-space { display: none; }
-.art-title.has-specialty .specialty-space { overflow: clip; }
+.art-title.has-specialty .specialty-space { justify-content: start; overflow: clip; }
 .studio-intro { padding:clamp(80px,13vw,200px) 7vw; }
 .studio-intro p { font-size:clamp(36px,6.4vw,104px); max-width:19ch; line-height:1.02; letter-spacing:-.065em; }
 .studio-intro a { margin-top:2em; }

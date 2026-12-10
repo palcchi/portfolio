@@ -170,33 +170,50 @@
     const revealProduct = openBrackets + 1500;
     after(revealProduct, () => {
       const space = specialty.parentElement;
-      specialty.replaceChildren();
-      const typing = ["p", "r", "o", "du", "c", "t"];
-      const beats = [0, 100, 200, 305, 560, 665];
-      typing.forEach((text, index) => {
+      const typing = ["pr", "o", "du", "c", "t"];
+      const beats = [220, 480, 620, 825, 960];
+      const chunks = typing.map(text => {
         const chunk = document.createElement("span");
         chunk.className = "intro-glyph";
         chunk.textContent = text;
         chunk.style.visibility = "hidden";
-        specialty.append(chunk);
-        after(240 + beats[index], () => {
+        return chunk;
+      });
+      specialty.replaceChildren(...chunks);
+      title.classList.add("has-specialty");
+
+      const start = specialty.getBoundingClientRect().left;
+      const padding = getComputedStyle(space).paddingInlineStart;
+      const widths = chunks.map(chunk => chunk.getBoundingClientRect().right - start + parseFloat(padding));
+      const duration = beats.at(-1);
+      const keyframes = [{ width: "0px", paddingInlineStart: "0px", offset: 0 }];
+      widths.forEach((width, index) => {
+        if (index > 0) {
+          keyframes.push({
+            width: widths[index - 1] + "px", paddingInlineStart: padding,
+            offset: (beats[index] - 110) / duration, easing: "ease-out"
+          });
+        }
+        keyframes.push({ width: width + "px", paddingInlineStart: padding, offset: beats[index] / duration });
+      });
+      keyframes[0].easing = "ease-out";
+      space.animate(keyframes, { duration });
+
+      const [lead, , middlePair] = chunks;
+      lead.style.visibility = "";
+      photo(lead, 10);
+      lead.animate([{ scale: ".15", transformOrigin: "left center" }, { scale: "1", transformOrigin: "left center" }],
+        { duration: beats[0], easing: "ease-out" });
+      after(345, () => clearPhoto(lead));
+      chunks.slice(1).forEach((chunk, index) => {
+        after(beats[index + 1], () => {
           chunk.style.visibility = "";
-          if (text === "du") {
+          if (chunk === middlePair) {
             photo(chunk, 5);
-            after(170, () => clearPhoto(chunk));
+            after(145, () => clearPhoto(chunk));
           }
         });
       });
-      title.classList.add("has-specialty");
-      photo(specialty, 10);
-      specialty.style.setProperty("--size", ".84em");
-      after(240, () => clearPhoto(specialty));
-      const width = space.getBoundingClientRect().width;
-      const padding = getComputedStyle(space).paddingInlineStart;
-      space.animate(
-        [{ width: "0px", paddingInlineStart: "0px" }, { width: width + "px", paddingInlineStart: padding }],
-        { duration: 850, easing: "cubic-bezier(.35,.2,.25,1)" }
-      );
     });
 
     function finish() {
@@ -213,7 +230,7 @@
       motion.removeEventListener("change", finish);
       document.removeEventListener("visibilitychange", finish);
     }
-    after(revealProduct + 1010, finish);
+    after(revealProduct + 1100, finish);
     motion.addEventListener("change", finish);
     document.addEventListener("visibilitychange", finish);
   }

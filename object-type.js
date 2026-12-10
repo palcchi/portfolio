@@ -174,11 +174,32 @@
     const openBrackets = revealCorrection + correctionMorph + 850;
     after(openBrackets, () => {
       const correctionTop = middleRow.getBoundingClientRect().top;
+      const pair = document.createRange();
+      pair.setStart(middle.firstChild, 2);
+      pair.setEnd(middle.firstChild, 4);
+      const pairBounds = pair.getBoundingClientRect();
+      const source = document.createElement("span");
+      source.className = "insert-source";
+      source.textContent = pair.toString();
       reposition(() => {
         creative.hidden = false;
         middleRow.classList.remove("is-visible");
-        title.classList.add("is-opening");
+        title.classList.add("is-opening", "is-splitting");
       }, 780);
+      const destination = insert.getBoundingClientRect();
+      const x = (pairBounds.left + pairBounds.width / 2) - (destination.left + destination.width / 2);
+      const y = (pairBounds.top + pairBounds.height / 2) - (destination.top + destination.height / 2);
+      insert.append(source);
+      insert.animate([
+        { transform: "translate(" + x + "px, " + y + "px)" },
+        { transform: "translate(" + x + "px, " + y + "px)", offset: .16 },
+        { transform: "none" }
+      ], { duration: 780, easing: "ease-in-out" });
+      after(125, () => {
+        source.remove();
+        setPicture(insert, 6);
+      });
+      after(425, () => setPicture(insert, 0));
       const rise = correctionTop - creative.getBoundingClientRect().top;
       creative.animate([{ transform: "translateY(" + rise + "px)" }, { transform: "none" }],
         { duration: 780, easing });
@@ -204,7 +225,9 @@
       creative.hidden = false;
       creative.getAnimations().forEach(animation => animation.cancel());
       line.remove();
-      title.classList.remove("is-introducing", "is-opening", "has-specialty");
+      insert.replaceChildren();
+      insert.getAnimations().forEach(animation => animation.cancel());
+      title.classList.remove("is-introducing", "is-opening", "has-specialty", "is-splitting");
       introducing = false;
       syncLoop(1600);
       motion.removeEventListener("change", finish);
